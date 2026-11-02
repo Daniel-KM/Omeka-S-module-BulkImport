@@ -39,7 +39,7 @@ class TsvReader extends CsvReader
         $params = $this->getParams();
         $params['delimiter'] = "\t";
         $params['enclosure'] = "\0";
-        $params['escape'] = "\0";
+        $params['escape'] = '';
         $this->setParams($params);
         $this->appendInternalParams();
         return $this;

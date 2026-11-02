@@ -18,7 +18,7 @@ class CsvReader extends AbstractSpreadsheetFileReader
 {
     const DEFAULT_DELIMITER = ',';
     const DEFAULT_ENCLOSURE = '"';
-    const DEFAULT_ESCAPE = '\\';
+    const DEFAULT_ESCAPE = '';
 
     protected $label = 'CSV'; // @translate
     protected $mediaType = 'text/csv';

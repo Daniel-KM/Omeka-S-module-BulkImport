@@ -429,7 +429,7 @@ class BulkCheckLog extends AbstractPlugin
             $this->options['enclosure'] = "\0";
         }
         if ($this->options['escape'] === 0) {
-            $this->options['escape'] = "\0";
+            $this->options['escape'] = '';
         }
 
         $row = [];

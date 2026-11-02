@@ -39,7 +39,7 @@ class CsvReaderConfigForm extends SpreadsheetReaderConfigForm
                 ],
                 'attributes' => [
                     'id' => 'escape',
-                    'value' => '\\',
+                    'value' => '',
                 ],
             ]);
 

@@ -10,7 +10,7 @@ return [
         'reader' => [
             'delimiter' => ',',
             'enclosure' => '"',
-            'escape' => '\\',
+            'escape' => '',
             'separator' => '|',
         ],
         'mapper' => [

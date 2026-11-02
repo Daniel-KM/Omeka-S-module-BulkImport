@@ -17,7 +17,7 @@ class TsvReaderTest extends AbstractReader
         $tsvParams = [
             'delimiter' => "\t",
             'enclosure' => "\0",
-            'escape' => "\0",
+            'escape' => '',
         ];
 
         return [

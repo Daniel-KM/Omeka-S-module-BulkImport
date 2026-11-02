@@ -641,7 +641,7 @@ class ImportTest extends AbstractHttpControllerTestCase
             'reader_config' => [
                 'delimiter' => ',',
                 'enclosure' => '"',
-                'escape' => '\\',
+                'escape' => '',
                 'separator' => ',',
             ],
             'processor_class' => \BulkImport\Processor\ResourceProcessor::class,
@@ -670,7 +670,7 @@ class ImportTest extends AbstractHttpControllerTestCase
                 ],
                 'delimiter' => "\t",
                 'enclosure' => "\0",
-                'escape' => "\0",
+                'escape' => '',
             ],
             'processor_params' => [
                 'o:resource_template' => '1',
