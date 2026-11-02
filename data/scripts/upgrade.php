@@ -78,10 +78,10 @@ if (!$this->checkModuleActiveVersion('Log', '3.4.42')) {
     ))->setTranslator($translator);
 }
 
-if (!$this->checkModuleActiveVersion('Mapper', '3.4.9')) {
+if (!$this->checkModuleActiveVersion('Mapper', '3.4.10')) {
     $errors[] = (string) (new PsrMessage(
         'The module {module} should be upgraded to version {version} or later.', // @translate
-        ['module' => 'Mapper', 'version' => '3.4.9']
+        ['module' => 'Mapper', 'version' => '3.4.10']
     ))->setTranslator($translator);
 }
 
@@ -806,6 +806,31 @@ if (version_compare($oldVersion, '3.4.61', '<')) {
         $message = new PsrMessage(
             'Updated {total} record(s) with new Mapper module paths: {mapper} importer mapper(s), {config} importer config(s), {imports} import(s).', // @translate
             ['total' => $totalUpdated, 'mapper' => $updatedMapper, 'config' => $updated, 'imports' => $updatedImports]
+        );
+        $messenger->addSuccess($message);
+    }
+}
+
+if (version_compare($oldVersion, '3.4.67', '<')) {
+    // Use the standard csv format (rfc 4180), without escape character.
+    $updated = 0;
+    $rows = $connection->fetchAllAssociative('SELECT id, config FROM bulk_importer');
+    foreach ($rows as $row) {
+        $config = json_decode((string) $row['config'], true) ?: [];
+        if (!isset($config['reader']['escape']) || $config['reader']['escape'] === '') {
+            continue;
+        }
+        $config['reader']['escape'] = '';
+        $connection->executeStatement(
+            'UPDATE bulk_importer SET config = ? WHERE id = ?',
+            [json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), $row['id']]
+        );
+        ++$updated;
+    }
+    if ($updated) {
+        $message = new PsrMessage(
+            'The escape character of {count} importer(s) was removed to follow the standard csv format.', // @translate
+            ['count' => $updated]
         );
         $messenger->addSuccess($message);
     }

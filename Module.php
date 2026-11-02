@@ -84,10 +84,10 @@ class Module extends AbstractModule
             ))->setTranslator($translator);
         }
 
-        if (!$this->checkModuleActiveVersion('Mapper', '3.4.9')) {
+        if (!$this->checkModuleActiveVersion('Mapper', '3.4.10')) {
             $errors[] = (string) (new PsrMessage(
                 'The module {module} should be upgraded to version {version} or later.', // @translate
-                ['module' => 'Mapper', 'version' => '3.4.9']
+                ['module' => 'Mapper', 'version' => '3.4.10']
             ))->setTranslator($translator);
         }
 
