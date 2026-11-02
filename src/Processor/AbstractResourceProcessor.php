@@ -961,6 +961,10 @@ abstract class AbstractResourceProcessor extends AbstractProcessor implements Co
             return true;
         }
 
+        if (!$this->checkMediaIngesters($resource)) {
+            return false;
+        }
+
         if ($this->fileCheckMode === 'skip') {
             return true;
         }
@@ -995,6 +999,39 @@ abstract class AbstractResourceProcessor extends AbstractProcessor implements Co
                 $this->bulkFile->checkDirectory($resourceFile['ingest_directory'], $resource['messageStore']);
             } else {
                 // Add a warning: cannot be checked for other media ingester? Or is it checked somewhere else?
+            }
+        }
+
+        return !$resource['messageStore']->hasErrors();
+    }
+
+    /**
+     * Check if the ingesters of the new media are available.
+     *
+     * Else the api returns a validation exception, for example when the module
+     * File Sideload is not installed for local files.
+     */
+    protected function checkMediaIngesters(ArrayObject $resource): bool
+    {
+        if ($resource['resource_name'] === 'assets') {
+            return true;
+        }
+
+        $mediaList = $resource['resource_name'] === 'items'
+            ? ($resource['o:media'] ?? [])
+            : [$resource];
+
+        $ingesterManager = $this->getServiceLocator()->get('Omeka\Media\Ingester\Manager');
+        foreach ($mediaList as $media) {
+            if (!is_array($media) || !empty($media['o:id'])) {
+                continue;
+            }
+            $ingester = (string) ($media['o:ingester'] ?? '');
+            if (!strlen($ingester) || !$ingesterManager->has($ingester)) {
+                $resource['messageStore']->addError('media', new PsrMessage(
+                    'The media ingester "{ingester}" is not available. Check if the module that manages it is installed and active, for example File Sideload for local files.', // @translate
+                    ['ingester' => $ingester]
+                ));
             }
         }
 
