@@ -26,7 +26,7 @@ class XmlReaderConfigForm extends Form
         $xslConfig['module']['label'] = 'Module xsl files'; // @translate
 
         $this
-            ->setAttribute('id', 'form-bulk-importer')
+            ->setAttribute('id', 'bulk-importer-form')
             ->add([
                 'name' => 'url',
                 'type' => CommonElement\OptionalUrl::class,

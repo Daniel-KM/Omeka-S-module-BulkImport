@@ -16,7 +16,7 @@ class ImporterDeleteForm extends Form
         parent::init();
 
         $this
-            ->setAttribute('id', 'form-bulk-importer')
+            ->setAttribute('id', 'bulk-importer-form')
             ->add([
                 'name' => 'form_submit',
                 'type' => Fieldset::class,

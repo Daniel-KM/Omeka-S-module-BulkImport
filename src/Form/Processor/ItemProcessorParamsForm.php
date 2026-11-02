@@ -7,7 +7,7 @@ class ItemProcessorParamsForm extends ItemProcessorConfigForm
     public function init(): void
     {
         $this
-            ->setAttribute('id', 'form-bulk-importer')
+            ->setAttribute('id', 'bulk-importer-form')
             ->baseFieldset()
             ->addFieldsets()
             ->addFiles();

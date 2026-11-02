@@ -44,7 +44,7 @@ if (version_compare($newVersion, '3.4.47', '>')
 ) {
     $filepath = __DIR__ . '/upgrade.3.4.47.php';
     if (file_exists($filepath)) {
-        require_once $filepath;
+        require $filepath;
         // After running the consolidated script, skip individual migrations
         // that were already handled by the consolidated script.
         // Set oldVersion to 3.4.48 to skip already-processed migrations

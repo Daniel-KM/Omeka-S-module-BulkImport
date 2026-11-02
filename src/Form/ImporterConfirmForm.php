@@ -14,7 +14,7 @@ class ImporterConfirmForm extends Form
     public function init(): void
     {
         $this
-            ->setAttribute('id', 'form-bulk-importer')
+            ->setAttribute('id', 'bulk-importer-form')
             ->add([
                 'name' => 'form_submit',
                 'type' => Fieldset::class,

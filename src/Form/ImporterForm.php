@@ -19,7 +19,7 @@ class ImporterForm extends Form
         parent::init();
 
         $this
-            ->setAttribute('id', 'form-bulk-importer')
+            ->setAttribute('id', 'bulk-importer-form')
             ->add([
                 'name' => 'o:label',
                 'type' => Element\Text::class,

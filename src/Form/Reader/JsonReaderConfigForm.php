@@ -14,7 +14,7 @@ class JsonReaderConfigForm extends Form
     public function init(): void
     {
         $this
-            ->setAttribute('id', 'form-bulk-importer')
+            ->setAttribute('id', 'bulk-importer-form')
             ->add([
                 'name' => 'url',
                 'type' => CommonElement\OptionalUrl::class,
