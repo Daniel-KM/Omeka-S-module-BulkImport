@@ -1644,8 +1644,8 @@ trait MetadataTransformTrait
 
         unset($firstKeys[$sourceKey]);
 
-        /** @var \BulkImport\Mvc\Controller\Plugin\AutomapFields $automapFields */
-        $automapFields = $this->getServiceLocator()->get('ControllerPluginManager')->get('automapFields');
+        /** @var \Mapper\Stdlib\AutomapFields $automapFields */
+        $automapFields = $this->getServiceLocator()->get('Mapper\AutomapFields');
 
         $destinations = [];
         $properties = [];
