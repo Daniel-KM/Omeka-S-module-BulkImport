@@ -467,6 +467,26 @@ class ImportTest extends AbstractHttpControllerTestCase
         $this->assertFalse($media->isPublic());
     }
 
+    /**
+     * A media with an unavailable ingester (here "sideload", module File
+     * Sideload not installed) is reported clearly, without validation error.
+     */
+    public function testMediaWithUnavailableIngester(): void
+    {
+        $services = $this->getApplicationServiceLocator();
+        if ($services->get('Omeka\Media\Ingester\Manager')->has('sideload')) {
+            $this->markTestSkipped('The module File Sideload should not be installed.');
+        }
+        $connection = $services->get('Omeka\Connection');
+        $maxLogId = (int) $connection->fetchOne('SELECT MAX(id) FROM log');
+
+        $this->performProcessForFile($this->basepath . 'spreadsheet/test_media_ingester_missing.csv');
+
+        $messages = implode("\n", $connection->fetchFirstColumn('SELECT CONCAT(message, " ", COALESCE(context, "")) FROM log WHERE id > ?', [$maxLogId]));
+        $this->assertStringNotContainsString('Media must set a valid ingester', $messages);
+        $this->assertStringContainsString('is not available', $messages);
+    }
+
     protected function patchFixtureId(string $filepath, int $actualId): void
     {
         $content = file_get_contents($filepath);
