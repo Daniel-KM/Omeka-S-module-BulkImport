@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 00:00+0000\n"
+"POT-Creation-Date: 2026-11-02 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -722,6 +722,12 @@ msgid ""
 "mapper(s), {config} importer config(s), {imports} import(s)."
 msgstr ""
 
+#: data/scripts/upgrade.php:832
+msgid ""
+"The escape character of {count} importer(s) was removed to follow the "
+"standard csv format."
+msgstr ""
+
 #: Module.php:420
 msgid "Data extracted for media #{media_id}."
 msgstr ""
@@ -730,7 +736,7 @@ msgstr ""
 msgid "Media #{media_id}: an issue occurred during update: {exception}."
 msgstr ""
 
-#: tests/BulkImportTest/Job/ImportTest.php:516
+#: tests/BulkImportTest/Job/ImportTest.php:536
 #, php-format
 msgid "No argument files (%s)."
 msgstr ""
@@ -3090,119 +3096,126 @@ msgstr ""
 msgid "Validation exception: {exception}"
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1021
+#: src/Processor/AbstractResourceProcessor.php:1032
+msgid ""
+"The media ingester \"{ingester}\" is not available. Check if the module that "
+"manages it is installed and active, for example File Sideload for local "
+"files."
+msgstr ""
+
+#: src/Processor/AbstractResourceProcessor.php:1058
 msgid "Cannot fetch url \"{url}\". The url is skipped."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1026
+#: src/Processor/AbstractResourceProcessor.php:1063
 msgid "Cannot fetch file \"{file}\". The file is skipped."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1031
+#: src/Processor/AbstractResourceProcessor.php:1068
 msgid "Cannot fetch directory \"{file}\". The file is skipped."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1100
+#: src/Processor/AbstractResourceProcessor.php:1137
 msgid ""
 "The resource id #{id} cannot be checked: the resource type is undefined."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1105
+#: src/Processor/AbstractResourceProcessor.php:1142
 msgid ""
 "The resource id #{id} cannot be checked: the resource type is unspecified."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1114
+#: src/Processor/AbstractResourceProcessor.php:1151
 msgid "The id #{id} of this resource doesn’t exist."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1147
+#: src/Processor/AbstractResourceProcessor.php:1184
 msgid "The resource id cannot be filled: the resource type is undefined."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1151
+#: src/Processor/AbstractResourceProcessor.php:1188
 msgid "The resource id cannot be filled: the resource type is unspecified."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1167
+#: src/Processor/AbstractResourceProcessor.php:1204
 msgid ""
 "The resource has no identifier. You may check the identifier names set in "
 "import form or check if the resource type is the right one."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1171
+#: src/Processor/AbstractResourceProcessor.php:1208
 msgid ""
 "The resource id cannot be filled: no metadata defined as identifier and "
 "duplicate identifiers are not allowed. You may check the identifier names "
 "set in import form or check if the resource type is the right one."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1218
+#: src/Processor/AbstractResourceProcessor.php:1255
 msgid ""
 "Resource doesn’t have a unique identifier. You may check options for "
 "resource identifiers."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1222
+#: src/Processor/AbstractResourceProcessor.php:1259
 msgid ""
 "Duplicate identifiers are not allowed. You may check options for resource "
 "identifiers."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1303
+#: src/Processor/AbstractResourceProcessor.php:1340
 msgid "Error during validation of the data before creation."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1312
+#: src/Processor/AbstractResourceProcessor.php:1349
 msgid "Core error during creation: {exception}"
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1324
+#: src/Processor/AbstractResourceProcessor.php:1361
 msgid "Index #{index}: Created media #{media_id} (item #{item_id})"
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1329
+#: src/Processor/AbstractResourceProcessor.php:1366
 #: src/Processor/AssetProcessor.php:297
 msgid "Index #{index}: Created {resource_name} #{resource_id}"
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1352
+#: src/Processor/AbstractResourceProcessor.php:1389
 msgid "Index #{index}: The {resource_name} has no id and cannot be updated."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1373
+#: src/Processor/AbstractResourceProcessor.php:1410
 msgid "The resource id #\"{id}\" has no resource name."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1428
+#: src/Processor/AbstractResourceProcessor.php:1465
 msgid "Error during validation of the data before update."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1437
+#: src/Processor/AbstractResourceProcessor.php:1474
 msgid "Core error during update: {exception}"
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1447
+#: src/Processor/AbstractResourceProcessor.php:1484
 msgid "Unknown error occured during update."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1461
+#: src/Processor/AbstractResourceProcessor.php:1498
 msgid "Index #{index}: Updated {resource_name} #{resource_id}"
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1479
+#: src/Processor/AbstractResourceProcessor.php:1516
 msgid "Index #{index}: The {resource_name} has no id and cannot be deleted."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1490
+#: src/Processor/AbstractResourceProcessor.php:1527
 msgid "Error during validation of the data before deletion."
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1500
+#: src/Processor/AbstractResourceProcessor.php:1537
 msgid "Core error during deletion: {exception}"
 msgstr ""
 
-#: src/Processor/AbstractResourceProcessor.php:1509
+#: src/Processor/AbstractResourceProcessor.php:1546
 msgid "Index #{index}: Deleted {resource_name} #{resource_id}"
 msgstr ""
 
