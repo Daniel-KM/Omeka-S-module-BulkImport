@@ -42,7 +42,7 @@ processor may be needed if you import xml files that are not importable with
 xlt 1. Some specific readers or processors may need some other modules.
 
 Since 3.4.63, the module requires php 8.1. Since 3.4.66, it requires the modules
-[Common] 3.4.94, [Log] 3.4.42 and [Mapper] 3.4.9 or later.
+[Common], [Log] and [Mapper].
 
 **Warning**: Some parts of this module may not support use of remote files: only
 files saved locally on the server may be managed.

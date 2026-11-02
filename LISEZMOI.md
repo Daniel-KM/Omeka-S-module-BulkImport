@@ -43,9 +43,8 @@ peut être nécessaire si vous importez des fichiers xml qui ne sont pas
 importables avec xlt 1. Certains lecteurs ou processeurs spécifiques peuvent
 nécessiter d’autres modules.
 
-À partir de la version 3.4.63, le module requiert php 8.1. À partir de la version
-3.4.66, il requiert les modules [Common] 3.4.94, [Log] 3.4.42 et [Mapper] 3.4.9
-ou supérieurs.
+À partir de la version 3.4.63, le module requiert php 8.1. À partir de
+version 3.4.66, il requiert les modules [Common], [Log] et [Mapper].
 
 **Avertissement** : Certaines parties de ce module ne supportent pas les
 fichiers distants : seuls ceux enregistrés localement sur le serveur peuvent
