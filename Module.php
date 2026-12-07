@@ -77,10 +77,10 @@ class Module extends AbstractModule
             );
         }
 
-        if (!$this->checkModuleActiveVersion('Log', '3.4.42')) {
+        if (!$this->checkModuleActiveVersion('Log', '3.4.45')) {
             $errors[] = (string) (new PsrMessage(
                 'The module {module} should be upgraded to version {version} or later.', // @translate
-                ['module' => 'Log', 'version' => '3.4.42']
+                ['module' => 'Log', 'version' => '3.4.43']
             ))->setTranslator($translator);
         }
 
@@ -117,25 +117,15 @@ class Module extends AbstractModule
     {
         $services = $this->getServiceLocator();
 
-        // Included application/json and application/ld+json in the whitelist of
-        // media-types and json and jsonld in the whitelist of extensions.
-        $settings = $services->get('Omeka\Settings');
-
-        $whitelist = $settings->get('media_type_whitelist', []);
-        $whitelist = array_unique(array_merge(array_values($whitelist), [
-            'application/json',
-            'application/ld+json',
-        ]));
-        sort($whitelist);
-        $settings->set('media_type_whitelist', $whitelist);
-
-        $whitelist = $settings->get('extension_whitelist', []);
-        $whitelist = array_unique(array_merge(array_values($whitelist), [
-            'json',
-            'jsonld',
-        ]));
-        sort($whitelist);
-        $settings->set('extension_whitelist', $whitelist);
+        $this->allowMediaTypes(
+            [
+                'application/json',
+                'application/ld+json',
+            ],
+            [
+                'json',
+                'jsonld',
+            ]);
 
         // Create default importer and exporter.
         $entityManager = $services->get('Omeka\EntityManager');

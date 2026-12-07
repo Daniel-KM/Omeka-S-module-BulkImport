@@ -71,10 +71,10 @@ if (!method_exists($this, 'checkModuleActiveVersion') || !$this->checkModuleActi
 
 $errors = [];
 
-if (!$this->checkModuleActiveVersion('Log', '3.4.42')) {
+if (!$this->checkModuleActiveVersion('Log', '3.4.45')) {
     $errors[] = (string) (new PsrMessage(
         'The module {module} should be upgraded to version {version} or later.', // @translate
-        ['module' => 'Log', 'version' => '3.4.42']
+        ['module' => 'Log', 'version' => '3.4.45']
     ))->setTranslator($translator);
 }
 
@@ -833,5 +833,48 @@ if (version_compare($oldVersion, '3.4.67', '<')) {
             ['count' => $updated]
         );
         $messenger->addSuccess($message);
+    }
+}
+
+if (version_compare($oldVersion, '3.4.68', '<')) {
+    if (!$this->isModuleActive('JobQueue')) {
+        $message = new PsrMessage(
+            'The optional module {link}Job Queue{link_end} can be installed to avoid running the same background jobs several times in parallel and to limit the number of heavy jobs running at the same time.', // @translate
+            ['link' => '<a href="https://gitlab.com/Daniel-KM/Omeka-S-module-JobQueue" target="_blank" rel="noopener">', 'link_end' => '</a>']
+        );
+        $message->setEscapeHtml(false);
+        $messenger->addNotice($message);
+    }
+
+    $user = $services->get('Omeka\AuthenticationService')->getIdentity();
+
+    // The resource "bulk_importers" is not available during upgrade.
+    require_once dirname(__DIR__, 2) . '/src/Entity/Import.php';
+    require_once dirname(__DIR__, 2) . '/src/Entity/Importer.php';
+
+    $data = include dirname(__DIR__) . '/importers/directory - files.php';
+    $entity = new \BulkImport\Entity\Importer();
+    $entity
+        ->setOwner($user)
+        ->setLabel($data['o:label'])
+        ->setReader($data['o-bulk:reader'])
+        ->setMapper($data['o-bulk:mapper'])
+        ->setProcessor($data['o-bulk:processor'])
+        ->setConfig($data['o:config']);
+    $entityManager->persist($entity);
+    $entityManager->flush();
+
+    $message = new PsrMessage(
+        'A new importer allows to attach the files of a directory to the items with the same identifier, for example the subtitles of videos or the tables of contents.' // @translate
+    );
+    $messenger->addSuccess($message);
+
+    // The vocabulary Curation has a new property and new comments.
+    $updated = $this->getManageModuleAndResources()->updateVocabularies(__NAMESPACE__);
+    if ($updated) {
+        $messenger->addSuccess(new PsrMessage(
+            'The vocabularies "{prefixes}" were updated.', // @translate
+            ['prefixes' => implode('", "', $updated)]
+        ));
     }
 }
