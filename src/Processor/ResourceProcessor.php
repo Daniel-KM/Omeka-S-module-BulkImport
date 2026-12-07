@@ -802,14 +802,20 @@ class ResourceProcessor extends AbstractResourceProcessor
                 } else {
                     // TODO Manage the update of a mapping.
                     $resource['o-module-mapping:mapping'] = [
-                        'o-id' => null,
+                        'o:id' => null,
                         'o-module-mapping:bounds' => $bounds,
                     ];
                 }
                 continue 2;
 
             case 'o-module-mapping:marker':
-                /** @see \Mapping\Api\Adapter\MappingMarkerAdapter::validateEntity() */
+                // Since version 2, the module Mapping stores the markers as
+                // geographic features (points with longitude and latitude).
+                /**
+                 * @see \Mapping\Api\Adapter\MappingFeatureAdapter::hydrate()
+                 * @see \Mapping\Api\Adapter\MappingMarkerAdapter::validateEntity()
+                 */
+                $hasFeatures = $this->adapterManager->has('mapping_features');
                 foreach ($values as $key => $value) {
                     [$lat, $lng] = $this->parseMappingMarker($value);
                     if ($lat === null) {
@@ -818,6 +824,13 @@ class ResourceProcessor extends AbstractResourceProcessor
                             'The mapping marker requires a latitude and a longitude separated by a "/" or a ",". Incorrect value: {value}', // @translate
                             ['value' => $value]
                         ));
+                    } elseif ($hasFeatures) {
+                        unset($resource['o-module-mapping:marker'][$key]);
+                        $resource['o-module-mapping:feature'][] = [
+                            'o:label' => null,
+                            'o-module-mapping:geography-type' => 'Point',
+                            'o-module-mapping:geography-coordinates' => [(float) $lng, (float) $lat],
+                        ];
                     } else {
                         $resource['o-module-mapping:marker'][$key] = [
                             'o:id' => null,
