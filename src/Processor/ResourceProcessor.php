@@ -790,14 +790,14 @@ class ResourceProcessor extends AbstractResourceProcessor
                     $resource[$field] = null;
                     continue 2;
                 }
-                $bounds = $values;
+                // The bounds are a single value.
+                $bounds = is_array($values) ? reset($values) : $values;
+                $bounds = is_scalar($bounds) ? trim((string) $bounds) : '';
                 /** @see \Mapping\Api\Adapter\MappingAdapter::validateEntity() */
-                if (null !== $bounds
-                    && 4 !== count(array_filter(explode(',', $bounds), 'is_numeric'))
-                ) {
+                if (4 !== count(array_filter(array_map('trim', explode(',', $bounds)), 'is_numeric'))) {
                     $resource['messageStore']->addError('values', new PsrMessage(
                         'The mapping bounds requires four numeric values separated by a comma. Incorrect value: {value}',  // @translate
-                        ['value' => $value]
+                        ['value' => $bounds]
                     ));
                 } else {
                     // TODO Manage the update of a mapping.
@@ -811,11 +811,11 @@ class ResourceProcessor extends AbstractResourceProcessor
             case 'o-module-mapping:marker':
                 /** @see \Mapping\Api\Adapter\MappingMarkerAdapter::validateEntity() */
                 foreach ($values as $key => $value) {
-                    [$lat, $lng] = array_filter(array_map('trim', explode('/', $value, 2)), 'is_numeric');
-                    if (!strlen($lat) || !strlen($lng)) {
+                    [$lat, $lng] = $this->parseMappingMarker($value);
+                    if ($lat === null) {
                         unset($resource['o-module-mapping:marker'][$key]);
                         $resource['messageStore']->addError('values', new PsrMessage(
-                            'The mapping marker requires a latitude and a longitude separated by a "/". Incorrect value: {value}',  // @translate
+                            'The mapping marker requires a latitude and a longitude separated by a "/" or a ",". Incorrect value: {value}', // @translate
                             ['value' => $value]
                         ));
                     } else {
@@ -832,6 +832,21 @@ class ResourceProcessor extends AbstractResourceProcessor
 
         return $this
             ->fillMediaSubFields($resource);
+    }
+
+    /**
+     * Get the latitude and the longitude of a marker "lat/lng" or "lat, lng".
+     *
+     * @return array A list of the latitude and the longitude, or of two nulls
+     * when the value is invalid.
+     */
+    protected function parseMappingMarker($value): array
+    {
+        $value = is_scalar($value) ? trim((string) $value) : '';
+        $parts = array_map('trim', explode(strpos($value, '/') === false ? ',' : '/', $value));
+        return count($parts) === 2 && is_numeric($parts[0]) && is_numeric($parts[1])
+            ? $parts
+            : [null, null];
     }
 
     /**
