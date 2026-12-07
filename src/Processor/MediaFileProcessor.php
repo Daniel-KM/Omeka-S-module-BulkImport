@@ -3,6 +3,7 @@
 namespace BulkImport\Processor;
 
 use ArrayObject;
+use BulkImport\Stdlib\MessageStore;
 
 /**
  * Attach files to the items named like them, for example "abc_0012.xml" or
@@ -27,9 +28,12 @@ class MediaFileProcessor extends MediaProcessor
         $name = $data['o:item'] ?? null;
         $name = is_array($name) ? reset($name) : $name;
         if (is_string($name) && $name !== '') {
-            $itemId = $this->findItemFromName($name);
-            // Else the parent reports that the name is not an item.
-            if ($itemId) {
+            $countErrors = $this->countErrors($resource['messageStore']);
+            $itemId = $this->findItemFromName($name, $resource['messageStore']);
+            if ($this->countErrors($resource['messageStore']) > $countErrors) {
+                // A duplicate identifier: the file is not attached.
+                $data['o:item'] = null;
+            } elseif ($itemId) {
                 $resource['o:item'] = [
                     'o:id' => $itemId,
                     'checked_id' => true,
@@ -38,6 +42,7 @@ class MediaFileProcessor extends MediaProcessor
                 ];
                 $data['o:item'] = $resource['o:item'];
             }
+            // Else the parent reports that the name is not an item.
         }
         return parent::fillResourceSpecific($resource, $data, $mainResourceName);
     }
@@ -68,15 +73,26 @@ class MediaFileProcessor extends MediaProcessor
         return $this->skippedFiles[$filename] ? null : $resource;
     }
 
-    protected function findItemFromName(string $name): ?int
+    /**
+     * Get the item of the first candidate name.
+     *
+     * A duplicate identifier is logged as a warning, or as an error when not
+     * allowed, and stops the search, so the file is never attached to the item
+     * of a shorter name.
+     */
+    protected function findItemFromName(string $name, ?MessageStore $messageStore = null): ?int
     {
+        $countErrors = $this->countErrors($messageStore);
         foreach ($this->nameCandidates($name) as $candidate) {
-            $itemId = $this->bulkIdentifiers->findResourcesFromIdentifiers($candidate, $this->identifierNames, 'items');
+            $itemId = $this->bulkIdentifiers->findResourcesFromIdentifiers($candidate, $this->identifierNames, 'items', $messageStore);
             if (is_array($itemId)) {
                 $itemId = reset($itemId) ?: null;
             }
             if ($itemId) {
                 return (int) $itemId;
+            }
+            if ($this->countErrors($messageStore) > $countErrors) {
+                return null;
             }
         }
         return null;
@@ -96,5 +112,10 @@ class MediaFileProcessor extends MediaProcessor
             $candidates[] = $name;
         }
         return $candidates;
+    }
+
+    protected function countErrors(?MessageStore $messageStore): int
+    {
+        return $messageStore ? count($messageStore->getErrors(), COUNT_RECURSIVE) : 0;
     }
 }
