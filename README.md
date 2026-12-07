@@ -44,6 +44,10 @@ xlt 1. Some specific readers or processors may need some other modules.
 Since 3.4.63, the module requires php 8.1. Since 3.4.66, it requires the modules
 [Common], [Log] and [Mapper].
 
+With big bases or on shared hosts, it is recommended to install the optional
+module [Job Queue] to avoid to overload the server when importing data and
+files.
+
 **Warning**: Some parts of this module may not support use of remote files: only
 files saved locally on the server may be managed.
 
@@ -127,6 +131,19 @@ The config can be selected in the first form. New config can be added in the
 directory "data/mapping" of the module (default ones) or in the directory
 "files/mapping" of Omeka (user ones, deprecated: use config files preferably).
 They can be edited online in the menu "Mappings" too.
+
+### Files of a directory
+
+The importer "Directory - Files of items" attaches the files of a directory to
+existing items, for example the subtitles of videos (vtt, srt) or the tables of
+contents (xml tei). The directory is inside the directory of the module [File Sideload],
+that should be installed. The files are filtered by media types or extensions.
+
+The item of each file is the one whose identifier (`dcterms:identifier` by
+default) is the base name of the file. When no item is found, the last segments
+separated by `_`, `-` or `.` are removed when they are a page number or a code
+of language: `abc_0012.xml` and `abc_fr.vtt` are attached to the item `abc`. A
+file already attached to the item is skipped, so the import can be rerun.
 
 ### Config files
 
@@ -577,6 +594,7 @@ and for the institutional repository of student works [Dante] of the [Universit√
 [Lisez-moi]: https://gitlab.com/Daniel-KM/Omeka-S-module-BulkImport/-/blob/master/LISEZMOI.md
 [Omeka S]: https://omeka.org/s
 [CSV Import]: https://omeka.org/s/modules/CSVImport
+[File Sideload]: https://omeka.org/s/modules/FileSideload
 [Omeka Classic]: https://omeka.org/classic
 [Import plugin]: https://github.com/BibLibre/Omeka-plugin-Import
 [Common]: https://gitlab.com/Daniel-KM/Omeka-S-module-Common
@@ -613,5 +631,6 @@ and for the institutional repository of student works [Dante] of the [Universit√
 [Le Menestrel]: http://www.menestrel.fr
 [Dante]: https://dante.univ-tlse2.fr
 [Universit√© de Toulouse Jean-Jaur√®s]: https://www.univ-tlse2.fr
+[Job Queue]: https://gitlab.com/Daniel-KM/Omeka-S-module-JobQueue
 [GitLab]: https://gitlab.com/Daniel-KM
 [Daniel-KM]: https://gitlab.com/Daniel-KM "Daniel Berthereau"

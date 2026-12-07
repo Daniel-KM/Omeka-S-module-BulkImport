@@ -126,6 +126,21 @@ ou dans le dossier "files/mapping" d’Omeka (obsolète : utiliser de préféren
 les fichiers de configuration). Ils peuvent être être édités en ligne dans le
 menu « Alignements » également.
 
+### Fichiers d’un dossier
+
+L’importeur « Dossier - Fichiers des contenus » joint les fichiers d’un dossier
+à des contenus existants, par exemple les sous-titres de vidéos (vtt, srt) ou
+les tables des matières (xml tei). Le dossier est dans le dossier du module [File Sideload],
+qui doit être installé. Les fichiers sont filtrés par types de média ou par
+extensions.
+
+Le contenu de chaque fichier est celui dont l’identifiant (`dcterms:identifier`
+par défaut) est le nom de base du fichier. Si aucun contenu n’est trouvé, les
+derniers segments séparés par `_`, `-` ou `.` sont retirés lorsqu’ils sont un
+numéro de page ou un code de langue : `abc_0012.xml` et `abc_fr.vtt` sont joints
+au contenu `abc`. Un fichier déjà joint au contenu est ignoré : l’import peut
+donc être relancé.
+
 ### Fichiers de configuration
 
 Le fichier de configuration contient quatre sections.
@@ -591,6 +606,7 @@ l’entrepôt institutionnel des travaux étudiants [Dante] de l’[Université 
 [English readme]: https://gitlab.com/Daniel-KM/Omeka-S-module-BulkImport/-/blob/master/README.md
 [Omeka S]: https://omeka.org/s
 [CSV Import]: https://omeka.org/s/modules/CSVImport
+[File Sideload]: https://omeka.org/s/modules/FileSideload
 [Omeka Classic]: https://omeka.org/classic
 [Import plugin]: https://github.com/BibLibre/Omeka-plugin-Import
 [Common]: https://gitlab.com/Daniel-KM/Omeka-S-module-Common
