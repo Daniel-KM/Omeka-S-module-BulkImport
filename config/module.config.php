@@ -72,6 +72,7 @@ return [
             Form\Processor\OmekaSProcessorParamsForm::class => Service\Form\FormFactory::class,
             Form\Processor\ResourceProcessorConfigForm::class => Service\Form\FormFactory::class,
             Form\Processor\ResourceProcessorParamsForm::class => Service\Form\FormFactory::class,
+            Form\Reader\DirectoryReaderParamsForm::class => Service\Form\FormFactory::class,
             Form\Reader\CsvReaderConfigForm::class => Service\Form\FormFactory::class,
             Form\Reader\CsvReaderParamsForm::class => Service\Form\FormFactory::class,
             Form\Reader\JsonReaderConfigForm::class => Service\Form\FormFactory::class,
@@ -318,6 +319,7 @@ return [
             Reader\CsvReader::class => Reader\CsvReader::class,
             Reader\TsvReader::class => Reader\TsvReader::class,
             Reader\OpenDocumentSpreadsheetReader::class => Reader\OpenDocumentSpreadsheetReader::class,
+            Reader\DirectoryReader::class => Reader\DirectoryReader::class,
             // TODO Deprecated these reader and create pofiles for json/sql/xml/spreadsheet readers.
             Reader\ContentDmReader::class => Reader\ContentDmReader::class,
             Reader\OmekaSReader::class => Reader\OmekaSReader::class,
@@ -327,6 +329,7 @@ return [
             Processor\ItemProcessor::class => Processor\ItemProcessor::class,
             Processor\ItemSetProcessor::class => Processor\ItemSetProcessor::class,
             Processor\MediaProcessor::class => Processor\MediaProcessor::class,
+            Processor\MediaFileProcessor::class => Processor\MediaFileProcessor::class,
             Processor\ResourceProcessor::class => Processor\ResourceProcessor::class,
             Processor\AssetProcessor::class => Processor\AssetProcessor::class,
             // TODO Deprecated these processors and create meta-processor.

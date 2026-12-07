@@ -597,6 +597,23 @@ class BulkFile extends AbstractPlugin
      *
      * @return array List of filepaths relative to the main directory.
      */
+    /**
+     * List the files of a directory inside the sideload directory.
+     *
+     * @return array|null Paths relative to the sideload directory, or null when
+     * the directory is invalid.
+     */
+    public function listFilesOfDirectory(string $directory, bool $recursive = false, ?ErrorStore $messageStore = null): ?array
+    {
+        $realPath = $this->verifyFile($directory, $messageStore, true);
+        return $realPath === null ? null : $this->listFiles($realPath, $recursive);
+    }
+
+    public function getSideloadPath(): ?string
+    {
+        return $this->sideloadPath ?: null;
+    }
+
     protected function listFiles(string $directory, bool $recursive = false): array
     {
         $dir = new \SplFileInfo($directory);
