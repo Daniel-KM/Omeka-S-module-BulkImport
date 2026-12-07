@@ -136,10 +136,17 @@ class XmlReader extends AbstractMultiplePaginatedReader
                     );
                     return parent::isValid();
                 }
-                // Use Mapper module's data/mapping directory.
-                $moduleConfigPath = dirname(__DIR__, 4) . '/Mapper/data/mapping/' . mb_substr($configName, mb_strpos($configName, ':') + 1, mb_strpos($configName, '/') - mb_strpos($configName, ':'));
+                // Use Mapper module's data/mapping directory. The paths are
+                // compared resolved, like the file path.
+                $mappingPath = $this->mapperMappingPath();
+                $moduleConfigPath = $mappingPath
+                    ? $mappingPath . '/' . mb_substr($configName, mb_strpos($configName, ':') + 1, mb_strpos($configName, '/') - mb_strpos($configName, ':'))
+                    : null;
                 $filesPath = $this->getServiceLocator()->get('Config')['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files');
-                if (strpos($filepath, $moduleConfigPath) !== 0 && strpos($filepath, $filesPath) !== 0) {
+                $filesPath = realpath($filesPath) ?: $filesPath;
+                if (($moduleConfigPath === null || strpos($filepath, $moduleConfigPath) !== 0)
+                    && strpos($filepath, $filesPath) !== 0
+                ) {
                     $this->lastErrorMessage = new PsrMessage(
                         'Xslt filepath "{filename}" is invalid: it should be a relative path from Omeka root or directory "files/xsl".', // @translate
                         ['filename' => $configName]
@@ -486,6 +493,21 @@ class XmlReader extends AbstractMultiplePaginatedReader
         return array_filter($result);
     }
 
+    /**
+     * Get the resolved path of the directory "data/mapping" of the module Mapper.
+     *
+     * The path of the module is the one registered by Omeka, so it may be in
+     * "modules/" or in "composer-addons/modules/", or be a symbolic link.
+     */
+    protected function mapperMappingPath(): ?string
+    {
+        $module = $this->getServiceLocator()->get('Omeka\ModuleManager')->getModule('Mapper');
+        if (!$module || !$module->getModuleFilePath()) {
+            return null;
+        }
+        return realpath(dirname($module->getModuleFilePath()) . '/data/mapping') ?: null;
+    }
+
     protected function xslpath(?string $xslpath): ?string
     {
         if (!$xslpath) {
@@ -495,7 +517,11 @@ class XmlReader extends AbstractMultiplePaginatedReader
             $xslpath = $this->basePath . '/mapping/' . mb_substr($xslpath, 5);
         } elseif (mb_substr($xslpath, 0, 7) === 'module:') {
             // Use Mapper module's data/mapping directory.
-            $xslpath = dirname(__DIR__, 4) . '/modules/Mapper/data/mapping/' . mb_substr($xslpath, 7);
+            $mappingPath = $this->mapperMappingPath();
+            if (!$mappingPath) {
+                return null;
+            }
+            $xslpath = $mappingPath . '/' . mb_substr($xslpath, 7);
         } else {
             return null;
         }
