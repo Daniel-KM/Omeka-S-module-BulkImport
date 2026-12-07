@@ -17,6 +17,7 @@ class ExtractMediaMetadataFactory implements FactoryInterface
         return new ExtractMediaMetadata(
             $services->get('Omeka\Logger'),
             $services->get('Mapper\Mapper'),
+            $services->get('Mapper\MappingPaths'),
             $plugins->get('extractDataFromPdf'),
             $basePath,
             (bool) $settings->get('bulkimport_extract_metadata_log', false)

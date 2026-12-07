@@ -3,6 +3,7 @@
 namespace BulkImport\Mvc\Controller\Plugin;
 
 use Mapper\Stdlib\Mapper;
+use Mapper\Stdlib\MappingPaths;
 use JamesHeinrich\GetID3\GetID3;
 use Laminas\Log\Logger;
 use Laminas\Mvc\Controller\Plugin\AbstractPlugin;
@@ -22,6 +23,11 @@ class ExtractMediaMetadata extends AbstractPlugin
      * @var \Mapper\Stdlib\Mapper
      */
     protected $mapper;
+
+    /**
+     * @var \Mapper\Stdlib\MappingPaths
+     */
+    protected $mappingPaths;
 
     /**
      * @var \BulkImport\Mvc\Controller\Plugin\ExtractDataFromPdf
@@ -60,12 +66,14 @@ class ExtractMediaMetadata extends AbstractPlugin
     public function __construct(
         Logger $logger,
         Mapper $mapper,
+        MappingPaths $mappingPaths,
         ExtractDataFromPdf $extractDataFromPdf,
         string $basePath,
         bool $logExtractedMetadata
     ) {
         $this->logger = $logger;
         $this->mapper = $mapper;
+        $this->mappingPaths = $mappingPaths;
         $this->extractDataFromPdf = $extractDataFromPdf;
         $this->basePath = $basePath;
         $this->logExtractedMetadata = $logExtractedMetadata;
@@ -98,6 +106,10 @@ class ExtractMediaMetadata extends AbstractPlugin
         // TODO Merge with AbstractResourceProcessor.
         // Here, the mapping reference is used as mapping name.
         $mappingReference = 'module:file/file.' . strtr($mediaType, ['/' => '_']) . '.jsdot.ini';
+        // Most media types have no mapping, so nothing to extract.
+        if (!$this->mappingPaths->resolve($mappingReference)) {
+            return null;
+        }
         $mapping = $this->mapper->__invoke($mediaType, $mappingReference)->getMapperConfig()->getMapping();
         if ($mapping === null) {
             return null;
