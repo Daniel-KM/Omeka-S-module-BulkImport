@@ -609,6 +609,38 @@ class BulkFile extends AbstractPlugin
         return $realPath === null ? null : $this->listFiles($realPath, $recursive);
     }
 
+    /**
+     * List the first directories of the sideload directory, recursively.
+     *
+     * @return string[] Paths relative to the sideload directory, sorted.
+     */
+    public function listDirectories(int $max = 1000): array
+    {
+        if (!$this->sideloadPath || !is_dir($this->sideloadPath)) {
+            return [];
+        }
+
+        $dir = new \RecursiveDirectoryIterator($this->sideloadPath, \FilesystemIterator::SKIP_DOTS);
+        // Skip the directories that cannot be read to avoid an exception.
+        $dir = new \RecursiveCallbackFilterIterator($dir, fn ($current) => $current->isDir()
+            && $current->isReadable()
+            && $current->isExecutable());
+        $iterator = new \RecursiveIteratorIterator($dir, \RecursiveIteratorIterator::SELF_FIRST);
+
+        $lengthDir = strlen($this->sideloadPath) + 1;
+        $directories = [];
+        foreach ($iterator as $filepath => $file) {
+            if ($this->verifyFile($filepath, null, true) !== null) {
+                $directories[] = substr($filepath, $lengthDir);
+                if (count($directories) >= $max) {
+                    break;
+                }
+            }
+        }
+        natcasesort($directories);
+        return array_values($directories);
+    }
+
     public function getSideloadPath(): ?string
     {
         return $this->sideloadPath ?: null;

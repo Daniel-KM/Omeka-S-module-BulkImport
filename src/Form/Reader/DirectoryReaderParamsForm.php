@@ -13,18 +13,23 @@ class DirectoryReaderParamsForm extends Form
 
     public function init(): void
     {
+        $directories = $this->getServiceLocator()->get('ControllerPluginManager')->get('bulkFile')->listDirectories();
         $this
             ->setAttribute('id', 'bulk-importer-form')
             ->add([
                 'name' => 'directory',
-                'type' => Element\Text::class,
+                'type' => Element\Select::class,
                 'options' => [
                     'label' => 'Directory', // @translate
-                    'info' => 'Path of the directory of the files, relative to the directory of the module File Sideload. Each file is attached to the item with the identifier of the same name, without extension, page number or language code, for example "abc_0012.xml" or "abc_fr.vtt" for the item "abc".', // @translate
+                    'info' => 'Directory of the files, inside the directory of the module File Sideload (first 1000 directories). Each file is attached to the item with the identifier of the same name, without extension, page number or language code, for example "abc_0012.xml" or "abc_fr.vtt" for the item "abc".', // @translate
+                    'value_options' => ['/' => '/'] + array_combine($directories, $directories),
+                    'empty_option' => '',
                 ],
                 'attributes' => [
                     'id' => 'directory',
                     'required' => true,
+                    'class' => 'chosen-select',
+                    'data-placeholder' => 'Select a directory…', // @translate
                 ],
             ])
             ->add([
