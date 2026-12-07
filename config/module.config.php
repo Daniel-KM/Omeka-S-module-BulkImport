@@ -337,4 +337,13 @@ return [
             Processor\OmekaSProcessor::class => Processor\OmekaSProcessor::class,
         ],
     ],
+    // Rules of the background jobs for the module Job Queue, used only when it
+    // is installed: merge the jobs dispatched again before they start and limit
+    // the number of heavy jobs running at the same time.
+    'jobqueue' => [
+        'jobs' => [
+            'BulkImport\Job\ExtractMediaMetadata' => [
+            ],
+        ],
+    ],
 ];
