@@ -1,8 +1,7 @@
 'use strict';
 
-(function ($) {
-    $(document).ready(function() {
-
+(function () {
+    const init = () => {
         /**
          * Adapted from https://codemirror.net/demo/xmlcomplete.html
          */
@@ -129,6 +128,7 @@
             hintOptions: {schemaInfo: tags},
             readOnly: !window.location.href.includes('/edit'),
         });
+    };
 
-    });
-})(jQuery);
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+})();

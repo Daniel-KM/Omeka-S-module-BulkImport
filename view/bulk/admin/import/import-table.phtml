@@ -20,8 +20,8 @@ $this->headScript()
 ?>
 
 <script>
-$(document).ready(function(){
-    $('.confirm-action').click(function(){
+$(function(){
+    $('.confirm-action').on('click', function(){
         return window.confirm(<?= json_encode($translate('Remove imported resources?')) ?>);
     });
 });
