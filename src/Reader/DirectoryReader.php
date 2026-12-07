@@ -28,6 +28,12 @@ class DirectoryReader extends AbstractReader
     public function isValid(): bool
     {
         $this->lastErrorMessage = null;
+        if (!$this->getServiceLocator()->get('Omeka\Media\Ingester\Manager')->has('sideload')) {
+            $this->lastErrorMessage = new PsrMessage(
+                'The module File Sideload is required to import the files of a directory.' // @translate
+            );
+            return false;
+        }
         $directory = trim((string) $this->getParam('directory'));
         if ($directory === '') {
             $this->lastErrorMessage = new PsrMessage('The directory is not set.'); // @translate

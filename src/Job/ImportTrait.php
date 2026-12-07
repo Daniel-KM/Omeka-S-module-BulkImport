@@ -487,6 +487,27 @@ trait ImportTrait
     }
 
     /**
+     * Get the media ingesters of a resource that are not available.
+     *
+     * @return array Names as keys.
+     */
+    protected function missingIngesters(array $resource): array
+    {
+        $ingesterManager = $this->getServiceLocator()->get('Omeka\Media\Ingester\Manager');
+        $medias = ($resource['resource_name'] ?? null) === 'media'
+            ? [$resource]
+            : ($resource['o:media'] ?? []);
+        $missing = [];
+        foreach ($medias as $media) {
+            $ingester = is_array($media) && empty($media['o:id']) ? (string) ($media['o:ingester'] ?? '') : '';
+            if ($ingester !== '' && !$ingesterManager->has($ingester)) {
+                $missing[$ingester] = true;
+            }
+        }
+        return $missing;
+    }
+
+    /**
      * Get the list of identifiers without any check.
      */
     protected function prepareListOfIdentifiers(): self
@@ -501,6 +522,7 @@ trait ImportTrait
 
         $skip = $this->toSkip;
         $maxRemaining = $this->maxEntries;
+        $missingIngesters = [];
 
         // Manage the case where the reader is zero-based or one-based.
         // Note: AppendIterator can return the same index multiple times (inner
@@ -579,9 +601,22 @@ trait ImportTrait
             }
 
             $this->bulkIdentifiers->extractSourceIdentifiers($resource);
+            $missingIngesters += $this->missingIngesters($resource);
         }
 
         $this->bulkIdentifiers->finalizeStorageIdentifiers($this->resourceName);
+
+        if ($missingIngesters) {
+            $this->logger->err(
+                'Media ingesters not available: {ingesters}. Check if the modules that manage them are installed and active, for example File Sideload for local files.', // @translate
+                ['ingesters' => implode(', ', array_keys($missingIngesters))]
+            );
+            if ($this->processingError === 'stop_on_error') {
+                throw new RuntimeException(
+                    'Import ended: some media ingesters are not available.' // @translate
+                );
+            }
+        }
 
         $this->logger->notice(
             'End of initial listing of {total} ids from {count} source identifiers.', // @translate

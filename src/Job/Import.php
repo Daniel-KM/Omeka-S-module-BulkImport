@@ -117,6 +117,10 @@ class Import extends AbstractJob
         $this->bulkIdentifiers->setIdentifierNames($this->identifierNames);
 
         if (!$this->reader->isValid()) {
+            $message = $this->reader->getLastErrorMessage();
+            if ($message) {
+                $this->logger->err($message);
+            }
             throw new RuntimeException(
                 'Import ended: the reader is not valid.' // @translate
             );
