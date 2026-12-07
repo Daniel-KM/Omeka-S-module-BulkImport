@@ -159,6 +159,13 @@ class ImportTest extends AbstractHttpControllerTestCase
     protected static $pendingReset = true;
 
     /**
+     * The exception of the last job, when it failed.
+     *
+     * @var \Common\Job\Exception\RuntimeException|null
+     */
+    protected $jobException;
+
+    /**
      * @dataProvider sourceProvider
      */
     public function testPerformCreate($filepath, $totals, $resetResources = true, $createItem = false): void
@@ -484,7 +491,228 @@ class ImportTest extends AbstractHttpControllerTestCase
 
         $messages = implode("\n", $connection->fetchFirstColumn('SELECT CONCAT(message, " ", COALESCE(context, "")) FROM log WHERE id > ?', [$maxLogId]));
         $this->assertStringNotContainsString('Media must set a valid ingester', $messages);
-        $this->assertStringContainsString('is not available', $messages);
+        $this->assertStringContainsString('Media ingesters not available: {ingesters}. Check if the modules that manage them are installed and active, for example File Sideload for local files. {"ingesters":"sideload"}', $messages);
+        // The import is stopped before the check of each entry.
+        $this->assertStringNotContainsString('Start checking of source data', $messages);
+        // The import is stopped on error, so the job fails.
+        $this->assertNotNull($this->jobException);
+    }
+
+    /**
+     * The markers of the module Mapping are imported as geographic features
+     * since its version 2, and an invalid marker does not stop the import.
+     */
+    public function testMappingMarkers(): void
+    {
+        $services = $this->getApplicationServiceLocator();
+        if (!$services->get('Omeka\ApiAdapterManager')->has('mapping_features')) {
+            $this->markTestSkipped('The module Mapping 2 is not installed.');
+        }
+        $connection = $services->get('Omeka\Connection');
+        $maxItemId = (int) $connection->fetchOne('SELECT MAX(id) FROM item');
+
+        $this->performProcessForFile($this->basepath . 'spreadsheet/test_mapping_marker.csv');
+
+        $points = $connection->fetchAllKeyValue(
+            'SELECT `value`.`value`, ST_AsText(`mapping_feature`.`geography`) FROM `mapping_feature` JOIN `value` ON `value`.`resource_id` = `mapping_feature`.`item_id` WHERE `mapping_feature`.`item_id` > ? AND `value`.`property_id` = 1',
+            [$maxItemId]
+        );
+        ksort($points);
+        $this->assertSame([
+            'Marker with comma' => 'POINT(1.44 43.6)',
+            'Marker with slash' => 'POINT(2.35 48.85)',
+        ], $points);
+    }
+
+    /**
+     * The files of a directory are attached to the items named like them, once.
+     */
+    public function testPerformDirectoryFiles(): void
+    {
+        $services = $this->getApplicationServiceLocator();
+        if (!$services->get('Omeka\Media\Ingester\Manager')->has('sideload')) {
+            // The import stops early with a simple message.
+            $connection = $services->get('Omeka\Connection');
+            $maxLogId = (int) $connection->fetchOne('SELECT MAX(id) FROM log');
+            $data = include dirname(__DIR__, 3) . '/data/importers/directory - files.php';
+            $this->performProcess($data, ['directory' => 'videos']);
+            $this->assertNotNull($this->jobException);
+            $messages = implode("\n", $connection->fetchFirstColumn('SELECT message FROM log WHERE id > ?', [$maxLogId]));
+            $this->assertStringContainsString('The module File Sideload is required', $messages);
+            $this->assertStringNotContainsString('Start checking of source data', $messages);
+            return;
+        }
+
+        $item = $this->api->create('items', [
+            'dcterms:identifier' => [['type' => 'literal', 'property_id' => 10, '@value' => 'ms-1']],
+        ])->getContent();
+
+        $files = [
+            'ms-1_fr.vtt' => "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nTexte\n",
+            'ms-1_003.srt' => "1\n00:00:01,000 --> 00:00:02,000\nText\n",
+            'unknown.vtt' => "WEBVTT\n",
+            'ms-1.mp4' => 'x',
+        ];
+        try {
+            $this->withSideloadDirectory($files, function (): void {
+                $data = include dirname(__DIR__, 3) . '/data/importers/directory - files.php';
+                $readerParams = ['directory' => 'videos', 'media_types' => ['text/vtt', 'srt'], 'recursive' => false];
+                $this->performProcess($data, $readerParams);
+                $this->assertNull($this->jobException);
+                // The attached files are skipped when the import is rerun.
+                $this->performProcess($data, $readerParams);
+            });
+            $sources = $services->get('Omeka\Connection')->fetchFirstColumn(
+                'SELECT `source` FROM `media` WHERE `item_id` = ? ORDER BY `source`',
+                [$item->id()]
+            );
+            $this->assertSame(['videos/ms-1_003.srt', 'videos/ms-1_fr.vtt'], $sources);
+        } finally {
+            $this->api->delete('items', $item->id());
+        }
+    }
+
+    /**
+     * A file is not attached when its identifier is duplicated, and never to
+     * the item of a shorter name, unless the duplicates are allowed.
+     *
+     * @dataProvider duplicateIdentifiersProvider
+     */
+    public function testPerformDirectoryFilesWithDuplicateIdentifiers(bool $allowDuplicates, string $expectedMessage, int $expectedFirst): void
+    {
+        $services = $this->getApplicationServiceLocator();
+        if (!$services->get('Omeka\Media\Ingester\Manager')->has('sideload')) {
+            $this->markTestSkipped('The module File Sideload is not installed.');
+        }
+
+        $identifier = fn (string $value) => ['dcterms:identifier' => [['type' => 'literal', 'property_id' => 10, '@value' => $value]]];
+        $items = [
+            $this->api->create('items', $identifier('dup-1'))->getContent(),
+            $this->api->create('items', $identifier('dup-1'))->getContent(),
+            $this->api->create('items', $identifier('dup'))->getContent(),
+        ];
+        $connection = $services->get('Omeka\Connection');
+        $maxLogId = (int) $connection->fetchOne('SELECT MAX(id) FROM log');
+        try {
+            $this->withSideloadDirectory(['dup-1_fr.vtt' => "WEBVTT\n"], function () use ($allowDuplicates): void {
+                $data = include dirname(__DIR__, 3) . '/data/importers/directory - files.php';
+                $data['o:config']['processor']['allow_duplicate_identifiers'] = $allowDuplicates;
+                $this->performProcess($data, ['directory' => 'videos', 'media_types' => ['vtt']]);
+            });
+            $totals = array_map(fn ($item) => (int) $connection->fetchOne('SELECT COUNT(*) FROM `media` WHERE `item_id` = ?', [$item->id()]), $items);
+            $this->assertSame([$expectedFirst, 0, 0], $totals);
+            $messages = implode("\n", $connection->fetchFirstColumn('SELECT message FROM log WHERE id > ?', [$maxLogId]));
+            $this->assertStringContainsString('Identifier "{identifier}" is not unique ({count} values). First is #{id}.', $messages);
+            $this->assertStringContainsString($expectedMessage, $messages);
+        } finally {
+            foreach ($items as $item) {
+                $this->api->delete('items', $item->id());
+            }
+        }
+    }
+
+    public function duplicateIdentifiersProvider(): array
+    {
+        return [
+            'not allowed' => [false, 'Duplicate identifiers are not allowed.', 0],
+            'allowed' => [true, 'Created media #{media_id} (item #{item_id})', 1],
+        ];
+    }
+
+    /**
+     * Run a callback with files in the directory "videos" of a temporary
+     * sideload directory.
+     */
+    protected function withSideloadDirectory(array $files, callable $callback): void
+    {
+        $services = $this->getApplicationServiceLocator();
+        $settings = $services->get('Omeka\Settings');
+        $previous = [
+            'file_sideload_directory' => $settings->get('file_sideload_directory'),
+            'file_sideload_delete_file' => $settings->get('file_sideload_delete_file'),
+            'file_sideload_mode' => $settings->get('file_sideload_mode'),
+            'disable_file_validation' => $settings->get('disable_file_validation'),
+        ];
+        $directory = sys_get_temp_dir() . '/bulkimport_directory_' . bin2hex(random_bytes(4));
+        mkdir($directory . '/videos', 0775, true);
+        foreach ($files as $file => $content) {
+            file_put_contents($directory . '/videos/' . $file, $content);
+        }
+
+        try {
+            $settings->set('file_sideload_directory', $directory);
+            $settings->set('file_sideload_delete_file', 'no');
+            $settings->set('file_sideload_mode', 'copy');
+            $settings->set('disable_file_validation', true);
+            $services->setAllowOverride(true);
+            // The validator is cached in the services that use it.
+            $services->setService('Omeka\File\Validator', $services->build('Omeka\File\Validator'));
+            $services->setService('Omeka\File\TempFileFactory', $services->build('Omeka\File\TempFileFactory'));
+            $services->setAllowOverride(false);
+            $plugins = $services->get('ControllerPluginManager');
+            $plugins->setAllowOverride(true);
+            $plugins->setService('bulkFile', (new \BulkImport\Service\ControllerPlugin\BulkFileFactory())($services, 'bulkFile'));
+            $plugins->setAllowOverride(false);
+            $ingesters = $services->get('Omeka\Media\Ingester\Manager');
+            $ingesters->setAllowOverride(true);
+            $ingesters->setService('sideload', $ingesters->build('sideload'));
+            $ingesters->setAllowOverride(false);
+
+            $callback();
+        } finally {
+            foreach ($previous as $name => $value) {
+                $settings->set($name, $value);
+            }
+            foreach (array_keys($files) as $file) {
+                @unlink($directory . '/videos/' . $file);
+            }
+            @rmdir($directory . '/videos');
+            @rmdir($directory);
+        }
+    }
+
+    protected function performProcess(array $data, array $readerParams): void
+    {
+        $user = $this->auth->getIdentity();
+        if ($user && !$this->entityManager->contains($user)) {
+            $user = $this->entityManager->getRepository(\Omeka\Entity\User::class)->find($user->getId());
+            $this->auth->getStorage()->write($user);
+        }
+
+        $importer = new \BulkImport\Entity\Importer();
+        $importer
+            ->setOwner($user)
+            ->setLabel($data['o:label'])
+            ->setReader($data['o-bulk:reader'])
+            ->setMapper($data['o-bulk:mapper'])
+            ->setProcessor($data['o-bulk:processor'])
+            ->setConfig($data['o:config']);
+        $this->entityManager->persist($importer);
+
+        $import = new \BulkImport\Entity\Import();
+        $import
+            ->setImporter($importer)
+            ->setParams([
+                'reader' => $readerParams,
+                'processor' => $data['o:config']['processor'],
+            ]);
+        $this->entityManager->persist($import);
+        $this->entityManager->flush();
+
+        $job = new Job();
+        $job->setStatus(Job::STATUS_STARTING);
+        $job->setClass(Import::class);
+        $job->setArgs(['bulk_import_id' => $import->getId()]);
+        $job->setOwner($user);
+        $this->entityManager->persist($job);
+        $this->entityManager->flush();
+
+        $this->jobException = null;
+        try {
+            (new Import($job, $this->getApplicationServiceLocator()))->perform();
+        } catch (\Common\Job\Exception\RuntimeException $e) {
+            $this->jobException = $e;
+        }
     }
 
     protected function patchFixtureId(string $filepath, int $actualId): void
@@ -586,8 +814,14 @@ class ImportTest extends AbstractHttpControllerTestCase
         $this->entityManager->persist($job);
         $this->entityManager->flush();
 
+        // A job that fails, like a stop on error, ends with an exception.
+        $this->jobException = null;
         $import = new Import($job, $this->getApplicationServiceLocator());
-        $import->perform();
+        try {
+            $import->perform();
+        } catch (\Common\Job\Exception\RuntimeException $e) {
+            $this->jobException = $e;
+        }
 
         return $job;
     }
