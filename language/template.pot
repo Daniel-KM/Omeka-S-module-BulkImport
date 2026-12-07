@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,11 +16,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: data/scripts/upgrade_vocabulary.php:19
-#, php-format
-msgid "This module requires module %1$s version %2$s or greater."
-msgstr ""
 
 #: data/scripts/upgrade.php:33 Module.php:68
 #, php-format
@@ -511,6 +506,10 @@ msgstr ""
 msgid "TSV (tab-separated values) - Items"
 msgstr ""
 
+#: data/importers/directory - files.php:5
+msgid "Directory - Files of items"
+msgstr ""
+
 #: data/importers/csv - item_sets.php:5
 msgid "CSV - Item sets"
 msgstr ""
@@ -597,10 +596,6 @@ msgstr ""
 msgid ""
 "Consolidated upgrade completed successfully. The module has been upgraded "
 "from version {old_version} to the current structure."
-msgstr ""
-
-#: data/scripts/upgrade_vocabulary.php:36
-msgid "The vocabulary \"{vocabulary}\" was updated successfully."
 msgstr ""
 
 #: data/scripts/upgrade.php:76 data/scripts/upgrade.php:83 Module.php:82
@@ -728,15 +723,33 @@ msgid ""
 "standard csv format."
 msgstr ""
 
-#: Module.php:420
+#: data/scripts/upgrade.php:842
+msgid ""
+"The optional module {link}Job Queue{link_end} can be installed to avoid "
+"running the same background jobs several times in parallel and to limit the "
+"number of heavy jobs running at the same time."
+msgstr ""
+
+#: data/scripts/upgrade.php:868
+msgid ""
+"A new importer allows to attach the files of a directory to the items with "
+"the same identifier, for example the subtitles of videos or the tables of "
+"contents."
+msgstr ""
+
+#: data/scripts/upgrade.php:876
+msgid "The vocabularies \"{prefixes}\" were updated."
+msgstr ""
+
+#: Module.php:410
 msgid "Data extracted for media #{media_id}."
 msgstr ""
 
-#: Module.php:425 src/Job/ExtractMediaMetadata.php:166
+#: Module.php:415 src/Job/ExtractMediaMetadata.php:165
 msgid "Media #{media_id}: an issue occurred during update: {exception}."
 msgstr ""
 
-#: tests/BulkImportTest/Job/ImportTest.php:536
+#: tests/BulkImportTest/Job/ImportTest.php:764
 #, php-format
 msgid "No argument files (%s)."
 msgstr ""
@@ -866,7 +879,7 @@ msgstr ""
 msgid "File \"{filename}\" is empty."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:522 src/Reader/XmlReader.php:448
+#: src/Mvc/Controller/Plugin/BulkFile.php:522 src/Reader/XmlReader.php:455
 msgid "File \"{filename}\" is not readable."
 msgstr ""
 
@@ -897,91 +910,91 @@ msgstr ""
 msgid "Url is not valid."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:682
+#: src/Mvc/Controller/Plugin/BulkFile.php:731
 msgid "Cannot sideload file: configuration of module File Sideload not ready."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:692
+#: src/Mvc/Controller/Plugin/BulkFile.php:741
 msgid "Cannot sideload file: no file path."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:708
+#: src/Mvc/Controller/Plugin/BulkFile.php:757
 msgid "Cannot sideload file \"{filepath}\": path invalid or no file."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:721
+#: src/Mvc/Controller/Plugin/BulkFile.php:770
 msgid ""
 "Cannot sideload file \"{filepath}\": file not inside sideload directory."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:732
+#: src/Mvc/Controller/Plugin/BulkFile.php:781
 msgid "Cannot sideload directory \"{filepath}\": not a directory."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:741
+#: src/Mvc/Controller/Plugin/BulkFile.php:790
 msgid "Cannot sideload file \"{filepath}\": not a file."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:751
+#: src/Mvc/Controller/Plugin/BulkFile.php:800
 msgid "Cannot sideload file \"{filepath}\": file is not readable."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:761
+#: src/Mvc/Controller/Plugin/BulkFile.php:810
 msgid ""
 "Cannot sideload file \"{filepath}\": File Sideload option \"delete\" is set, "
 "but file is not writeable."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:811
+#: src/Mvc/Controller/Plugin/BulkFile.php:860
 msgid ""
 "Error validating \"{file}\". Cannot store files with the media type "
 "\"{media_type}\"."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:826
+#: src/Mvc/Controller/Plugin/BulkFile.php:875
 msgid ""
 "Error validating \"{file}\". Cannot store files with the resolved extension "
 "\"{extension}\"."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:861
+#: src/Mvc/Controller/Plugin/BulkFile.php:910
 msgid "Unable to move uploaded file to {filename}"
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:896
+#: src/Mvc/Controller/Plugin/BulkFile.php:945
 msgid ""
 "In the current version of Omeka, only lower case extensions are managed. You "
 "should disable file validation to import files."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:908
+#: src/Mvc/Controller/Plugin/BulkFile.php:957
 msgid "File {url} ({source}) don’t have an allowed extension: \"{extension}\"."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:953
-#: src/Mvc/Controller/Plugin/BulkFile.php:975
-#: src/Mvc/Controller/Plugin/BulkFile.php:987
+#: src/Mvc/Controller/Plugin/BulkFile.php:1002
+#: src/Mvc/Controller/Plugin/BulkFile.php:1024
+#: src/Mvc/Controller/Plugin/BulkFile.php:1036
 msgid "File {file} invalid: {error}"
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:954
-#: src/Mvc/Controller/Plugin/BulkFile.php:976
+#: src/Mvc/Controller/Plugin/BulkFile.php:1003
+#: src/Mvc/Controller/Plugin/BulkFile.php:1025
 msgid "Url not available."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1003
+#: src/Mvc/Controller/Plugin/BulkFile.php:1052
 msgid "Unable to download file {url}."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1027
+#: src/Mvc/Controller/Plugin/BulkFile.php:1076
 msgid "Asset {url} is not an image."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1039
+#: src/Mvc/Controller/Plugin/BulkFile.php:1088
 msgid "File {url} is not an allowed file."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1040
+#: src/Mvc/Controller/Plugin/BulkFile.php:1089
 msgid "url"
 msgstr ""
 
@@ -1079,15 +1092,15 @@ msgstr ""
 msgid "Command pdftk unavailable or failed: %s"
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:109
+#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:121
 msgid "Error in the mapping config \"{name}\"."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:114
+#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:126
 msgid "Error in the mapping config: {message}"
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:135
+#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:151
 msgid "Extracted metadata for media #{media_id} (item #{item_id}): {json}"
 msgstr ""
 
@@ -1128,27 +1141,27 @@ msgstr ""
 msgid "The import #{import} does not exist."
 msgstr ""
 
-#: src/Job/Undo.php:39
+#: src/Job/Undo.php:38
 msgid "The import #{import} has no resource."
 msgstr ""
 
-#: src/Job/Undo.php:50
+#: src/Job/Undo.php:49
 msgid "No resource processed by import #{import} or resources not recorded."
 msgstr ""
 
-#: src/Job/Undo.php:57
+#: src/Job/Undo.php:56
 msgid "Processing undo of {total} resources for import #{import}."
 msgstr ""
 
-#: src/Job/Undo.php:64
+#: src/Job/Undo.php:63
 msgid "The job \"Undo\" was stopped: {count}/{total} resources deleted."
 msgstr ""
 
-#: src/Job/Undo.php:104
+#: src/Job/Undo.php:103
 msgid "{count}/{total} resources deleted."
 msgstr ""
 
-#: src/Job/Undo.php:110
+#: src/Job/Undo.php:109
 msgid "Undo of {total} imported resources ended for import #{import}."
 msgstr ""
 
@@ -1156,130 +1169,156 @@ msgstr ""
 msgid "Import record id is not set."
 msgstr ""
 
-#: src/Job/Import.php:54
+#: src/Job/Import.php:52
 msgid "Import record id #{id} does not exist."
 msgstr ""
 
-#: src/Job/Import.php:78
+#: src/Job/Import.php:75
 msgid "Import as task based on import #{import_id}."
 msgstr ""
 
-#: src/Job/Import.php:95
+#: src/Job/Import.php:91
 msgid "Reader \"{reader}\" is not available."
 msgstr ""
 
-#: src/Job/Import.php:105
+#: src/Job/Import.php:99
 msgid "Processor \"{processor}\" is not available."
 msgstr ""
 
-#: src/Job/Import.php:144
+#: src/Job/Import.php:125
+msgid "Import ended: the reader is not valid."
+msgstr ""
+
+#: src/Job/Import.php:131
+msgid "Import ended: the processor is not valid."
+msgstr ""
+
+#: src/Job/Import.php:140
 msgid "Import ended: error in the mapping."
 msgstr ""
 
-#: src/Job/Import.php:151
+#: src/Job/Import.php:147
 msgid "Import started"
 msgstr ""
 
-#: src/Job/Import.php:166
+#: src/Job/Import.php:162
 msgid "Import completed"
 msgstr ""
 
-#: src/Job/Import.php:194
+#: src/Job/Import.php:190
 msgid "Creation of thumbnails is disabled for this import."
 msgstr ""
 
-#: src/Job/Import.php:288
+#: src/Job/Import.php:284
 msgid "No owner to notify end of process."
 msgstr ""
 
-#: src/Job/Import.php:301
+#: src/Job/Import.php:297
 msgid "[Omeka Bulk Import] #{job_id}"
 msgstr ""
 
-#: src/Job/Import.php:305
+#: src/Job/Import.php:301
 msgid ""
 "Import ended (job {link_open_job}#{jobId}{link_close}, {link_open_log}"
 "logs{link_close})."
 msgstr ""
 
-#: src/Job/Import.php:331
+#: src/Job/Import.php:327
 msgid "Error when sending email to notify end of process."
 msgstr ""
 
-#: src/Job/ImportTrait.php:323
+#: src/Job/ImportTrait.php:272
+msgid "Import ended: unable to prepare the check files."
+msgstr ""
+
+#: src/Job/ImportTrait.php:325
 msgid "The first entry is skipped by user."
 msgstr ""
 
-#: src/Job/ImportTrait.php:326
+#: src/Job/ImportTrait.php:328
 msgid "The first {count} entries are skipped by user."
 msgstr ""
 
-#: src/Job/ImportTrait.php:332
+#: src/Job/ImportTrait.php:334
 msgid "Only one entry will be processed."
 msgstr ""
 
-#: src/Job/ImportTrait.php:335
+#: src/Job/ImportTrait.php:337
 msgid "Only {count} entries will be processed."
 msgstr ""
 
-#: src/Job/ImportTrait.php:374
+#: src/Job/ImportTrait.php:376
 msgid "Processing is ended: dry run."
 msgstr ""
 
-#: src/Job/ImportTrait.php:383
+#: src/Job/ImportTrait.php:385
 msgid "{total} error has been found during checks."
 msgstr ""
 
-#: src/Job/ImportTrait.php:384
+#: src/Job/ImportTrait.php:386
 msgid "{total} errors have been found during checks."
 msgstr ""
 
-#: src/Job/ImportTrait.php:389
+#: src/Job/ImportTrait.php:392
 msgid "Processing is stopped because of error. No source was imported."
 msgstr ""
 
-#: src/Job/ImportTrait.php:445
+#: src/Job/ImportTrait.php:423
+msgid "No resource could be imported: {total} errors inside data."
+msgstr ""
+
+#: src/Job/ImportTrait.php:456
 msgid "No identifier name was selected."
 msgstr ""
 
-#: src/Job/ImportTrait.php:468
+#: src/Job/ImportTrait.php:478
 msgid "Invalid identifier names: check your params."
 msgstr ""
 
-#: src/Job/ImportTrait.php:489
+#: src/Job/ImportTrait.php:520
 msgid "Start listing all identifiers from source data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:508
+#: src/Job/ImportTrait.php:540
 msgid ""
 "Index #{index}: The job \"Import\" was stopped during initial listing of "
 "identifiers."
 msgstr ""
 
-#: src/Job/ImportTrait.php:517
+#: src/Job/ImportTrait.php:549
 msgid ""
 "{total_processed}/{total_resources} resources processed during initial "
 "listing of identifiers, {total_skipped} skipped, {total_empty} empty, "
 "{total_errors} errors."
 msgstr ""
 
-#: src/Job/ImportTrait.php:528
+#: src/Job/ImportTrait.php:560
 msgid ""
 "{total_processed} resources processed during initial listing of identifiers, "
 "{total_skipped} skipped, {total_empty} empty, {total_errors} errors."
 msgstr ""
 
-#: src/Job/ImportTrait.php:552
+#: src/Job/ImportTrait.php:584
 msgid ""
 "Index #{index}: The job \"Import\" was stopped during initial listing of "
 "identifiers: max {count} entries processed."
 msgstr ""
 
-#: src/Job/ImportTrait.php:577
+#: src/Job/ImportTrait.php:611
+msgid ""
+"Media ingesters not available: {ingesters}. Check if the modules that manage "
+"them are installed and active, for example File Sideload for local files."
+msgstr ""
+
+#: src/Job/ImportTrait.php:616
+msgid "Import ended: some media ingesters are not available."
+msgstr ""
+
+#: src/Job/ImportTrait.php:622
 msgid "End of initial listing of {total} ids from {count} source identifiers."
 msgstr ""
 
-#: src/Job/ImportTrait.php:583
+#: src/Job/ImportTrait.php:628
 msgid ""
 "End of initial listing of identifiers: {total_processed}/{total_resources} "
 "resources to process, {total_identifiers} unique identifiers, "
@@ -1287,95 +1326,95 @@ msgid ""
 "{total_errors} errors."
 msgstr ""
 
-#: src/Job/ImportTrait.php:596
+#: src/Job/ImportTrait.php:641
 msgid ""
 "End of initial listing of identifiers: {total_processed} resources to "
 "process, {total_identifiers} unique identifiers, {total_skipped} skipped, "
 "{total_processed} processed, {total_empty} empty, {total_errors} errors."
 msgstr ""
 
-#: src/Job/ImportTrait.php:627
+#: src/Job/ImportTrait.php:672
 msgid "Start checking of source data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:644
+#: src/Job/ImportTrait.php:689
 msgid "Index #{index}: The job \"Import\" was stopped during initial checks."
 msgstr ""
 
-#: src/Job/ImportTrait.php:653
+#: src/Job/ImportTrait.php:698
 msgid ""
 "{total_processed}/{total_resources} resources checked, {total_skipped} "
 "skipped, {total_empty} empty, {total_errors} errors inside data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:664
+#: src/Job/ImportTrait.php:709
 msgid ""
 "{total_processed} resources checked, {total_skipped} skipped, {total_empty} "
 "empty, {total_errors} errors inside data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:689
+#: src/Job/ImportTrait.php:734
 msgid ""
 "Index #{index}: The job \"Import\" was stopped during initial checks: max "
 "{count} entries checked."
 msgstr ""
 
-#: src/Job/ImportTrait.php:728
+#: src/Job/ImportTrait.php:773
 msgid ""
 "Fields used to map identifiers: {names}. Check them if the mapping is not "
 "right or when existing or linked resources are not found. If you use title, "
 "check for duplicates."
 msgstr ""
 
-#: src/Job/ImportTrait.php:734
+#: src/Job/ImportTrait.php:779
 msgid ""
 "End of global check: {total_processed}/{total_resources} resources to "
 "process, {total_skipped} skipped, {total_processed} processed, {total_empty} "
 "empty, {total_errors} errors inside data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:746
+#: src/Job/ImportTrait.php:791
 msgid ""
 "End of global check: {total_processed} resources to process, {total_skipped} "
 "skipped, {total_processed} processed, {total_empty} empty, {total_errors} "
 "errors inside data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:763
+#: src/Job/ImportTrait.php:808
 msgid "Start actual import of source data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:784
+#: src/Job/ImportTrait.php:829
 msgid "Index #{index}: The job \"Import\" was stopped."
 msgstr ""
 
-#: src/Job/ImportTrait.php:793
+#: src/Job/ImportTrait.php:838
 msgid ""
 "{total_processed}/{total_resources} resources processed, {total_skipped} "
 "skipped, {total_empty} empty, {total_errors} errors inside data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:804
+#: src/Job/ImportTrait.php:849
 msgid ""
 "{total_processed} resources processed, {total_skipped} skipped, "
 "{total_empty} empty, {total_errors} errors inside data."
 msgstr ""
 
-#: src/Job/ImportTrait.php:854
+#: src/Job/ImportTrait.php:899
 msgid "Index #{index}: Process started"
 msgstr ""
 
-#: src/Job/ImportTrait.php:869
+#: src/Job/ImportTrait.php:914
 msgid "Index #{index}: The {resource_name} #{resource_id} has no values."
 msgstr ""
 
-#: src/Job/ImportTrait.php:885
+#: src/Job/ImportTrait.php:930
 msgid ""
 "Index #{index}: The job \"Import\" was stopped: max {count} entries "
 "processed."
 msgstr ""
 
-#: src/Job/ImportTrait.php:892
+#: src/Job/ImportTrait.php:937
 msgid ""
 "End of process: {total_processed}/{total_resources} resources to process, "
 "{total_skipped} skipped, {total_processed} processed, {total_empty} empty, "
@@ -1383,7 +1422,7 @@ msgid ""
 "each imported file."
 msgstr ""
 
-#: src/Job/ImportTrait.php:904
+#: src/Job/ImportTrait.php:949
 msgid ""
 "End of process: {total_processed} resources to process, {total_skipped} "
 "skipped, {total_processed} processed, {total_empty} empty, {total_errors} "
@@ -1402,19 +1441,19 @@ msgstr ""
 msgid "The item #{item_id} is not available."
 msgstr ""
 
-#: src/Job/ExtractMediaMetadata.php:173
+#: src/Job/ExtractMediaMetadata.php:172
 msgid "Item #{item_id}: data extracted for {total} media."
 msgstr ""
 
-#: src/Job/ExtractMediaMetadata.php:221
-#: src/Processor/ResourceProcessor.php:1491
+#: src/Job/ExtractMediaMetadata.php:220
+#: src/Processor/ResourceProcessor.php:1519
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not member of custom vocab "
 "\"{customvocab}\"."
 msgstr ""
 
-#: src/Job/ExtractMediaMetadata.php:228
-#: src/Processor/ResourceProcessor.php:1498
+#: src/Job/ExtractMediaMetadata.php:227
+#: src/Processor/ResourceProcessor.php:1526
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not member of custom vocab "
 "\"{customvocab}\". A literal value is used instead."
@@ -1460,6 +1499,8 @@ msgstr ""
 #: src/Form/Mapping/ItemMappingParamsForm.php:22
 #: src/Form/Mapping/ResourceMappingParamsForm.php:44
 #: src/Form/Mapping/MediaMappingParamsForm.php:22
+#: src/Form/Reader/DirectoryReaderParamsForm.php:23
+#: src/Reader/DirectoryReader.php:18
 msgid "Directory"
 msgstr ""
 
@@ -2162,6 +2203,32 @@ msgstr ""
 
 #: src/Form/Reader/CsvReaderParamsForm.php:19
 msgid "CSV file"
+msgstr ""
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:24
+msgid ""
+"Directory of the files, inside the directory of the module File Sideload "
+"(first 1000 directories). Each file is attached to the item with the "
+"identifier of the same name, without extension, page number or language "
+"code, for example \"abc_0012.xml\" or \"abc_fr.vtt\" for the item \"abc\"."
+msgstr ""
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:32
+msgid "Select a directory…"
+msgstr ""
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:39
+msgid "Media types or extensions"
+msgstr ""
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:40
+msgid ""
+"One by line, for example \"text/vtt\", \"application/tei+xml\" or \"xml\". "
+"Leave empty to import all files."
+msgstr ""
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:52
+msgid "Include sub-directories"
 msgstr ""
 
 #: src/Form/Reader/TsvReaderParamsForm.php:19
@@ -3430,6 +3497,16 @@ msgid ""
 "Value with datatype \"{type}\" for resource #{id} is changed to \"literal\"."
 msgstr ""
 
+#: src/Processor/MediaFileProcessor.php:17
+msgid "Media files of items"
+msgstr ""
+
+#: src/Processor/MediaFileProcessor.php:68
+msgid ""
+"The file \"{filename}\" is already attached to the item #{item_id}, so it is "
+"skipped."
+msgstr ""
+
 #: src/Processor/AbstractProcessor.php:22
 msgid "create"
 msgstr ""
@@ -3500,69 +3577,69 @@ msgid ""
 "Incorrect value: {value}"
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:818
+#: src/Processor/ResourceProcessor.php:824
 msgid ""
-"The mapping marker requires a latitude and a longitude separated by a \"/\". "
-"Incorrect value: {value}"
+"The mapping marker requires a latitude and a longitude separated by a \"/\" "
+"or a \",\". Incorrect value: {value}"
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:862
+#: src/Processor/ResourceProcessor.php:890
 msgid "The field \"{field}\" is not managed for media."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:986
+#: src/Processor/ResourceProcessor.php:1014
 msgid ""
 "Media with metadata \"{field}\" \"{identifier}\" cannot be found. The entry "
 "is skipped."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1004
+#: src/Processor/ResourceProcessor.php:1032
 msgid "The item #{item_id} does not exist."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1072
+#: src/Processor/ResourceProcessor.php:1100
 msgid "The value \"{value}\" is not an item."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1418
+#: src/Processor/ResourceProcessor.php:1446
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Try to create the resource first. Data type "
 "\"literal\" is used."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1423
+#: src/Processor/ResourceProcessor.php:1451
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Data type \"literal\" is used."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1430
+#: src/Processor/ResourceProcessor.php:1458
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Try to create resource first. Or try to add "
 "\"literal\" to datatypes or default to it."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1435
+#: src/Processor/ResourceProcessor.php:1463
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Try to add \"literal\" to datatypes or default to it."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1568
+#: src/Processor/ResourceProcessor.php:1596
 msgid "No resource type set."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1576
+#: src/Processor/ResourceProcessor.php:1604
 msgid "The resource type \"{resource_name}\" is not managed."
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1666
+#: src/Processor/ResourceProcessor.php:1694
 msgid "o:media"
 msgstr ""
 
-#: src/Processor/ResourceProcessor.php:1690
+#: src/Processor/ResourceProcessor.php:1718
 msgid "No item is set for the media."
 msgstr ""
 
@@ -3871,29 +3948,29 @@ msgstr ""
 msgid "Xslt filepath \"{filename}\" is invalid: it should be a real path."
 msgstr ""
 
-#: src/Reader/XmlReader.php:144
+#: src/Reader/XmlReader.php:151
 msgid ""
 "Xslt filepath \"{filename}\" is invalid: it should be a relative path from "
 "Omeka root or directory \"files/xsl\"."
 msgstr ""
 
-#: src/Reader/XmlReader.php:167
+#: src/Reader/XmlReader.php:174
 msgid "Xsl config #{mapping_id} is unavailable."
 msgstr ""
 
-#: src/Reader/XmlReader.php:174
+#: src/Reader/XmlReader.php:181
 msgid "Xsl config \"{name}\" is invalid."
 msgstr ""
 
-#: src/Reader/XmlReader.php:413
+#: src/Reader/XmlReader.php:420
 msgid "No output."
 msgstr ""
 
-#: src/Reader/XmlReader.php:422
+#: src/Reader/XmlReader.php:429
 msgid "The normalized xml file \"{filename}\" is not readable or empty."
 msgstr ""
 
-#: src/Reader/XmlReader.php:467
+#: src/Reader/XmlReader.php:474
 msgid ""
 "The file \"{filename}\" to import is not well formed: {message} (line "
 "#{line})."
@@ -4021,6 +4098,21 @@ msgstr ""
 
 #: src/Reader/AbstractFileReader.php:116
 msgid "File \"{filename}\" is not fully utf-8."
+msgstr ""
+
+#: src/Reader/DirectoryReader.php:33
+msgid ""
+"The module File Sideload is required to import the files of a directory."
+msgstr ""
+
+#: src/Reader/DirectoryReader.php:39
+msgid "The directory is not set."
+msgstr ""
+
+#: src/Reader/DirectoryReader.php:44
+msgid ""
+"The directory \"{directory}\" is not readable or not inside the directory of "
+"the module File Sideload."
 msgstr ""
 
 #: src/Reader/FakeReader.php:10
@@ -4165,18 +4257,18 @@ msgstr ""
 msgid "The \"temp_dir\" is not configured"
 msgstr ""
 
-#: config/module.config.php:214
+#: config/module.config.php:215
 msgid "Past Imports"
 msgstr ""
 
-#: config/module.config.php:227
+#: config/module.config.php:228
 msgid "Configuration"
 msgstr ""
 
-#: config/module.config.php:276
+#: config/module.config.php:277
 msgid "Params"
 msgstr ""
 
-#: config/module.config.php:283
+#: config/module.config.php:284
 msgid "Logs"
 msgstr ""

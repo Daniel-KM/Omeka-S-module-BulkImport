@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language-Team: \n"
@@ -16,11 +16,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
-
-#: data/scripts/upgrade_vocabulary.php:19
-#, php-format
-msgid "This module requires module %1$s version %2$s or greater."
-msgstr "Ce module requiert le module %1$s version %2$s ou supérieur."
 
 #: data/scripts/upgrade.php:33 Module.php:68
 #, php-format
@@ -38,6 +33,8 @@ msgid ""
 "To upgrade from version %1$s to version %2$s, you must upgrade to version "
 "%3$s first."
 msgstr ""
+"Pour mettre à jour de la version %1$s à la version %2$s, vous devez d’abord "
+"mettre à jour vers la version %3$s."
 
 #: data/scripts/upgrade.php:65 Module.php:75
 #, php-format
@@ -90,7 +87,7 @@ msgstr "annotation"
 
 #: src/Media/Ingester/Bulk.php:73
 msgid "Used only for internal bulk process."
-msgstr ""
+msgstr "Utilisé uniquement pour le processus interne d’import en lot."
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:250
 #: view/bulk/admin/import/logs.phtml:42
@@ -337,7 +334,7 @@ msgstr "Terminé : %s"
 #: view/bulk/admin/import/show.phtml:81
 #, php-format
 msgid "Status for undo job: %s"
-msgstr ""
+msgstr "Statut de la tâche d’annulation : %s"
 
 #: view/bulk/admin/import/show.phtml:95 view/bulk/admin/importer/start.phtml:58
 msgid "Parameters"
@@ -445,6 +442,8 @@ msgstr "Êtes-vous sûr de vouloir supprimer cet importeur ?"
 msgid ""
 "Set the default config of the importer, its reader and its processor, if any."
 msgstr ""
+"Définir la configuration par défaut de l’importeur, de son lecteur et de son "
+"processeur, le cas échéant."
 
 #: view/bulk/admin/importer/start.phtml:35
 msgid "Confirmation"
@@ -469,11 +468,11 @@ msgstr "Derniers imports"
 
 #: data/importers/ods - item_sets.php:5
 msgid "OpenDocument spreadsheet (ods) - Item sets"
-msgstr ""
+msgstr "Tableur OpenDocument (ods) - Collections"
 
 #: data/importers/tsv - resources.php:5
 msgid "TSV (tab-separated values) - Mixed resources"
-msgstr ""
+msgstr "TSV (valeurs séparées par des tabulations) - Ressources mixtes"
 
 #: data/importers/csv - items.php:5
 msgid "CSV - Items"
@@ -481,7 +480,7 @@ msgstr "CSV - Contenus"
 
 #: data/importers/ods - items.php:5
 msgid "OpenDocument spreadsheet (ods) - Items"
-msgstr ""
+msgstr "Tableur OpenDocument (ods) - Contenus"
 
 #: data/importers/csv - resources.php:5
 msgid "CSV - Mixed resources"
@@ -497,15 +496,15 @@ msgstr "TSV (valeurs séparées par des tabulations) - Fichiers"
 
 #: data/importers/tsv - item_sets.php:5
 msgid "TSV (tab-separated values) - Item sets"
-msgstr ""
+msgstr "TSV (valeurs séparées par des tabulations) - Collections"
 
 #: data/importers/tsv - medias.php:5
 msgid "TSV (tab-separated values) - Medias"
-msgstr ""
+msgstr "TSV (valeurs séparées par des tabulations) - Médias"
 
 #: data/importers/ods - medias.php:5
 msgid "OpenDocument spreadsheet (ods) - Medias"
-msgstr ""
+msgstr "Tableur OpenDocument (ods) - Médias"
 
 #: data/importers/xml - items.php:5
 msgid "Xml - Items"
@@ -513,7 +512,11 @@ msgstr "XML - Contenus"
 
 #: data/importers/tsv - items.php:5
 msgid "TSV (tab-separated values) - Items"
-msgstr ""
+msgstr "TSV (valeurs séparées par des tabulations) - Contenus"
+
+#: data/importers/directory - files.php:5
+msgid "Directory - Files of items"
+msgstr "Dossier - Fichiers des contenus"
 
 #: data/importers/csv - item_sets.php:5
 msgid "CSV - Item sets"
@@ -537,7 +540,7 @@ msgstr "CSV - Fichiers"
 
 #: data/importers/ods - resources.php:5
 msgid "OpenDocument spreadsheet (ods) - Mixed resources"
-msgstr ""
+msgstr "Tableur OpenDocument (ods) - Ressources mixtes"
 
 #: data/importers/xml - sru-srw.php:5
 msgid "Xml - SRU/SRW (OAI-DC)"
@@ -551,30 +554,32 @@ msgstr "CSV - Médias"
 msgid ""
 "Running consolidated upgrade from version {old_version} to {new_version}."
 msgstr ""
+"Mise à jour consolidée de la version {old_version} à la version "
+"{new_version}."
 
 #: data/scripts/upgrade.3.4.47.php:98
 msgid "Dropping obsolete bulk_log table."
-msgstr ""
+msgstr "Suppression de la table obsolète bulk_log."
 
 #: data/scripts/upgrade.3.4.47.php:117
 msgid "Migrating bulk_import table (3.0.2 structure)."
-msgstr ""
+msgstr "Migration de la table bulk_import (structure 3.0.2)."
 
 #: data/scripts/upgrade.3.4.47.php:149
 msgid "Migrating bulk_importer table (3.0.3 structure)."
-msgstr ""
+msgstr "Migration de la table bulk_importer (structure 3.0.3)."
 
 #: data/scripts/upgrade.3.4.47.php:181
 msgid "Adding comment column to bulk_import."
-msgstr ""
+msgstr "Ajout de la colonne comment à bulk_import."
 
 #: data/scripts/upgrade.3.4.47.php:201
 msgid "Adding undo_job_id column to bulk_import."
-msgstr ""
+msgstr "Ajout de la colonne undo_job_id à bulk_import."
 
 #: data/scripts/upgrade.3.4.47.php:214
 msgid "Creating bulk_imported table."
-msgstr ""
+msgstr "Création de la table bulk_imported."
 
 #: data/scripts/upgrade.3.4.47.php:248
 msgid "Creating bulk_mapping table."
@@ -582,15 +587,15 @@ msgstr "Création de la table bulk_mapping."
 
 #: data/scripts/upgrade.3.4.47.php:276
 msgid "Adding config column to bulk_importer."
-msgstr ""
+msgstr "Ajout de la colonne config à bulk_importer."
 
 #: data/scripts/upgrade.3.4.47.php:375
 msgid "Migrating bulk_importer table structure (3.4.48)."
-msgstr ""
+msgstr "Migration de la structure de la table bulk_importer (3.4.48)."
 
 #: data/scripts/upgrade.3.4.47.php:503
 msgid "Migrating bulk_import table structure (3.4.48)."
-msgstr ""
+msgstr "Migration de la structure de la table bulk_import (3.4.48)."
 
 #: data/scripts/upgrade.3.4.47.php:657 data/scripts/upgrade.3.4.47.php:665
 #: Module.php:99 Module.php:106
@@ -602,10 +607,8 @@ msgid ""
 "Consolidated upgrade completed successfully. The module has been upgraded "
 "from version {old_version} to the current structure."
 msgstr ""
-
-#: data/scripts/upgrade_vocabulary.php:36
-msgid "The vocabulary \"{vocabulary}\" was updated successfully."
-msgstr "Le vocabulaire « {vocabulary} » a été correctement mis à jour."
+"La mise à jour consolidée s’est terminée avec succès. Le module a été mis à "
+"jour de la version {old_version} vers la structure actuelle."
 
 #: data/scripts/upgrade.php:76 data/scripts/upgrade.php:83 Module.php:82
 #: Module.php:89
@@ -616,25 +619,29 @@ msgstr ""
 
 #: data/scripts/upgrade.php:117
 msgid "It is now possible to import xml mets and xml mods."
-msgstr ""
+msgstr "Il est désormais possible d’importer du xml mets et du xml mods."
 
 #: data/scripts/upgrade.php:146
 msgid "It is now possible to import xml ead."
-msgstr ""
+msgstr "Il est désormais possible d’importer du xml ead."
 
 #: data/scripts/upgrade.php:150
 msgid "It is now possible to pass params to xsl conversion for xml sources."
 msgstr ""
+"Il est désormais possible de passer des paramètres à la conversion xsl pour "
+"les sources xml."
 
 #: data/scripts/upgrade.php:154
 msgid ""
 "It is now possible to create table of contents for IIIF viewer from mets and "
 "ead sources."
 msgstr ""
+"Il est désormais possible de créer une table des matières pour la "
+"visionneuse IIIF à partir des sources mets et ead."
 
 #: data/scripts/upgrade.php:162
 msgid "Since version {version}, this module requires php 7.4."
-msgstr ""
+msgstr "Depuis la version {version}, ce module nécessite php 7.4."
 
 #: data/scripts/upgrade.php:172
 msgid ""
@@ -654,30 +661,41 @@ msgid ""
 "It is now possible {link}to bulk upload files{link_end} in a directory of "
 "the server for future bulk uploads."
 msgstr ""
+"Il est désormais possible {link}de déposer des fichiers en lot{link_end} "
+"dans un dossier du serveur pour de futurs imports en lot."
 
 #: data/scripts/upgrade.php:438
 msgid ""
 "Import process has been clarified with three steps: reader, mapping and "
 "import."
 msgstr ""
+"Le processus d’import a été clarifié en trois étapes : lecteur, alignement "
+"et import."
 
 #: data/scripts/upgrade.php:446
 msgid ""
 "The feature to convert documents to html has been removed from this module "
 "and will be reintegrated in another one."
 msgstr ""
+"La fonctionnalité de conversion des documents en html a été retirée de ce "
+"module et sera réintégrée dans un autre."
 
 #: data/scripts/upgrade.php:466
 msgid ""
 "The installer and the spreadsheet readers were fixed to allow to adapt "
 "mapping manually."
 msgstr ""
+"L’installateur et les lecteurs de tableurs ont été corrigés pour permettre "
+"d’adapter l’alignement manuellement."
 
 #: data/scripts/upgrade.php:471
 msgid ""
 "The feature to upload files without server limitation was moved to module "
 "{link}Easy Admin{link_end}. Install it if you need it."
 msgstr ""
+"La fonctionnalité de dépôt de fichiers sans limite du serveur a été déplacée "
+"dans le module {link}Easy Admin{link_end}. Installez-le si vous en avez "
+"besoin."
 
 #: data/scripts/upgrade.php:483
 msgid ""
@@ -685,6 +703,9 @@ msgid ""
 "in version 3.4.53 is reintegrated. You should set the option in main "
 "settings to use it."
 msgstr ""
+"La fonctionnalité d’extraction des métadonnées des médias, déplacée dans un "
+"autre module en version 3.4.53, est réintégrée. Activez l’option dans les "
+"paramètres généraux pour l’utiliser."
 
 #: data/scripts/upgrade.php:496
 msgid ""
@@ -692,64 +713,110 @@ msgid ""
 "replace \"[mapping]\" by \"[maps]\" in the customized files \"data/mapping/"
 "file.xxx\". Matching files: {json}"
 msgstr ""
+"Pour que l’extraction des métadonnées des médias continue de fonctionner, "
+"remplacez « [mapping] » par « [maps] » dans les fichiers personnalisés "
+"« data/mapping/file.xxx ». Fichiers concernés : {json}"
 
 #: data/scripts/upgrade.php:534
 msgid "It is now possible to import iiif presentation, not only iiif image."
 msgstr ""
+"Il est désormais possible d’importer des présentations iiif, et pas "
+"seulement des images iiif."
 
 #: data/scripts/upgrade.php:539
 msgid ""
 "A new option allows to clean inputs data, for example trim, change case, "
 "replace single quote by apostrophe, etc."
 msgstr ""
+"Une nouvelle option permet de nettoyer les données en entrée, par exemple "
+"supprimer les espaces superflus, changer la casse, remplacer l’apostrophe "
+"droite par l’apostrophe typographique, etc."
 
 #: data/scripts/upgrade.php:546
 msgid ""
 "A spinner allows to check quickly if a job is really running (system state "
 "of the process)."
 msgstr ""
+"Un indicateur permet de vérifier rapidement si une tâche est réellement en "
+"cours (état du processus dans le système)."
 
 #: data/scripts/upgrade.php:551
 msgid ""
 "A new option allows to skip full check of files, so only their presence, not "
 "if they are well formed and thumbnailable."
 msgstr ""
+"Une nouvelle option permet de ne pas vérifier complètement les fichiers, "
+"mais seulement leur présence, sans contrôler qu’ils sont bien formés et que "
+"des vignettes peuvent en être créées."
 
 #: data/scripts/upgrade.php:568
 msgid ""
 "The internal mapping table has been removed. Mappings are now managed by the "
 "Mapper module."
 msgstr ""
+"La table interne des alignements a été supprimée. Les alignements sont "
+"désormais gérés par le module Mapper."
 
 #: data/scripts/upgrade.php:577
 msgid ""
 "The mapping functionality is now provided by the Mapper module. Access "
 "mappings via the Mapper menu."
 msgstr ""
+"La fonctionnalité d’alignement est désormais fournie par le module Mapper. "
+"Les alignements sont accessibles via le menu Mapper."
 
 #: data/scripts/upgrade.php:807
 msgid ""
 "Updated {total} record(s) with new Mapper module paths: {mapper} importer "
 "mapper(s), {config} importer config(s), {imports} import(s)."
 msgstr ""
+"{total} enregistrement(s) mis à jour avec les nouveaux chemins du module "
+"Mapper : {mapper} alignement(s) d’importeur, {config} configuration(s) "
+"d’importeur, {imports} import(s)."
 
 #: data/scripts/upgrade.php:832
 msgid ""
 "The escape character of {count} importer(s) was removed to follow the "
 "standard csv format."
 msgstr ""
+"Le caractère d’échappement de {count} importeur(s) a été supprimé pour "
+"respecter le format csv standard."
 
-#: Module.php:420
-msgid "Data extracted for media #{media_id}."
+#: data/scripts/upgrade.php:842
+msgid ""
+"The optional module {link}Job Queue{link_end} can be installed to avoid "
+"running the same background jobs several times in parallel and to limit the "
+"number of heavy jobs running at the same time."
 msgstr ""
+"Le module optionnel {link}Job Queue{link_end} peut être installé pour éviter "
+"que les mêmes tâches en arrière-plan ne s’exécutent en parallèle et pour "
+"limiter les grosses tâches simultanées."
 
-#: Module.php:425 src/Job/ExtractMediaMetadata.php:166
+#: data/scripts/upgrade.php:868
+msgid ""
+"A new importer allows to attach the files of a directory to the items with "
+"the same identifier, for example the subtitles of videos or the tables of "
+"contents."
+msgstr ""
+"Un nouvel importeur permet de joindre les fichiers d’un dossier aux contenus "
+"de même identifiant, par exemple les sous-titres des vidéos ou les tables "
+"des matières."
+
+#: data/scripts/upgrade.php:876
+msgid "The vocabularies \"{prefixes}\" were updated."
+msgstr "Les vocabulaires « {prefixes} » ont été mis à jour."
+
+#: Module.php:410
+msgid "Data extracted for media #{media_id}."
+msgstr "Données extraites pour le média #{media_id}."
+
+#: Module.php:415 src/Job/ExtractMediaMetadata.php:165
 msgid "Media #{media_id}: an issue occurred during update: {exception}."
 msgstr ""
 "Média #{media_id} : une erreur est survenue pendant la mise à jour : "
 "{exception}"
 
-#: tests/BulkImportTest/Job/ImportTest.php:536
+#: tests/BulkImportTest/Job/ImportTest.php:764
 #, php-format
 msgid "No argument files (%s)."
 msgstr "Fichiers de paramètres manquants (%s)."
@@ -759,12 +826,16 @@ msgid ""
 "Identifier \"{identifier}\" ({metadata}) matches {resource_name} "
 "#{resource_id}."
 msgstr ""
+"L’identifiant « {identifier} » ({metadata}) correspond à : {resource_name} "
+"#{resource_id}."
 
 #: src/Mvc/Controller/Plugin/BulkIdentifiers.php:418
 msgid ""
 "Index #{index}: Identifier \"{identifier}\" ({metadata}) matches "
 "{resource_name} #{resource_id}."
 msgstr ""
+"Index #{index} : l’identifiant « {identifier} » ({metadata}) correspond à : "
+"{resource_name} #{resource_id}."
 
 #: src/Mvc/Controller/Plugin/BulkIdentifiers.php:639
 #: src/Mvc/Controller/Plugin/BulkIdentifiers.php:644
@@ -799,6 +870,8 @@ msgstr ""
 msgid ""
 "The php extension \"zip\" is required to extract the uploaded zip files."
 msgstr ""
+"L’extension php « zip » est nécessaire pour extraire les fichiers zip "
+"déposés."
 
 #: src/Mvc/Controller/Plugin/BulkFileUploaded.php:213
 msgid "Unable to extract zip file \"{file}\"."
@@ -813,18 +886,26 @@ msgid ""
 "Index #{index}: The resource {resource} #{id} is not available and cannot be "
 "really updated."
 msgstr ""
+"Index #{index} : la ressource {resource} #{id} n’est pas disponible et ne "
+"peut pas être réellement mise à jour."
 
 #: src/Mvc/Controller/Plugin/UpdateResource.php:197
 msgid "Index #{index}: Unable to update data with action \"{action}\"."
 msgstr ""
+"Index #{index} : impossible de mettre à jour les données avec l’action "
+"« {action} »."
 
 #: src/Mvc/Controller/Plugin/UpdateResource.php:211
 msgid "Index #{index}: Unable to find mappings #{mapping_id}."
 msgstr ""
+"Index #{index} : impossible de trouver les zones #{mapping_id} (module "
+"Mapping)."
 
 #: src/Mvc/Controller/Plugin/UpdateResource.php:226
 msgid "Index #{index}: Unable to find mapping marker #{mapping_marker_id}."
 msgstr ""
+"Index #{index} : impossible de trouver le marqueur #{mapping_marker_id} "
+"(module Mapping)."
 
 #: src/Mvc/Controller/Plugin/BulkFile.php:264
 msgid "Cannot sideload file: module FileSideload inactive or not installed."
@@ -887,13 +968,13 @@ msgstr "Le fichier \"{filename}\" n’existe pas."
 
 #: src/Mvc/Controller/Plugin/BulkFile.php:508
 msgid "File \"{filename}\" does not exist."
-msgstr "Fichier « {filename} » n'existe pas."
+msgstr "Fichier « {filename} » n’existe pas."
 
 #: src/Mvc/Controller/Plugin/BulkFile.php:515
 msgid "File \"{filename}\" is empty."
 msgstr "Le fichier \"{filename}\" est vide."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:522 src/Reader/XmlReader.php:448
+#: src/Mvc/Controller/Plugin/BulkFile.php:522 src/Reader/XmlReader.php:455
 msgid "File \"{filename}\" is not readable."
 msgstr "Le fichier \"{filename}\" ne peut pas être lu."
 
@@ -928,44 +1009,44 @@ msgstr "L’url ne doit pas contenir de caractères illégaux."
 msgid "Url is not valid."
 msgstr "Url invalide."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:682
+#: src/Mvc/Controller/Plugin/BulkFile.php:731
 msgid "Cannot sideload file: configuration of module File Sideload not ready."
 msgstr ""
 "Impossible de récupérer le fichier \"{filepath}\" : la configuration du "
 "module File Sideload n’est pas prête."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:692
+#: src/Mvc/Controller/Plugin/BulkFile.php:741
 msgid "Cannot sideload file: no file path."
 msgstr "Impossible de récupérer le fichier : pas de chemin de fichier."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:708
+#: src/Mvc/Controller/Plugin/BulkFile.php:757
 msgid "Cannot sideload file \"{filepath}\": path invalid or no file."
 msgstr ""
 "Impossible de charger le fichier \"{filepath}\" : chemin incorrect ou pas de "
 "fichier."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:721
+#: src/Mvc/Controller/Plugin/BulkFile.php:770
 msgid ""
 "Cannot sideload file \"{filepath}\": file not inside sideload directory."
 msgstr ""
 "Impossible de récupérer le fichier \"{filepath}\" : le fichier n’est pas "
 "dans le chemin autorisé."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:732
+#: src/Mvc/Controller/Plugin/BulkFile.php:781
 msgid "Cannot sideload directory \"{filepath}\": not a directory."
 msgstr "Impossible de charger le dossier \"{filepath}\" : pas un dossier."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:741
+#: src/Mvc/Controller/Plugin/BulkFile.php:790
 msgid "Cannot sideload file \"{filepath}\": not a file."
 msgstr "Impossible de charger le fichier \"{filepath}\" : pas un fichier."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:751
+#: src/Mvc/Controller/Plugin/BulkFile.php:800
 msgid "Cannot sideload file \"{filepath}\": file is not readable."
 msgstr ""
 "Impossible de récupérer le fichier \"{filepath}\" : le fichier n’est pas "
 "lisible."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:761
+#: src/Mvc/Controller/Plugin/BulkFile.php:810
 msgid ""
 "Cannot sideload file \"{filepath}\": File Sideload option \"delete\" is set, "
 "but file is not writeable."
@@ -973,58 +1054,64 @@ msgstr ""
 "Impossible de récupérer le fichier \"{filepath}\" : l’option du module File "
 "Sideload \"supprimer\" est cochée, mais le fichier ne peut pas être supprimé."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:811
+#: src/Mvc/Controller/Plugin/BulkFile.php:860
 msgid ""
 "Error validating \"{file}\". Cannot store files with the media type "
 "\"{media_type}\"."
 msgstr ""
+"Erreur lors de la validation de « {file} ». Impossible d’enregistrer des "
+"fichiers avec le type de média « {media_type} »."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:826
+#: src/Mvc/Controller/Plugin/BulkFile.php:875
 msgid ""
 "Error validating \"{file}\". Cannot store files with the resolved extension "
 "\"{extension}\"."
 msgstr ""
+"Erreur lors de la validation de « {file} ». Impossible d’enregistrer des "
+"fichiers avec l’extension « {extension} »."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:861
+#: src/Mvc/Controller/Plugin/BulkFile.php:910
 msgid "Unable to move uploaded file to {filename}"
-msgstr ""
+msgstr "Impossible de déplacer le fichier déposé vers {filename}"
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:896
+#: src/Mvc/Controller/Plugin/BulkFile.php:945
 msgid ""
 "In the current version of Omeka, only lower case extensions are managed. You "
 "should disable file validation to import files."
 msgstr ""
+"Dans la version actuelle d’Omeka, seules les extensions en minuscules sont "
+"gérées. Désactivez la validation des fichiers pour importer ces fichiers."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:908
+#: src/Mvc/Controller/Plugin/BulkFile.php:957
 msgid "File {url} ({source}) don’t have an allowed extension: \"{extension}\"."
 msgstr ""
 "Le fichier {url} ({source}) n’a pas une extension autorisée : "
 "« {extension} »."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:953
-#: src/Mvc/Controller/Plugin/BulkFile.php:975
-#: src/Mvc/Controller/Plugin/BulkFile.php:987
+#: src/Mvc/Controller/Plugin/BulkFile.php:1002
+#: src/Mvc/Controller/Plugin/BulkFile.php:1024
+#: src/Mvc/Controller/Plugin/BulkFile.php:1036
 msgid "File {file} invalid: {error}"
 msgstr "Fichier {file} incorrect : {error}"
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:954
-#: src/Mvc/Controller/Plugin/BulkFile.php:976
+#: src/Mvc/Controller/Plugin/BulkFile.php:1003
+#: src/Mvc/Controller/Plugin/BulkFile.php:1025
 msgid "Url not available."
 msgstr "Url non disponible."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1003
+#: src/Mvc/Controller/Plugin/BulkFile.php:1052
 msgid "Unable to download file {url}."
-msgstr ""
+msgstr "Impossible de télécharger le fichier {url}."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1027
+#: src/Mvc/Controller/Plugin/BulkFile.php:1076
 msgid "Asset {url} is not an image."
 msgstr "Le fichier {url} n’est pas une image."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1039
+#: src/Mvc/Controller/Plugin/BulkFile.php:1088
 msgid "File {url} is not an allowed file."
 msgstr "Le fichier {url} n’est pas un fichier autorisé."
 
-#: src/Mvc/Controller/Plugin/BulkFile.php:1040
+#: src/Mvc/Controller/Plugin/BulkFile.php:1089
 msgid "url"
 msgstr "url"
 
@@ -1059,35 +1146,35 @@ msgstr "A une erreur."
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:267
 msgid "Index #{index}: Skipped"
-msgstr ""
+msgstr "Index #{index} : ignoré"
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:280
 msgid "Index #{index}: Empty source"
-msgstr ""
+msgstr "Index #{index} : source vide"
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:293
 msgid "Index #{index}: Source is empty"
-msgstr ""
+msgstr "Index #{index} : la source est vide"
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:306
 msgid "Index #{index}: Source cannot be converted"
-msgstr ""
+msgstr "Index #{index} : la source ne peut pas être convertie"
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:320
 msgid "Index #{index}: Error processing data."
-msgstr ""
+msgstr "Index #{index} : erreur lors du traitement des données."
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:325
 msgid "Index #{index}: Warning about data processed."
-msgstr ""
+msgstr "Index #{index} : avertissement sur les données traitées."
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:330
 msgid "Index #{index}: Notices about data processed."
-msgstr ""
+msgstr "Index #{index} : remarques sur les données traitées."
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:335
 msgid "Index #{index}: Info about data processed."
-msgstr ""
+msgstr "Index #{index} : informations sur les données traitées."
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:415
 msgid "Unable to open output: {error}."
@@ -1096,6 +1183,8 @@ msgstr "Impossible d’ouvrir la sortie : {error}."
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:462
 msgid "Trying to output more than {max} messages. Next messages are skipped."
 msgstr ""
+"Tentative d’afficher plus de {max} messages. Les messages suivants sont "
+"ignorés."
 
 #: src/Mvc/Controller/Plugin/BulkCheckLog.php:527
 msgid "Results are available in this spreadsheet: {url}."
@@ -1103,7 +1192,7 @@ msgstr "Les résultats sont disponibles dans le tableau : {url}."
 
 #: src/Mvc/Controller/Plugin/HttpClientTrait.php:86
 msgid "No file, url or endpoint was defined."
-msgstr ""
+msgstr "Aucun fichier, aucune url ni aucun point d’accès n’a été défini."
 
 #: src/Mvc/Controller/Plugin/HttpClientTrait.php:112
 msgid "No url was defined."
@@ -1130,17 +1219,18 @@ msgstr ""
 msgid "Command pdftk unavailable or failed: %s"
 msgstr "Commande pdftk indisponible ou erreur : %s"
 
-#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:109
+#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:121
 msgid "Error in the mapping config \"{name}\"."
-msgstr ""
+msgstr "Erreur dans la configuration de l’alignement « {name} »."
 
-#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:114
+#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:126
 msgid "Error in the mapping config: {message}"
-msgstr ""
+msgstr "Erreur dans la configuration de l’alignement : {message}"
 
-#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:135
+#: src/Mvc/Controller/Plugin/ExtractMediaMetadata.php:151
 msgid "Extracted metadata for media #{media_id} (item #{item_id}): {json}"
 msgstr ""
+"Métadonnées extraites pour le média #{media_id} (contenu #{item_id}) : {json}"
 
 #: src/Mvc/Controller/Plugin/BulkDiffValues.php:185
 msgid "There is no new value."
@@ -1155,6 +1245,8 @@ msgid ""
 "Data about new values is available in this json {url_1} or in this "
 "spreadsheet {url_2}. Check is case sensitive."
 msgstr ""
+"Les données sur les nouvelles valeurs sont disponibles dans ce json {url_1} "
+"ou dans ce tableur {url_2}. La comparaison est sensible à la casse."
 
 #: src/Mvc/Controller/Plugin/BulkDiffResources.php:222
 #: src/Mvc/Controller/Plugin/BulkDiffResources.php:310
@@ -1167,6 +1259,8 @@ msgid ""
 "Data about update is available in this json {url_1} and in this spreadsheet "
 "by row {url_2} or by column {url_3}."
 msgstr ""
+"Les données sur la mise à jour sont disponibles dans ce json {url_1} et dans "
+"ce tableur par ligne {url_2} ou par colonne {url_3}."
 
 #: src/Mvc/Controller/Plugin/BulkResourceTrait.php:115
 #: src/Mvc/Controller/Plugin/BulkResourceTrait.php:123
@@ -1179,139 +1273,166 @@ msgstr ""
 
 #: src/Job/Undo.php:31
 msgid "The import #{import} does not exist."
-msgstr ""
+msgstr "L’import #{import} n’existe pas."
 
-#: src/Job/Undo.php:39
+#: src/Job/Undo.php:38
 msgid "The import #{import} has no resource."
-msgstr ""
+msgstr "L’import #{import} n’a pas de ressource."
 
-#: src/Job/Undo.php:50
+#: src/Job/Undo.php:49
 msgid "No resource processed by import #{import} or resources not recorded."
 msgstr ""
+"Aucune ressource traitée par l’import #{import}, ou ressources non "
+"enregistrées."
 
-#: src/Job/Undo.php:57
+#: src/Job/Undo.php:56
 msgid "Processing undo of {total} resources for import #{import}."
-msgstr ""
+msgstr "Annulation en cours de {total} ressources pour l’import #{import}."
 
-#: src/Job/Undo.php:64
+#: src/Job/Undo.php:63
 msgid "The job \"Undo\" was stopped: {count}/{total} resources deleted."
 msgstr ""
+"La tâche « Annulation » a été arrêtée : {count}/{total} ressources "
+"supprimées."
 
-#: src/Job/Undo.php:104
+#: src/Job/Undo.php:103
 msgid "{count}/{total} resources deleted."
 msgstr "{count}/{total} ressources supprimées."
 
-#: src/Job/Undo.php:110
+#: src/Job/Undo.php:109
 msgid "Undo of {total} imported resources ended for import #{import}."
 msgstr ""
+"Annulation de {total} ressources importées terminée pour l’import #{import}."
 
 #: src/Job/Import.php:45
 msgid "Import record id is not set."
 msgstr "L’identifiant de l’import n’est pas défini."
 
-#: src/Job/Import.php:54
+#: src/Job/Import.php:52
 msgid "Import record id #{id} does not exist."
 msgstr "L’import #{id} n’existe pas."
 
-#: src/Job/Import.php:78
+#: src/Job/Import.php:75
 msgid "Import as task based on import #{import_id}."
-msgstr ""
+msgstr "Import en tant que tâche à partir de l’import #{import_id}."
 
-#: src/Job/Import.php:95
+#: src/Job/Import.php:91
 msgid "Reader \"{reader}\" is not available."
 msgstr "Le lecteur \"{reader}\" n’est pas disponible."
 
-#: src/Job/Import.php:105
+#: src/Job/Import.php:99
 msgid "Processor \"{processor}\" is not available."
 msgstr "Le processeur \"{processor}\" n’est pas disponible."
 
-#: src/Job/Import.php:144
-msgid "Import ended: error in the mapping."
-msgstr ""
+#: src/Job/Import.php:125
+msgid "Import ended: the reader is not valid."
+msgstr "Import terminé : le lecteur n’est pas valide."
 
-#: src/Job/Import.php:151
+#: src/Job/Import.php:131
+msgid "Import ended: the processor is not valid."
+msgstr "Import terminé : le processeur n’est pas valide."
+
+#: src/Job/Import.php:140
+msgid "Import ended: error in the mapping."
+msgstr "Import terminé : erreur dans l’alignement."
+
+#: src/Job/Import.php:147
 msgid "Import started"
 msgstr "Lancement de l’import"
 
-#: src/Job/Import.php:166
+#: src/Job/Import.php:162
 msgid "Import completed"
 msgstr "Import terminé"
 
-#: src/Job/Import.php:194
+#: src/Job/Import.php:190
 msgid "Creation of thumbnails is disabled for this import."
-msgstr ""
+msgstr "La création des vignettes est désactivée pour cet import."
 
-#: src/Job/Import.php:288
+#: src/Job/Import.php:284
 msgid "No owner to notify end of process."
 msgstr "Aucun propriétaire à notifier à la fin du traitement."
 
-#: src/Job/Import.php:301
+#: src/Job/Import.php:297
 msgid "[Omeka Bulk Import] #{job_id}"
 msgstr "[Omeka Bulk Import] #{job_id}"
 
-#: src/Job/Import.php:305
+#: src/Job/Import.php:301
 msgid ""
 "Import ended (job {link_open_job}#{jobId}{link_close}, {link_open_log}"
 "logs{link_close})."
 msgstr ""
+"Import terminé (tâche {link_open_job}#{jobId}{link_close}, {link_open_log}"
+"journaux{link_close})."
 
-#: src/Job/Import.php:331
+#: src/Job/Import.php:327
 msgid "Error when sending email to notify end of process."
 msgstr "Erreur lors de l’envoi du mail pour informer de la fin du traitement."
 
-#: src/Job/ImportTrait.php:323
-msgid "The first entry is skipped by user."
-msgstr ""
+#: src/Job/ImportTrait.php:272
+msgid "Import ended: unable to prepare the check files."
+msgstr "Import terminé : impossible de préparer la vérification des fichiers."
 
-#: src/Job/ImportTrait.php:326
+#: src/Job/ImportTrait.php:325
+msgid "The first entry is skipped by user."
+msgstr "La première entrée est ignorée à la demande de l’utilisateur."
+
+#: src/Job/ImportTrait.php:328
 msgid "The first {count} entries are skipped by user."
 msgstr ""
+"Les {count} premières entrées sont ignorées à la demande de l’utilisateur."
 
-#: src/Job/ImportTrait.php:332
+#: src/Job/ImportTrait.php:334
 msgid "Only one entry will be processed."
 msgstr "Une seule entrée sera traitée."
 
-#: src/Job/ImportTrait.php:335
+#: src/Job/ImportTrait.php:337
 msgid "Only {count} entries will be processed."
 msgstr "Seules {count} sources en entrée seront traitées."
 
-#: src/Job/ImportTrait.php:374
+#: src/Job/ImportTrait.php:376
 msgid "Processing is ended: dry run."
 msgstr "Le traitement est terminé : essai à blanc."
 
-#: src/Job/ImportTrait.php:383
+#: src/Job/ImportTrait.php:385
 msgid "{total} error has been found during checks."
 msgstr "{total} erreurs ont été trouvées durant les vérifications."
 
-#: src/Job/ImportTrait.php:384
+#: src/Job/ImportTrait.php:386
 msgid "{total} errors have been found during checks."
 msgstr "{total} erreurs ont été trouvées durant les contrôles."
 
-#: src/Job/ImportTrait.php:389
+#: src/Job/ImportTrait.php:392
 msgid "Processing is stopped because of error. No source was imported."
 msgstr ""
 "Le traitement s’est arrêté en raison d’une erreur. Aucune source n’a été "
 "importée."
 
-#: src/Job/ImportTrait.php:445
+#: src/Job/ImportTrait.php:423
+msgid "No resource could be imported: {total} errors inside data."
+msgstr ""
+"Aucune ressource n’a pu être importée : {total} erreurs dans les données."
+
+#: src/Job/ImportTrait.php:456
 msgid "No identifier name was selected."
 msgstr "Aucun nom d’identifiant n’a été choisi."
 
-#: src/Job/ImportTrait.php:468
+#: src/Job/ImportTrait.php:478
 msgid "Invalid identifier names: check your params."
-msgstr ""
+msgstr "Noms d’identifiants invalides : vérifiez vos paramètres."
 
-#: src/Job/ImportTrait.php:489
+#: src/Job/ImportTrait.php:520
 msgid "Start listing all identifiers from source data."
 msgstr "Création de la liste de tous les identifiants source."
 
-#: src/Job/ImportTrait.php:508
+#: src/Job/ImportTrait.php:540
 msgid ""
 "Index #{index}: The job \"Import\" was stopped during initial listing of "
 "identifiers."
 msgstr ""
+"Index #{index} : la tâche « Import » a été arrêtée pendant la liste initiale "
+"des identifiants."
 
-#: src/Job/ImportTrait.php:517
+#: src/Job/ImportTrait.php:549
 msgid ""
 "{total_processed}/{total_resources} resources processed during initial "
 "listing of identifiers, {total_skipped} skipped, {total_empty} empty, "
@@ -1321,7 +1442,7 @@ msgstr ""
 "préparation des identifiants, {total_skipped} ignorées, {total_empty} vides, "
 "{total_errors} erreurs."
 
-#: src/Job/ImportTrait.php:528
+#: src/Job/ImportTrait.php:560
 msgid ""
 "{total_processed} resources processed during initial listing of identifiers, "
 "{total_skipped} skipped, {total_empty} empty, {total_errors} errors."
@@ -1330,17 +1451,34 @@ msgstr ""
 "identifiants, {total_skipped} ignorées, {total_empty} vides, {total_errors} "
 "erreurs."
 
-#: src/Job/ImportTrait.php:552
+#: src/Job/ImportTrait.php:584
 msgid ""
 "Index #{index}: The job \"Import\" was stopped during initial listing of "
 "identifiers: max {count} entries processed."
 msgstr ""
+"Index #{index} : la tâche « Import » a été arrêtée pendant la liste initiale "
+"des identifiants : {count} entrées traitées au maximum."
 
-#: src/Job/ImportTrait.php:577
+#: src/Job/ImportTrait.php:611
+msgid ""
+"Media ingesters not available: {ingesters}. Check if the modules that manage "
+"them are installed and active, for example File Sideload for local files."
+msgstr ""
+"Ingesteurs de média indisponibles : {ingesters}. Vérifiez que les modules "
+"qui les gèrent sont installés et actifs, par exemple File Sideload pour les "
+"fichiers locaux."
+
+#: src/Job/ImportTrait.php:616
+msgid "Import ended: some media ingesters are not available."
+msgstr "Import terminé : des ingesteurs de média sont indisponibles."
+
+#: src/Job/ImportTrait.php:622
 msgid "End of initial listing of {total} ids from {count} source identifiers."
 msgstr ""
+"Fin de la liste initiale de {total} identifiants internes à partir de "
+"{count} identifiants de la source."
 
-#: src/Job/ImportTrait.php:583
+#: src/Job/ImportTrait.php:628
 msgid ""
 "End of initial listing of identifiers: {total_processed}/{total_resources} "
 "resources to process, {total_identifiers} unique identifiers, "
@@ -1352,7 +1490,7 @@ msgstr ""
 "uniques, {total_skipped} ignorées, {total_processed} traitées, {total_empty} "
 "vides, {total_errors} erreurs."
 
-#: src/Job/ImportTrait.php:596
+#: src/Job/ImportTrait.php:641
 msgid ""
 "End of initial listing of identifiers: {total_processed} resources to "
 "process, {total_identifiers} unique identifiers, {total_skipped} skipped, "
@@ -1363,15 +1501,17 @@ msgstr ""
 "{total_skipped} ignorées, {total_processed} traitées, {total_empty} vides, "
 "{total_errors} erreurs."
 
-#: src/Job/ImportTrait.php:627
+#: src/Job/ImportTrait.php:672
 msgid "Start checking of source data."
 msgstr "Vérification de l’intégrité des données sources."
 
-#: src/Job/ImportTrait.php:644
+#: src/Job/ImportTrait.php:689
 msgid "Index #{index}: The job \"Import\" was stopped during initial checks."
 msgstr ""
+"Index #{index} : la tâche « Import » a été arrêtée pendant les vérifications "
+"initiales."
 
-#: src/Job/ImportTrait.php:653
+#: src/Job/ImportTrait.php:698
 msgid ""
 "{total_processed}/{total_resources} resources checked, {total_skipped} "
 "skipped, {total_empty} empty, {total_errors} errors inside data."
@@ -1379,7 +1519,7 @@ msgstr ""
 "{total_processed}/{total_resources} ressources vérifiées, {total_skipped} "
 "ignorées, {total_empty} vides, {total_errors} erreurs dans les données."
 
-#: src/Job/ImportTrait.php:664
+#: src/Job/ImportTrait.php:709
 msgid ""
 "{total_processed} resources checked, {total_skipped} skipped, {total_empty} "
 "empty, {total_errors} errors inside data."
@@ -1387,20 +1527,25 @@ msgstr ""
 "{total_processed} ressources vérifiées, {total_skipped} ignorées, "
 "{total_empty} vides, {total_errors} erreurs de métadonnées."
 
-#: src/Job/ImportTrait.php:689
+#: src/Job/ImportTrait.php:734
 msgid ""
 "Index #{index}: The job \"Import\" was stopped during initial checks: max "
 "{count} entries checked."
 msgstr ""
+"Index #{index} : la tâche « Import » a été arrêtée pendant les vérifications "
+"initiales : {count} entrées vérifiées au maximum."
 
-#: src/Job/ImportTrait.php:728
+#: src/Job/ImportTrait.php:773
 msgid ""
 "Fields used to map identifiers: {names}. Check them if the mapping is not "
 "right or when existing or linked resources are not found. If you use title, "
 "check for duplicates."
 msgstr ""
+"Champs utilisés pour aligner les identifiants : {names}. Vérifiez-les si "
+"l’alignement n’est pas correct ou si des ressources existantes ou liées ne "
+"sont pas trouvées. Si vous utilisez le titre, vérifiez les doublons."
 
-#: src/Job/ImportTrait.php:734
+#: src/Job/ImportTrait.php:779
 msgid ""
 "End of global check: {total_processed}/{total_resources} resources to "
 "process, {total_skipped} skipped, {total_processed} processed, {total_empty} "
@@ -1410,7 +1555,7 @@ msgstr ""
 "ressources traitées, {total_skipped} ignorées, {total_processed} traitées, "
 "{total_empty} vides, {total_errors} erreurs dans les données."
 
-#: src/Job/ImportTrait.php:746
+#: src/Job/ImportTrait.php:791
 msgid ""
 "End of global check: {total_processed} resources to process, {total_skipped} "
 "skipped, {total_processed} processed, {total_empty} empty, {total_errors} "
@@ -1420,15 +1565,15 @@ msgstr ""
 "{total_skipped} ignorées, {total_processed} traitées, {total_empty} vides, "
 "{total_errors} erreurs dans les données."
 
-#: src/Job/ImportTrait.php:763
+#: src/Job/ImportTrait.php:808
 msgid "Start actual import of source data."
-msgstr ""
+msgstr "Début de l’import réel des données de la source."
 
-#: src/Job/ImportTrait.php:784
+#: src/Job/ImportTrait.php:829
 msgid "Index #{index}: The job \"Import\" was stopped."
-msgstr ""
+msgstr "Index #{index} : la tâche « Import » a été arrêtée."
 
-#: src/Job/ImportTrait.php:793
+#: src/Job/ImportTrait.php:838
 msgid ""
 "{total_processed}/{total_resources} resources processed, {total_skipped} "
 "skipped, {total_empty} empty, {total_errors} errors inside data."
@@ -1436,7 +1581,7 @@ msgstr ""
 "{total_processed}/{total_resources} ressources traitées, {total_skipped} "
 "ignorées, {total_empty} vides, {total_errors} erreurs dans les données."
 
-#: src/Job/ImportTrait.php:804
+#: src/Job/ImportTrait.php:849
 msgid ""
 "{total_processed} resources processed, {total_skipped} skipped, "
 "{total_empty} empty, {total_errors} errors inside data."
@@ -1444,21 +1589,25 @@ msgstr ""
 "{total_processed} ressources traitées, {total_skipped} ignorées, "
 "{total_empty} vides, {total_errors} erreurs dans les données."
 
-#: src/Job/ImportTrait.php:854
+#: src/Job/ImportTrait.php:899
 msgid "Index #{index}: Process started"
-msgstr ""
+msgstr "Index #{index} : traitement commencé"
 
-#: src/Job/ImportTrait.php:869
+#: src/Job/ImportTrait.php:914
 msgid "Index #{index}: The {resource_name} #{resource_id} has no values."
 msgstr ""
+"Index #{index} : la ressource {resource_name} #{resource_id} n’a pas de "
+"valeurs."
 
-#: src/Job/ImportTrait.php:885
+#: src/Job/ImportTrait.php:930
 msgid ""
 "Index #{index}: The job \"Import\" was stopped: max {count} entries "
 "processed."
 msgstr ""
+"Index #{index} : la tâche « Import » a été arrêtée : {count} entrées "
+"traitées au maximum."
 
-#: src/Job/ImportTrait.php:892
+#: src/Job/ImportTrait.php:937
 msgid ""
 "End of process: {total_processed}/{total_resources} resources to process, "
 "{total_skipped} skipped, {total_processed} processed, {total_empty} empty, "
@@ -1470,7 +1619,7 @@ msgstr ""
 "vides, {total_errors} erreurs dans les données. Note : des erreurs peuvent "
 "apparaître séparément pour chaque fichier."
 
-#: src/Job/ImportTrait.php:904
+#: src/Job/ImportTrait.php:949
 msgid ""
 "End of process: {total_processed} resources to process, {total_skipped} "
 "skipped, {total_processed} processed, {total_empty} empty, {total_errors} "
@@ -1493,12 +1642,12 @@ msgstr "Aucun contenu n’est défini."
 msgid "The item #{item_id} is not available."
 msgstr "Le contenu #{item_id} n’est pas disponible."
 
-#: src/Job/ExtractMediaMetadata.php:173
+#: src/Job/ExtractMediaMetadata.php:172
 msgid "Item #{item_id}: data extracted for {total} media."
-msgstr ""
+msgstr "Contenu #{item_id} : données extraites pour {total} médias."
 
-#: src/Job/ExtractMediaMetadata.php:221
-#: src/Processor/ResourceProcessor.php:1491
+#: src/Job/ExtractMediaMetadata.php:220
+#: src/Processor/ResourceProcessor.php:1519
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not member of custom vocab "
 "\"{customvocab}\"."
@@ -1506,8 +1655,8 @@ msgstr ""
 "La valeur « {value} » pour la propriété « {term} » ne se trouve pas dans le "
 "vocabulaire personnalisé « {customvocab} »."
 
-#: src/Job/ExtractMediaMetadata.php:228
-#: src/Processor/ResourceProcessor.php:1498
+#: src/Job/ExtractMediaMetadata.php:227
+#: src/Processor/ResourceProcessor.php:1526
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not member of custom vocab "
 "\"{customvocab}\". A literal value is used instead."
@@ -1523,10 +1672,13 @@ msgstr "Module Import en lot"
 #: src/Form/SettingsFieldset.php:30
 msgid "Extract metadata from files on save (manual or import)"
 msgstr ""
+"Extraire les métadonnées des fichiers à l’enregistrement (manuel ou import)"
 
 #: src/Form/SettingsFieldset.php:41
 msgid "Output extracted metadata temporary in logs to help preparing mapping"
 msgstr ""
+"Afficher temporairement les métadonnées extraites dans les journaux pour "
+"aider à préparer l’alignement"
 
 #: src/Form/ConfigForm.php:17
 msgid "PdfTk path"
@@ -1537,6 +1689,8 @@ msgid ""
 "Set the path if it is not automatically detected. PdfTk is the library used "
 "to extract metadata from pdf files."
 msgstr ""
+"Indiquer le chemin s’il n’est pas détecté automatiquement. PdfTk est la "
+"bibliothèque utilisée pour extraire les métadonnées des fichiers pdf."
 
 #: src/Form/Mapping/ItemMappingParamsForm.php:14
 #: src/Form/Mapping/ResourceMappingParamsForm.php:26
@@ -1556,6 +1710,8 @@ msgstr "Url"
 #: src/Form/Mapping/ItemMappingParamsForm.php:22
 #: src/Form/Mapping/ResourceMappingParamsForm.php:44
 #: src/Form/Mapping/MediaMappingParamsForm.php:22
+#: src/Form/Reader/DirectoryReaderParamsForm.php:23
+#: src/Reader/DirectoryReader.php:18
 msgid "Directory"
 msgstr "Dossier"
 
@@ -1629,7 +1785,7 @@ msgstr "Ouverture"
 #: src/Form/Mapping/ResourceMappingParamsForm.php:35
 #: src/Form/Mapping/ItemSetMappingParamsForm.php:16
 msgid "Items query for dynamic item set"
-msgstr ""
+msgstr "Requête de contenus pour la collection dynamique"
 
 #: src/Form/Mapping/ResourceMappingParamsForm.php:55
 msgid "Alternative text of the media"
@@ -1938,19 +2094,19 @@ msgstr "Vérifier les fichiers au début"
 
 #: src/Form/Processor/CommonProcessTrait.php:67
 msgid "Skip (when files are already checked)"
-msgstr ""
+msgstr "Aucune (quand les fichiers sont déjà vérifiés)"
 
 #: src/Form/Processor/CommonProcessTrait.php:68
 msgid "Quick (only presence)"
-msgstr ""
+msgstr "Rapide (présence seulement)"
 
 #: src/Form/Processor/CommonProcessTrait.php:69
 msgid "Full (slow, full validity and thumbnail creation)"
-msgstr ""
+msgstr "Complète (lente, validité complète et création des vignettes)"
 
 #: src/Form/Processor/CommonProcessTrait.php:82
 msgid "Disable creation of thumbnails to speed import"
-msgstr ""
+msgstr "Désactiver la création des vignettes pour accélérer l’import"
 
 #: src/Form/Processor/CommonProcessTrait.php:93
 #: src/Form/Processor/CommonProcessTrait.php:100
@@ -1981,7 +2137,7 @@ msgstr "Nettoyer les espaces"
 
 #: src/Form/Processor/CommonProcessTrait.php:124
 msgid "Replace consecutive spaces by a single space"
-msgstr ""
+msgstr "Remplacer les espaces consécutives par une seule espace"
 
 #: src/Form/Processor/CommonProcessTrait.php:125
 msgid "Remove trailing punctuation"
@@ -2013,12 +2169,14 @@ msgstr "Remplacer l’apostrophe par une apostrophe droite"
 
 #: src/Form/Processor/CommonProcessTrait.php:143
 msgid "Output differences"
-msgstr ""
+msgstr "Afficher les différences"
 
 #: src/Form/Processor/CommonProcessTrait.php:144
 msgid ""
 "Get informations about differences between existing resources and new values."
 msgstr ""
+"Obtenir des informations sur les différences entre les ressources existantes "
+"et les nouvelles valeurs."
 
 #: src/Form/Processor/CommonProcessTrait.php:166
 #: src/Form/Processor/EprintsProcessorParamsForm.php:49
@@ -2049,6 +2207,8 @@ msgid ""
 "When access to server is complex or when it cannot access internet or other "
 "servers, it is possible to upload them here."
 msgstr ""
+"Quand l’accès au serveur est complexe ou qu’il ne peut pas accéder à "
+"internet ou à d’autres serveurs, il est possible de déposer les fichiers ici."
 
 #: src/Form/Processor/EprintsProcessorParamsForm.php:69
 #: src/Form/Processor/OmekaSProcessorParamsForm.php:69
@@ -2057,7 +2217,7 @@ msgstr "Types à importer"
 
 #: src/Form/Processor/EprintsProcessorParamsForm.php:70
 msgid "Warning: import of statistics is slow currently."
-msgstr ""
+msgstr "Attention : l’import des statistiques est actuellement lent."
 
 #: src/Form/Processor/EprintsProcessorParamsForm.php:87
 msgid "Medias"
@@ -2089,7 +2249,7 @@ msgstr "Fichiers fictifs"
 
 #: src/Form/Processor/EprintsProcessorParamsForm.php:148
 msgid "This option avoids fetching and processing files."
-msgstr ""
+msgstr "Cette option évite de récupérer et de traiter les fichiers."
 
 #: src/Form/Processor/EprintsProcessorParamsForm.php:158
 msgid "Base url"
@@ -2109,13 +2269,15 @@ msgstr "Code à deux lettres de la langue par défaut"
 
 #: src/Form/Processor/EprintsProcessorParamsForm.php:201
 msgid "Include records marked deleted"
-msgstr ""
+msgstr "Inclure les notices marquées comme supprimées"
 
 #: src/Form/Processor/EprintsProcessorParamsForm.php:202
 msgid ""
 "In ePrints, records may not be not really deleted, but simply marked deleted "
 "and made unavailable."
 msgstr ""
+"Dans ePrints, les notices peuvent ne pas être réellement supprimées, mais "
+"seulement marquées comme supprimées et rendues indisponibles."
 
 #: src/Form/Processor/MediaProcessorConfigForm.php:22
 #: src/Form/Processor/MediaProcessorConfigForm.php:34
@@ -2162,6 +2324,8 @@ msgstr "Créer un nouveau fichier"
 msgid ""
 "Identifier to use to update asset or to attach to a resource as thumbnail"
 msgstr ""
+"Identifiant à utiliser pour mettre à jour un fichier ou pour le joindre à "
+"une ressource comme vignette"
 
 #: src/Form/Processor/AssetProcessorConfigForm.php:75
 msgid "Asset identifier"
@@ -2177,7 +2341,7 @@ msgstr "Créer le nom requis"
 
 #: src/Form/Processor/AssetProcessorConfigForm.php:115
 msgid "Use the file name or the last part of the url"
-msgstr ""
+msgstr "Utiliser le nom du fichier ou la dernière partie de l’url"
 
 #: src/Form/Processor/AssetProcessorConfigForm.php:116
 msgid "Use the file name or the full url"
@@ -2189,7 +2353,7 @@ msgstr "Utiliser le chemin complet du fichier ou de l’url"
 
 #: src/Form/Processor/AssetProcessorConfigForm.php:118
 msgid "None (should be provided or exist)"
-msgstr ""
+msgstr "Aucun (doit être fourni ou exister)"
 
 #: src/Form/ImporterForm.php:47
 msgid "Select a reader…"
@@ -2247,6 +2411,8 @@ msgid ""
 "If cells are multivalued, it is recommended to use a character that is never "
 "used, like \"|\" or a random string."
 msgstr ""
+"Si les cellules sont multivaluées, il est recommandé d’utiliser un caractère "
+"jamais utilisé, comme « | », ou une chaîne aléatoire."
 
 #: src/Form/Reader/OmekaSReaderConfigForm.php:19
 msgid "Omeka S api endpoint"
@@ -2306,6 +2472,38 @@ msgstr "Paramètres pour les feuilles xsl"
 msgid "CSV file"
 msgstr "Fichier CSV"
 
+#: src/Form/Reader/DirectoryReaderParamsForm.php:24
+msgid ""
+"Directory of the files, inside the directory of the module File Sideload "
+"(first 1000 directories). Each file is attached to the item with the "
+"identifier of the same name, without extension, page number or language "
+"code, for example \"abc_0012.xml\" or \"abc_fr.vtt\" for the item \"abc\"."
+msgstr ""
+"Dossier des fichiers, dans le dossier du module File Sideload (1000 premiers "
+"dossiers). Chaque fichier est joint au contenu ayant l’identifiant de même "
+"nom, sans extension, numéro de page ou code de langue, par exemple "
+"« abc_0012.xml » ou « abc_fr.vtt » pour le contenu « abc »."
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:32
+msgid "Select a directory…"
+msgstr "Choisir un dossier…"
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:39
+msgid "Media types or extensions"
+msgstr "Types de média ou extensions"
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:40
+msgid ""
+"One by line, for example \"text/vtt\", \"application/tei+xml\" or \"xml\". "
+"Leave empty to import all files."
+msgstr ""
+"Un par ligne, par exemple « text/vtt », « application/tei+xml » ou « xml ». "
+"Laisser vide pour importer tous les fichiers."
+
+#: src/Form/Reader/DirectoryReaderParamsForm.php:52
+msgid "Include sub-directories"
+msgstr "Inclure les sous-dossiers"
+
 #: src/Form/Reader/TsvReaderParamsForm.php:19
 msgid "File (tsv)"
 msgstr "Fichier (tsv)"
@@ -2359,6 +2557,9 @@ msgid ""
 "Even if the module does not write in the database, it is recommended to use "
 "a read-only user, in particular when the source is a living database."
 msgstr ""
+"Même si le module n’écrit pas dans la base de données, il est recommandé "
+"d’utiliser un utilisateur en lecture seule, en particulier quand la source "
+"est une base vivante."
 
 #: src/Form/Reader/SqlReaderConfigForm.php:39
 msgid "Database user password"
@@ -2369,6 +2570,8 @@ msgid ""
 "The password will be saved some seconds in the database, until the job "
 "starts."
 msgstr ""
+"Le mot de passe sera enregistré quelques secondes dans la base de données, "
+"jusqu’au démarrage de la tâche."
 
 #: src/Form/Reader/SqlReaderConfigForm.php:51
 msgid "Database host name"
@@ -2412,39 +2615,53 @@ msgid ""
 "Plugin \"{plugin}\" (class \"{class}\") cannot be instantiated: {error}. "
 "Check that the required library (e.g. openspout) is the correct version."
 msgstr ""
+"Le plugin « {plugin} » (classe « {class} ») ne peut pas être instancié : "
+"{error}. Vérifiez que la bibliothèque requise (par exemple openspout) est "
+"dans la bonne version."
 
 #: src/AbstractPluginManager.php:110
 msgid ""
 "Plugin \"{plugin}\" cannot be loaded: {error}. Check that the required "
 "library (e.g. openspout) is the correct version."
 msgstr ""
+"Le plugin « {plugin} » ne peut pas être chargé : {error}. Vérifiez que la "
+"bibliothèque requise (par exemple openspout) est dans la bonne version."
 
 #: src/Processor/UserTrait.php:52
 msgid "The user index #{index} has no source id."
-msgstr ""
+msgstr "L’utilisateur d’index #{index} n’a pas d’identifiant source."
 
 #: src/Processor/UserTrait.php:67
 msgid ""
 "To avoid a conflict, the user #{id} (\"{name}\") has a new id: #{newid}."
 msgstr ""
+"Pour éviter un conflit, l’utilisateur #{id} (« {name} ») a un nouvel "
+"identifiant : #{newid}."
 
 #: src/Processor/UserTrait.php:80
 msgid ""
 "To avoid a conflict, the user #{id} (\"{name}\") has a new name: {newname}."
 msgstr ""
+"Pour éviter un conflit, l’utilisateur #{id} (« {name} ») a un nouveau nom : "
+"{newname}."
 
 #: src/Processor/UserTrait.php:97
 msgid "The email \"{email}\" is not valid, so it was renamed to \"{email2}\"."
 msgstr ""
+"Le courriel « {email} » n’est pas valide, il a donc été renommé en "
+"« {email2} »."
 
 #: src/Processor/UserTrait.php:107
 msgid ""
 "To avoid a conflict, the user #{id} (\"{name}\") has a new email: {email}\"."
 msgstr ""
+"Pour éviter un conflit, l’utilisateur #{id} (« {name} ») a un nouveau "
+"courriel : {email}."
 
 #: src/Processor/UserTrait.php:194
 msgid "The user #{id} (\"{name}\" / {email}) has an error: missing data."
 msgstr ""
+"L’utilisateur #{id} (« {name} » / {email}) a une erreur : données manquantes."
 
 #: src/Processor/UserTrait.php:258 src/Processor/AssetTrait.php:172
 #: src/Processor/AssetTrait.php:184 src/Processor/MappingTrait.php:55
@@ -2457,14 +2674,17 @@ msgid ""
 "The id #{id} was provided for entity\"{name}\", but the entity was not "
 "created early."
 msgstr ""
+"L’identifiant #{id} a été fourni pour l’entité « {name} », mais l’entité n’a "
+"pas été créée au préalable."
 
 #: src/Processor/UserTrait.php:332
 msgid "User {email} has been created with name {name}."
-msgstr ""
+msgstr "L’utilisateur {email} a été créé avec le nom {name}."
 
 #: src/Processor/UserTrait.php:459
 msgid "The user name \"{username}\" is already attributed to user #{id}."
 msgstr ""
+"Le nom d’utilisateur « {username} » est déjà attribué à l’utilisateur #{id}."
 
 #: src/Processor/AssetTrait.php:23
 msgid "Preparation of {total} resources \"{type}\"."
@@ -2477,6 +2697,8 @@ msgstr "{total} ressources \"{type}\" ont été créées."
 #: src/Processor/AssetTrait.php:110
 msgid "Skipped resource \"{type}\" #{source_id} existing or added in source."
 msgstr ""
+"Ressource « {type} » #{source_id} ignorée : existante ou ajoutée dans la "
+"source."
 
 #: src/Processor/AssetTrait.php:119
 msgid "Asset {id} has no filename or no extension."
@@ -2487,10 +2709,14 @@ msgid ""
 "The process requires the missing modules {modules}. The following modules "
 "are already enabled: {enabled}."
 msgstr ""
+"Le processus nécessite les modules manquants {modules}. Les modules suivants "
+"sont déjà activés : {enabled}."
 
 #: src/Processor/AbstractFullProcessor.php:606
 msgid "The source is unavailable. Check params, rights or connection."
 msgstr ""
+"La source n’est pas disponible. Vérifiez les paramètres, les droits ou la "
+"connexion."
 
 #: src/Processor/AbstractFullProcessor.php:653
 msgid "Missing file \"{filepath}\" for the mapping of values."
@@ -2508,6 +2734,8 @@ msgstr "json"
 msgid ""
 "End of process. Note: errors can occur separately for each imported file."
 msgstr ""
+"Fin du processus. Remarque : des erreurs peuvent survenir séparément pour "
+"chaque fichier importé."
 
 #: src/Processor/AbstractFullProcessor.php:730
 msgid "The job was stopped."
@@ -2552,15 +2780,15 @@ msgstr "Préparation des modèles de ressource."
 
 #: src/Processor/AbstractFullProcessor.php:859
 msgid "Initialization of all assets."
-msgstr ""
+msgstr "Initialisation de tous les fichiers."
 
 #: src/Processor/AbstractFullProcessor.php:867
 msgid "Initialization of all resources."
-msgstr ""
+msgstr "Initialisation de toutes les ressources."
 
 #: src/Processor/AbstractFullProcessor.php:923
 msgid "Finalization of users."
-msgstr ""
+msgstr "Finalisation des utilisateurs."
 
 #: src/Processor/AbstractFullProcessor.php:930
 msgid "Finalization of assets."
@@ -2573,20 +2801,25 @@ msgstr "Préparation des métadonnées de toutes les ressources."
 #: src/Processor/AbstractFullProcessor.php:1018
 msgid "The resource template \"{label}\" is required to import {name}."
 msgstr ""
+"Le modèle de ressource « {label} » est nécessaire pour importer {name}."
 
 #: src/Processor/AbstractFullProcessor.php:1039
 msgid "The resource class \"{label}\" is required to import {name}."
 msgstr ""
+"La classe de ressource « {label} » est nécessaire pour importer {name}."
 
 #: src/Processor/AbstractFullProcessor.php:1057
 msgid "The custom vocab\"{label}\" is required to import {name}."
 msgstr ""
+"Le vocabulaire personnalisé « {label} » est nécessaire pour importer {name}."
 
 #: src/Processor/AbstractFullProcessor.php:1073
 msgid ""
 "The source \"{type}\" is skipped of the mapping or not managed, so resources "
 "cannot be prepared or filled."
 msgstr ""
+"La source « {type} » est exclue de l’alignement ou n’est pas gérée, les "
+"ressources ne peuvent donc pas être préparées ou remplies."
 
 #: src/Processor/AbstractFullProcessor.php:1211
 msgid "Preparation of metadata of module Thesaurus."
@@ -2609,6 +2842,8 @@ msgid ""
 "Running jobs for reindexation and finalization. Check next jobs in admin "
 "interface."
 msgstr ""
+"Lancement des tâches de réindexation et de finalisation. Vérifiez les tâches "
+"suivantes dans l’interface d’administration."
 
 #: src/Processor/AbstractFullProcessor.php:1352
 msgid "Assigning items to sites."
@@ -2631,6 +2866,8 @@ msgid ""
 "To deduplicate metadata, run the job \"Deduplicate values\" with module Bulk "
 "Edit."
 msgstr ""
+"Pour dédoublonner les métadonnées, lancez la tâche « Dédoublonner les "
+"valeurs » du module Bulk Edit."
 
 #: src/Processor/AbstractFullProcessor.php:1375
 msgid "Updating titles for all resources."
@@ -2642,7 +2879,7 @@ msgstr "Les titres ont été mis à jour pour toutes les ressources."
 
 #: src/Processor/AbstractFullProcessor.php:1411
 msgid "Reindexing thesaurus."
-msgstr ""
+msgstr "Réindexation du thésaurus."
 
 #: src/Processor/AbstractFullProcessor.php:1420
 msgid "Thesaurus reindexed."
@@ -2650,24 +2887,26 @@ msgstr "Thésaurus réindexé."
 
 #: src/Processor/AbstractFullProcessor.php:1427
 msgid "Reindexing numeric data. It may take a while."
-msgstr ""
+msgstr "Réindexation des données numériques. Cela peut prendre du temps."
 
 #: src/Processor/AbstractFullProcessor.php:1429
 msgid "Numeric data reindexed."
-msgstr ""
+msgstr "Données numériques réindexées."
 
 #: src/Processor/AbstractFullProcessor.php:1457
 msgid "Reindexing \"{resources}\". It may take a while."
-msgstr ""
+msgstr "Réindexation de « {resources} ». Cela peut prendre du temps."
 
 #: src/Processor/AbstractFullProcessor.php:1467
 msgid ""
 "Reindexing full text search. It may take about some minutes to one hour."
 msgstr ""
+"Réindexation de la recherche plein texte. Cela peut prendre de quelques "
+"minutes à une heure."
 
 #: src/Processor/AbstractFullProcessor.php:1472
 msgid "Full text search reindexed."
-msgstr ""
+msgstr "Recherche plein texte réindexée."
 
 #: src/Processor/AbstractFullProcessor.php:1476
 msgid "Derivative files should be recreated with module Bulk Check."
@@ -2675,7 +2914,7 @@ msgstr "Les fichiers dérivés doivent être recréés avec le module Bulk Check
 
 #: src/Processor/AbstractFullProcessor.php:1496
 msgid "No source set for {resource_name}."
-msgstr ""
+msgstr "Aucune source définie pour {resource_name}."
 
 #: src/Processor/InternalIntegrityTrait.php:22
 msgid ""
@@ -2702,7 +2941,7 @@ msgstr "L’opération \"{action}\" n’est pas gérée actuellement."
 
 #: src/Processor/MetadataTransformTrait.php:237
 msgid "The operation \"{action}\" has no values to create resource."
-msgstr ""
+msgstr "L’opération « {action} » n’a pas de valeurs pour créer la ressource."
 
 #: src/Processor/MetadataTransformTrait.php:272
 #: src/Processor/MetadataTransformTrait.php:339
@@ -2712,7 +2951,7 @@ msgstr ""
 #: src/Processor/MetadataTransformTrait.php:942
 #: src/Processor/MetadataTransformTrait.php:2060
 msgid "The operation \"{action}\" requires a source."
-msgstr ""
+msgstr "L’opération « {action} » nécessite une source."
 
 #: src/Processor/MetadataTransformTrait.php:281
 #: src/Processor/MetadataTransformTrait.php:347
@@ -2726,6 +2965,8 @@ msgid ""
 "The operation \"{action}\" requires a valid source: \"{term}\" does not "
 "exist."
 msgstr ""
+"L’opération « {action} » nécessite une source valide : « {term} » n’existe "
+"pas."
 
 #: src/Processor/MetadataTransformTrait.php:291
 #: src/Processor/MetadataTransformTrait.php:421
@@ -2733,12 +2974,16 @@ msgid ""
 "The operation \"{action}\" requires a valid source identifier term: \"{term}"
 "\" does not exist."
 msgstr ""
+"L’opération « {action} » nécessite un terme valide d’identifiant de source : "
+"« {term} » n’existe pas."
 
 #: src/Processor/MetadataTransformTrait.php:360
 msgid ""
 "The operation \"{action}\" requires a valid destination or no destination: "
 "\"{term}\" does not exist."
 msgstr ""
+"L’opération « {action} » nécessite une destination valide ou aucune "
+"destination : « {term} » n’existe pas."
 
 #: src/Processor/MetadataTransformTrait.php:410
 #: src/Processor/MetadataTransformTrait.php:963
@@ -2746,6 +2991,8 @@ msgid ""
 "The operation \"{action}\" requires a valid destination: \"{term}\" does not "
 "exist."
 msgstr ""
+"L’opération « {action} » nécessite une destination valide : « {term} » "
+"n’existe pas."
 
 #: src/Processor/MetadataTransformTrait.php:433
 #: src/Processor/MetadataTransformTrait.php:2998
@@ -2753,12 +3000,14 @@ msgid ""
 "The operation \"{action}\" specifies an invalid reciprocal property: \"{term}"
 "\"."
 msgstr ""
+"L’opération « {action} » indique une propriété réciproque invalide : "
+"« {term} »."
 
 #: src/Processor/MetadataTransformTrait.php:552
 #: src/Processor/MetadataTransformTrait.php:786
 #: src/Processor/MetadataTransformTrait.php:850
 msgid "The operation \"{action}\" requires a list of properties."
-msgstr ""
+msgstr "L’opération « {action} » nécessite une liste de propriétés."
 
 #: src/Processor/MetadataTransformTrait.php:571
 #: src/Processor/MetadataTransformTrait.php:805
@@ -2768,68 +3017,78 @@ msgstr ""
 #: src/Processor/MetadataTransformTrait.php:1986
 #: src/Processor/MetadataTransformTrait.php:2986
 msgid "The operation \"{action}\" has invalid properties: \"{terms}\"."
-msgstr ""
+msgstr "L’opération « {action} » a des propriétés invalides : « {terms} »."
 
 #: src/Processor/MetadataTransformTrait.php:616
 msgid "Operation \"{action}\": connection issue: {exception}"
-msgstr ""
+msgstr "Opération « {action} » : problème de connexion : {exception}"
 
 #: src/Processor/MetadataTransformTrait.php:623
 msgid "Operation \"{action}\": connection issue for uri {url}."
-msgstr ""
+msgstr "Opération « {action} » : problème de connexion pour l’uri {url}."
 
 #: src/Processor/MetadataTransformTrait.php:632
 msgid "Operation \"{action}\": no result for uri {url}."
-msgstr ""
+msgstr "Opération « {action} » : aucun résultat pour l’uri {url}."
 
 #: src/Processor/MetadataTransformTrait.php:650
 msgid "Operation \"{action}\": invalid xml for uri {url}."
-msgstr ""
+msgstr "Opération « {action} » : xml invalide pour l’uri {url}."
 
 #: src/Processor/MetadataTransformTrait.php:731
 msgid ""
 "Operation \"{action}\": {count}/{total} uris processed, {succeed} with "
 "{total_data} new data."
 msgstr ""
+"Opération « {action} » : {count}/{total} uris traitées, {succeed} avec "
+"{total_data} nouvelles données."
 
 #: src/Processor/MetadataTransformTrait.php:752
 msgid ""
 "Operation \"{action}\": {total} uris processed, {succeed} with {total_data} "
 "new data."
 msgstr ""
+"Opération « {action} » : {total} uris traitées, {succeed} avec {total_data} "
+"nouvelles données."
 
 #: src/Processor/MetadataTransformTrait.php:880
 msgid "The operation \"{action}\" has an invalid parameter"
-msgstr ""
+msgstr "L’opération « {action} » a un paramètre invalide"
 
 #: src/Processor/MetadataTransformTrait.php:1038
 msgid "The operation \"{action}\" has not defined action to update values."
 msgstr ""
+"L’opération « {action} » n’a pas défini d’action pour mettre à jour les "
+"valeurs."
 
 #: src/Processor/MetadataTransformTrait.php:1072
 msgid "The operation \"{action}\" requires two destinations currently."
-msgstr ""
+msgstr "L’opération « {action} » nécessite actuellement deux destinations."
 
 #: src/Processor/MetadataTransformTrait.php:1079
 msgid "The operation \"{action}\" requires a separator."
-msgstr ""
+msgstr "L’opération « {action} » nécessite un séparateur."
 
 #: src/Processor/MetadataTransformTrait.php:1187
 msgid ""
 "The operation \"{action}\" requires a source for data (value suggest data "
 "type)."
 msgstr ""
+"L’opération « {action} » nécessite une source pour les données (type de "
+"données Value Suggest)."
 
 #: src/Processor/MetadataTransformTrait.php:1197
 msgid ""
 "The operation \"{action}\" requires a value suggest data type as source for "
 "data."
 msgstr ""
+"L’opération « {action} » nécessite un type de données Value Suggest comme "
+"source des données."
 
 #: src/Processor/MetadataTransformTrait.php:1205
 #: src/Processor/MetadataTransformTrait.php:1331
 msgid "The operation \"{action}\" requires a list of properties to fill."
-msgstr ""
+msgstr "L’opération « {action} » nécessite une liste de propriétés à remplir."
 
 #: src/Processor/MetadataTransformTrait.php:1391
 msgid ""
@@ -2841,52 +3100,65 @@ msgstr ""
 
 #: src/Processor/MetadataTransformTrait.php:1429
 msgid "The operation \"{action}\" requires a data type."
-msgstr ""
+msgstr "L’opération « {action} » nécessite un type de données."
 
 #: src/Processor/MetadataTransformTrait.php:1442
 msgid "The operation \"{action}\" requires a valid data type (\"{type}\")."
 msgstr ""
+"L’opération « {action} » nécessite un type de données valide (« {type} »)."
 
 #: src/Processor/MetadataTransformTrait.php:1452
 msgid ""
 "Operation \"{action}\": cannot convert into data type \"{type}\" for now."
 msgstr ""
+"Opération « {action} » : impossible pour le moment de convertir vers le type "
+"de données « {type} »."
 
 #: src/Processor/MetadataTransformTrait.php:1484
 msgid ""
 "Operation \"{action}\": Convert datatype without mapping keys is not "
 "supported currently. You should use \"replace_table\"."
 msgstr ""
+"Opération « {action} » : la conversion du type de données sans clés "
+"d’alignement n’est pas gérée actuellement. Utilisez « replace_table »."
 
 #: src/Processor/MetadataTransformTrait.php:1494
 msgid ""
 "Operation \"{action}\": cannot convert into data type \"{type}\" without "
 "mapping for now."
 msgstr ""
+"Opération « {action} » : impossible pour le moment de convertir vers le type "
+"de données « {type} » sans alignement."
 
 #: src/Processor/MetadataTransformTrait.php:1509
 msgid "Exclusion list \"{name}\" is empty."
-msgstr ""
+msgstr "La liste d’exclusion « {name} » est vide."
 
 #: src/Processor/MetadataTransformTrait.php:1563
 msgid "Operation \"{action}\": no mapping defined."
-msgstr ""
+msgstr "Opération « {action} » : aucun alignement défini."
 
 #: src/Processor/MetadataTransformTrait.php:1572
 msgid "Operation \"{action}\": no mapping or empty mapping in file \"{file}\"."
 msgstr ""
+"Opération « {action} » : aucun alignement ou alignement vide dans le fichier "
+"« {file} »."
 
 #: src/Processor/MetadataTransformTrait.php:1581
 msgid ""
 "Operation \"{action}\": mapping requires two columns at least (file \"{file}"
 "\")."
 msgstr ""
+"Opération « {action} » : l’alignement nécessite au moins deux colonnes "
+"(fichier « {file} »)."
 
 #: src/Processor/MetadataTransformTrait.php:1594
 msgid ""
 "Operation \"{action}\": mapping requires a column \"source\" (file \"{file}"
 "\")."
 msgstr ""
+"Opération « {action} » : l’alignement nécessite une colonne « source » "
+"(fichier « {file} »)."
 
 #: src/Processor/MetadataTransformTrait.php:1603
 msgid "Operation \"{action}\": a source is required (mapping file \"{file}\")."
@@ -2922,19 +3194,25 @@ msgid ""
 "The source {term} is mapped with {count} properties: \"{terms}\" (mapping "
 "file \"{file}\")."
 msgstr ""
+"La source {term} est alignée avec {count} propriétés : « {terms} » (fichier "
+"d’alignement « {file} »)."
 
 #: src/Processor/MetadataTransformTrait.php:1767
 msgid "For \"{term}\", the value \"{value}\" is not a valid resource id."
 msgstr ""
+"Pour « {term} », la valeur « {value} » n’est pas un identifiant de ressource "
+"valide."
 
 #: src/Processor/MetadataTransformTrait.php:1777
 msgid "For term \"{term}\", value \"{value}\" is not an integer."
-msgstr ""
+msgstr "Pour le terme « {term} », la valeur « {value} » n’est pas un entier."
 
 #: src/Processor/MetadataTransformTrait.php:1790
 msgid ""
 "For term \"{term}\", value \"{value}\" is not a valid iso 8601 date time."
 msgstr ""
+"Pour le terme « {term} », la valeur « {value} » n’est pas une date et heure "
+"iso 8601 valide."
 
 #: src/Processor/MetadataTransformTrait.php:1805
 #: src/Processor/MetadataTransformTrait.php:1814
@@ -2942,78 +3220,103 @@ msgid ""
 "For term \"{term}\", value \"{value}\" is not a valid iso 8601 date time "
 "interval, with a start point and a end point separated by a \"/\"."
 msgstr ""
+"Pour le terme « {term} », la valeur « {value} » n’est pas un intervalle de "
+"dates et heures iso 8601 valide, avec un début et une fin séparés par une "
+"« / »."
 
 #: src/Processor/MetadataTransformTrait.php:1823
 msgid ""
 "For term \"{term}\", value \"{value}\" is invalid: the start date time "
 "should be before the end date time."
 msgstr ""
+"Pour le terme « {term} », la valeur « {value} » est invalide : la date de "
+"début doit précéder la date de fin."
 
 #: src/Processor/MetadataTransformTrait.php:1839
 msgid ""
 "For term \"{term}\", value \"{value}\" is not a valid iso 8601 duration."
 msgstr ""
+"Pour le terme « {term} », la valeur « {value} » n’est pas une durée iso 8601 "
+"valide."
 
 #: src/Processor/MetadataTransformTrait.php:1881
 msgid ""
 "Operation \"{action}\": Process a table multi-replacement via file \"{file}"
 "\" for {count} data (first 10): {list}."
 msgstr ""
+"Opération « {action} » : remplacement multiple par table via le fichier "
+"« {file} » pour {count} données (10 premières) : {list}."
 
 #: src/Processor/MetadataTransformTrait.php:1882
 msgid ""
 "Operation \"{action}\": Process a table simple replacement via file \"{file}"
 "\" for {count} data (first 10): {list}."
 msgstr ""
+"Opération « {action} » : remplacement simple par table via le fichier "
+"« {file} » pour {count} données (10 premières) : {list}."
 
 #: src/Processor/MetadataTransformTrait.php:1962
 #: src/Processor/MetadataTransformTrait.php:2962
 msgid "The operation \"{action}\" requires a mapping of properties."
-msgstr ""
+msgstr "L’opération « {action} » nécessite un alignement des propriétés."
 
 #: src/Processor/MetadataTransformTrait.php:2148
 msgid "Operation \"{action}\": the list of properties is empty."
-msgstr ""
+msgstr "Opération « {action} » : la liste des propriétés est vide."
 
 #: src/Processor/MetadataTransformTrait.php:2169
 msgid ""
 "Operation \"{action}\": Column should be \"value\", \"uri\" or "
 "\"value_resource_id\"."
 msgstr ""
+"Opération « {action} » : la colonne doit être « value », « uri » ou "
+"« value_resource_id »."
 
 #: src/Processor/MetadataTransformTrait.php:2211
 msgid "Operation \"{action}\": no value to map for terms \"{terms}\"."
 msgstr ""
+"Opération « {action} » : aucune valeur à aligner pour les termes « {terms} »."
 
 #: src/Processor/MetadataTransformTrait.php:2218
 msgid ""
 "Operation \"{action}\": mapping {total} unique literal values for terms "
 "\"{terms}\"."
 msgstr ""
+"Opération « {action} » : alignement de {total} valeurs littérales uniques "
+"pour les termes « {terms} »."
 
 #: src/Processor/MetadataTransformTrait.php:2473
 msgid ""
 "Operation \"{action}\": connection issue: skipping next requests for data "
 "type \"{type}\" (term {term})."
 msgstr ""
+"Opération « {action} » : problème de connexion : les requêtes suivantes pour "
+"le type de données « {type} » (terme {term}) sont ignorées."
 
 #: src/Processor/MetadataTransformTrait.php:2529
 msgid ""
 "Operation \"{action}\": {count}/{total} unique values for term \"{term}\" "
 "processed, {singles} values with a single uri."
 msgstr ""
+"Opération « {action} » : {count}/{total} valeurs uniques traitées pour le "
+"terme « {term} », {singles} valeurs avec une seule uri."
 
 #: src/Processor/MetadataTransformTrait.php:2539
 msgid ""
 "Operation \"{action}\": {total} unique values for data type \"{type}\" (term "
 "\"{term}\") processed, {singles} new values updated with a single uri."
 msgstr ""
+"Opération « {action} » : {total} valeurs uniques traitées pour le type de "
+"données « {type} » (terme « {term} »), {singles} nouvelles valeurs mises à "
+"jour avec une seule uri."
 
 #: src/Processor/MetadataTransformTrait.php:2716
 msgid ""
 "The operation \"{action}\" requires a valid property to set templates: "
 "\"{term}\" does not exist."
 msgstr ""
+"L’opération « {action} » nécessite une propriété valide pour définir les "
+"modèles : « {term} » n’existe pas."
 
 #: src/Processor/MetadataTransformTrait.php:2724
 msgid "A list of templates is required to update templates."
@@ -3021,11 +3324,11 @@ msgstr "Une liste de modèles est nécessaire pour mettre à jour les modèles."
 
 #: src/Processor/MetadataTransformTrait.php:2750
 msgid "The operation \"{action}\" has invalid templates: \"{templates}\"."
-msgstr ""
+msgstr "L’opération « {action} » a des modèles invalides : « {templates} »."
 
 #: src/Processor/MetadataTransformTrait.php:2831
 msgid "The operation \"{action}\" cannot create media currently."
-msgstr ""
+msgstr "L’opération « {action} » ne peut pas créer de médias actuellement."
 
 #: src/Processor/MetadataTransformTrait.php:3106
 #: src/Processor/MetadataTransformTrait.php:3278
@@ -3053,42 +3356,50 @@ msgstr "Impossible de télécharger le fichier."
 #: src/Processor/MetadataTransformTrait.php:3737
 msgid "The mapping spreadsheet for \"{name}\" is available in \"{url}\"."
 msgstr ""
+"Le tableur d’alignement pour « {name} » est disponible ici : « {url} »."
 
 #: src/Processor/MetadataTransformTrait.php:3793
 msgid "The mapping checking page for \"{name}\" is available in \"{url}\"."
 msgstr ""
+"La page de vérification de l’alignement pour « {name} » est disponible ici : "
+"« {url} »."
 
 #: src/Processor/MappingTrait.php:78
 msgid "The source item #{source_id} is not found for its mapping zone."
 msgstr ""
+"Le contenu source #{source_id} est introuvable pour sa zone (module Mapping)."
 
 #: src/Processor/MappingTrait.php:92
 msgid "The source item #{source_id} is not found for its mapping marker."
 msgstr ""
+"Le contenu source #{source_id} est introuvable pour son marqueur (module "
+"Mapping)."
 
 #: src/Processor/MappingTrait.php:103
 msgid "The source media #{source_id} is not found for its mapping marker."
 msgstr ""
+"Le média source #{source_id} est introuvable pour son marqueur (module "
+"Mapping)."
 
 #: src/Processor/ResourceTemplateTrait.php:27
 msgid "No resource templates importable from source."
-msgstr ""
+msgstr "Aucun modèle de ressource importable depuis la source."
 
 #: src/Processor/ResourceTemplateTrait.php:102
 msgid "Resource template \"{label}\" already exists."
-msgstr ""
+msgstr "Le modèle de ressource « {label} » existe déjà."
 
 #: src/Processor/ResourceTemplateTrait.php:115
 msgid "Resource template \"{old_label}\" has been renamed to \"{label}\"."
-msgstr ""
+msgstr "Le modèle de ressource « {old_label} » a été renommé en « {label} »."
 
 #: src/Processor/ResourceTemplateTrait.php:124
 msgid "Unable to create resource template \"{label}\"."
-msgstr ""
+msgstr "Impossible de créer le modèle de ressource « {label} »."
 
 #: src/Processor/ResourceTemplateTrait.php:131
 msgid "Resource template \"{label}\" has been created."
-msgstr ""
+msgstr "Le modèle de ressource « {label} » a été créé."
 
 #: src/Processor/ResourceTemplateTrait.php:140
 msgid "{total} resource templates ready, {created} created, {skipped} skipped."
@@ -3097,7 +3408,7 @@ msgstr ""
 
 #: src/Processor/ConfigTrait.php:48
 msgid "The main config file should be a php file."
-msgstr ""
+msgstr "Le fichier de configuration principal doit être un fichier php."
 
 #: src/Processor/ConfigTrait.php:65
 msgid "Missing config file \"{file}\" for the mappings."
@@ -3105,7 +3416,7 @@ msgstr "Fichier d’alignement \"{file}\" absent."
 
 #: src/Processor/ConfigTrait.php:184 src/Processor/ConfigTrait.php:266
 msgid "Unmanaged extension for file \"{filepath}\"."
-msgstr ""
+msgstr "Extension non gérée pour le fichier « {filepath} »."
 
 #: src/Processor/ConfigTrait.php:275
 msgid "An issue occurred when preparing file \"{filepath}\"."
@@ -3123,21 +3434,23 @@ msgstr "Le fichier \"{filename}\" ne peut pas être ouvert."
 
 #: src/Processor/ConfigTrait.php:513 src/Processor/ConfigTrait.php:524
 msgid "Unable to put content in a temp file."
-msgstr ""
+msgstr "Impossible d’écrire le contenu dans un fichier temporaire."
 
 #: src/Processor/CountEntitiesTrait.php:15
 msgid "Resource \"{type}\" has too much records ({total})."
-msgstr "La ressource \"{type}\" a trop d’'enregistrements ({total})."
+msgstr "La ressource \"{type}\" a trop d’enregistrements ({total})."
 
 #: src/Processor/StatisticsTrait.php:57
 msgid ""
 "To import \"{source}\" with mode \"sql\", the sql requests or the mapping "
 "should be defined."
 msgstr ""
+"Pour importer « {source} » en mode « sql », les requêtes sql ou l’alignement "
+"doivent être définis."
 
 #: src/Processor/StatisticsTrait.php:84
 msgid "The hit #{index} has an error: missing data."
-msgstr ""
+msgstr "Le résultat #{index} a une erreur : données manquantes."
 
 #: src/Processor/ThesaurusTrait.php:69
 #, php-format
@@ -3146,11 +3459,11 @@ msgstr "Thesaurus %s (%s)"
 
 #: src/Processor/ThesaurusTrait.php:77
 msgid "Item #{id} for scheme for thesaurus {name} is missing."
-msgstr ""
+msgstr "Le contenu #{id} du schéma du thésaurus {name} manque."
 
 #: src/Processor/ThesaurusTrait.php:89
 msgid "Item set #{id} for thesaurus {name} is missing."
-msgstr ""
+msgstr "La collection #{id} du thésaurus {name} manque."
 
 #: src/Processor/ThesaurusTrait.php:101
 msgid "Custom vocab #{id} for thesaurus {name} is missing."
@@ -3158,15 +3471,15 @@ msgstr "Le vocabulaire personnalisé #{id} pour le thésaurus {name} manque."
 
 #: src/Processor/ThesaurusTrait.php:222
 msgid "The thesaurus \"{label}\" should be prepared first."
-msgstr ""
+msgstr "Le thésaurus « {label} » doit d’abord être préparé."
 
 #: src/Processor/ThesaurusTrait.php:238
 msgid "Preparation of thesaurus scheme \"{label}\" with {total} concepts."
-msgstr ""
+msgstr "Préparation du schéma de thésaurus « {label} » avec {total} concepts."
 
 #: src/Processor/ThesaurusTrait.php:264
 msgid "No resource \"{type}\" available on the source."
-msgstr ""
+msgstr "Aucune ressource « {type} » disponible dans la source."
 
 #: src/Processor/ThesaurusTrait.php:329
 msgid ""
@@ -3180,18 +3493,25 @@ msgid ""
 "The broader concept #{identifier} of items #{item_id} (source {main} "
 "\"{source}\") was not found."
 msgstr ""
+"Le concept générique #{identifier} des contenus #{item_id} (source {main} "
+"« {source} ») est introuvable."
 
 #: src/Processor/AbstractResourceProcessor.php:245
 msgid ""
 "The process will run action \"{action}\" with option \"{mode}\" for "
 "unindentified resources."
 msgstr ""
+"Le processus exécutera l’action « {action} » avec l’option « {mode} » pour "
+"les ressources non identifiées."
 
 #: src/Processor/AbstractResourceProcessor.php:276
 msgid ""
 "The option to delete files (module File Sideload) is not fully supported "
 "currently. Check config of the module or use urls."
 msgstr ""
+"L’option de suppression des fichiers (module File Sideload) n’est pas "
+"entièrement gérée actuellement. Vérifiez la configuration du module ou "
+"utilisez des urls."
 
 #: src/Processor/AbstractResourceProcessor.php:324
 #: src/Processor/AssetProcessor.php:89
@@ -3212,7 +3532,7 @@ msgstr ""
 
 #: src/Processor/AbstractResourceProcessor.php:626
 msgid "The user \"{source}\" does not exist."
-msgstr ""
+msgstr "L’utilisateur « {source} » n’existe pas."
 
 #: src/Processor/AbstractResourceProcessor.php:689
 msgid ""
@@ -3252,11 +3572,13 @@ msgstr "L’action \"{action}\" requiert un identifiant unique : {json}"
 
 #: src/Processor/AbstractResourceProcessor.php:761
 msgid "User has no rights to \"{action}\" {resource_name}."
-msgstr ""
+msgstr "L’utilisateur n’a pas le droit de « {action} » : {resource_name}."
 
 #: src/Processor/AbstractResourceProcessor.php:830
 msgid "User has no rights to \"{action}\" {resource_name} {resource_id}."
 msgstr ""
+"L’utilisateur n’a pas le droit de « {action} » : {resource_name} "
+"{resource_id}."
 
 #: src/Processor/AbstractResourceProcessor.php:864
 msgid "Initialization exception: {exception}"
@@ -3292,6 +3614,8 @@ msgstr "Impossible de récupérer le dossier « {file} ». Le dossier est ig
 msgid ""
 "The resource id #{id} cannot be checked: the resource type is undefined."
 msgstr ""
+"L’identifiant de ressource #{id} ne peut pas être vérifié : le type de "
+"ressource n’est pas défini."
 
 #: src/Processor/AbstractResourceProcessor.php:1142
 msgid ""
@@ -3307,16 +3631,22 @@ msgstr "L’id #{id} de la ressource n’existe pas."
 #: src/Processor/AbstractResourceProcessor.php:1184
 msgid "The resource id cannot be filled: the resource type is undefined."
 msgstr ""
+"L’identifiant de ressource ne peut pas être rempli : le type de ressource "
+"n’est pas défini."
 
 #: src/Processor/AbstractResourceProcessor.php:1188
 msgid "The resource id cannot be filled: the resource type is unspecified."
 msgstr ""
+"L’identifiant de ressource ne peut pas être rempli : le type de ressource "
+"n’est pas précisé."
 
 #: src/Processor/AbstractResourceProcessor.php:1204
 msgid ""
 "The resource has no identifier. You may check the identifier names set in "
 "import form or check if the resource type is the right one."
 msgstr ""
+"La ressource n’a pas d’identifiant. Vérifiez les noms d’identifiants définis "
+"dans le formulaire d’import ou si le type de ressource est le bon."
 
 #: src/Processor/AbstractResourceProcessor.php:1208
 msgid ""
@@ -3324,6 +3654,10 @@ msgid ""
 "duplicate identifiers are not allowed. You may check the identifier names "
 "set in import form or check if the resource type is the right one."
 msgstr ""
+"L’identifiant de ressource ne peut pas être rempli : aucune métadonnée n’est "
+"définie comme identifiant et les identifiants en double ne sont pas "
+"autorisés. Vérifiez les noms d’identifiants définis dans le formulaire "
+"d’import ou si le type de ressource est le bon."
 
 #: src/Processor/AbstractResourceProcessor.php:1255
 msgid ""
@@ -3343,7 +3677,7 @@ msgstr ""
 
 #: src/Processor/AbstractResourceProcessor.php:1340
 msgid "Error during validation of the data before creation."
-msgstr ""
+msgstr "Erreur lors de la validation des données avant la création."
 
 #: src/Processor/AbstractResourceProcessor.php:1349
 msgid "Core error during creation: {exception}"
@@ -3351,16 +3685,18 @@ msgstr "Erreur Omeka durant la création : {exception}"
 
 #: src/Processor/AbstractResourceProcessor.php:1361
 msgid "Index #{index}: Created media #{media_id} (item #{item_id})"
-msgstr ""
+msgstr "Index #{index} : média #{media_id} créé (contenu #{item_id})"
 
 #: src/Processor/AbstractResourceProcessor.php:1366
 #: src/Processor/AssetProcessor.php:297
 msgid "Index #{index}: Created {resource_name} #{resource_id}"
-msgstr ""
+msgstr "Index #{index} : {resource_name} #{resource_id} créé"
 
 #: src/Processor/AbstractResourceProcessor.php:1389
 msgid "Index #{index}: The {resource_name} has no id and cannot be updated."
 msgstr ""
+"Index #{index} : la ressource {resource_name} n’a pas d’identifiant et ne "
+"peut pas être mise à jour."
 
 #: src/Processor/AbstractResourceProcessor.php:1410
 msgid "The resource id #\"{id}\" has no resource name."
@@ -3368,7 +3704,7 @@ msgstr "Le ressource id #{id} n’est pas un nom de ressource."
 
 #: src/Processor/AbstractResourceProcessor.php:1465
 msgid "Error during validation of the data before update."
-msgstr ""
+msgstr "Erreur lors de la validation des données avant la mise à jour."
 
 #: src/Processor/AbstractResourceProcessor.php:1474
 msgid "Core error during update: {exception}"
@@ -3380,15 +3716,17 @@ msgstr "Une erreur inconnue est survenue durant la mise à jour."
 
 #: src/Processor/AbstractResourceProcessor.php:1498
 msgid "Index #{index}: Updated {resource_name} #{resource_id}"
-msgstr ""
+msgstr "Index #{index} : {resource_name} #{resource_id} mis à jour"
 
 #: src/Processor/AbstractResourceProcessor.php:1516
 msgid "Index #{index}: The {resource_name} has no id and cannot be deleted."
 msgstr ""
+"Index #{index} : la ressource {resource_name} n’a pas d’identifiant et ne "
+"peut pas être supprimée."
 
 #: src/Processor/AbstractResourceProcessor.php:1527
 msgid "Error during validation of the data before deletion."
-msgstr ""
+msgstr "Erreur lors de la validation des données avant la suppression."
 
 #: src/Processor/AbstractResourceProcessor.php:1537
 msgid "Core error during deletion: {exception}"
@@ -3396,45 +3734,50 @@ msgstr "Erreur Omeka durant la suppression : {exception}"
 
 #: src/Processor/AbstractResourceProcessor.php:1546
 msgid "Index #{index}: Deleted {resource_name} #{resource_id}"
-msgstr ""
+msgstr "Index #{index} : {resource_name} #{resource_id} supprimé"
 
 #: src/Processor/ToolsTrait.php:33
 msgid ""
 "No source or no default values: they are needed to create empty entities."
 msgstr ""
+"Aucune source ou aucune valeur par défaut : elles sont nécessaires pour "
+"créer des entités vides."
 
 #: src/Processor/ToolsTrait.php:43
 msgid "No ids mapped to create \"{source}\"."
-msgstr ""
+msgstr "Aucun identifiant aligné pour créer « {source} »."
 
 #: src/Processor/ToolsTrait.php:53
 msgid "Ids are not numeric for \"{source}\"."
-msgstr ""
+msgstr "Les identifiants ne sont pas numériques pour « {source} »."
 
 #: src/Processor/ToolsTrait.php:64
 msgid "The main source type is not fully defined for \"{source}\"."
 msgstr ""
+"Le type de source principal n’est pas entièrement défini pour « {source} »."
 
 #: src/Processor/ToolsTrait.php:76 src/Processor/ToolsTrait.php:229
 #: src/Processor/EprintsProcessor.php:843
 msgid "No table for source \"{source}\"."
-msgstr ""
+msgstr "Aucune table pour la source « {source} »."
 
 #: src/Processor/ToolsTrait.php:88
 msgid "There is a conflict in the unique id for source \"{source}\"."
-msgstr ""
+msgstr "Il y a un conflit dans l’identifiant unique de la source « {source} »."
 
 #: src/Processor/ToolsTrait.php:99
 msgid "No empty entity for source \"{source}\" can be created: no column."
 msgstr ""
+"Aucune entité vide ne peut être créée pour la source « {source} » : aucune "
+"colonne."
 
 #: src/Processor/ToolsTrait.php:190
 msgid "No entities were created for source \"{source}\"."
-msgstr ""
+msgstr "Aucune entité n’a été créée pour la source « {source} »."
 
 #: src/Processor/ToolsTrait.php:196
 msgid "Some entities were not created for source \"{source}\"."
-msgstr ""
+msgstr "Certaines entités n’ont pas été créées pour la source « {source} »."
 
 #: src/Processor/ToolsTrait.php:263
 msgid ""
@@ -3442,17 +3785,25 @@ msgid ""
 "source database directly, so run this query or a similar one with a database "
 "admin user: \"{sql}\"."
 msgstr ""
+"Pour importer « {source} », l’utilisateur de la base de données d’Omeka doit "
+"pouvoir lire directement la base source : exécutez cette requête ou une "
+"requête similaire avec un administrateur de base de données : « {sql} »."
 
 #: src/Processor/ToolsTrait.php:268
 msgid ""
 "The Omeka database user should be able to read the source database directly, "
 "so run this query or a similar one with a database admin user: \"{sql}\"."
 msgstr ""
+"L’utilisateur de la base de données d’Omeka doit pouvoir lire directement la "
+"base source : exécutez cette requête ou une requête similaire avec un "
+"administrateur de base de données : « {sql} »."
 
 #: src/Processor/ToolsTrait.php:273
 msgid ""
 "In some cases, the grants should be given to the omeka database user too."
 msgstr ""
+"Dans certains cas, les droits doivent aussi être donnés à l’utilisateur de "
+"la base de données d’Omeka."
 
 #: src/Processor/AssetProcessor.php:145
 msgid ""
@@ -3474,12 +3825,16 @@ msgid ""
 "Index #{index}: The resource {resource} #{id} is not available and cannot be "
 "updated."
 msgstr ""
+"Index #{index} : la ressource {resource} #{id} n’est pas disponible et ne "
+"peut pas être mise à jour."
 
 #: src/Processor/AssetProcessor.php:439
 msgid ""
 "The resource #{resource_id} for asset #{asset_id} does not exist and cannot "
 "be updated."
 msgstr ""
+"La ressource #{resource_id} du fichier #{asset_id} n’existe pas et ne peut "
+"pas être mise à jour."
 
 #: src/Processor/ResourceTrait.php:33 src/Processor/EprintsProcessor.php:995
 #: src/Processor/EprintsProcessor.php:2235
@@ -3498,11 +3853,11 @@ msgstr "Préparation de {total} ressources \"{source}\"."
 
 #: src/Processor/ResourceTrait.php:94 src/Processor/EprintsProcessor.php:1050
 msgid "No resource \"{source}\" available on the source."
-msgstr ""
+msgstr "Aucune ressource « {source} » disponible dans la source."
 
 #: src/Processor/ResourceTrait.php:106
 msgid "Media cannot be imported without items currently."
-msgstr ""
+msgstr "Les médias ne peuvent pas être importés sans contenus actuellement."
 
 #: src/Processor/ResourceTrait.php:139 src/Processor/EprintsProcessor.php:1077
 msgid "{total} resources \"{source}\" have been created."
@@ -3515,16 +3870,20 @@ msgstr "Le schéma du thésaurus est nécessaire pour créer des concepts."
 #: src/Processor/ResourceTrait.php:213
 msgid "Media item ids are required to create media resources."
 msgstr ""
+"Les identifiants des contenus des médias sont nécessaires pour créer les "
+"médias."
 
 #: src/Processor/ResourceTrait.php:295 src/Processor/EprintsProcessor.php:3235
 msgid "Skipped resource \"{source}\" #{source_id} added in source."
-msgstr ""
+msgstr "Ressource « {source} » #{source_id} ignorée : ajoutée dans la source."
 
 #: src/Processor/ResourceTrait.php:305
 msgid ""
 "Unknown resource \"{source}\" #{source_id}. Probably removed during by "
 "another user."
 msgstr ""
+"Ressource inconnue « {source} » #{source_id}. Elle a probablement été "
+"supprimée entre-temps par un autre utilisateur."
 
 #: src/Processor/ResourceTrait.php:345 src/Processor/ResourceTrait.php:357
 #: src/Processor/EprintsProcessor.php:3148
@@ -3543,6 +3902,8 @@ msgid ""
 "The total {total} of resources \"{source}\" is not the same than the count "
 "{count}."
 msgstr ""
+"Le total {total} des ressources « {source} » n’est pas égal au nombre "
+"{count}."
 
 #: src/Processor/ResourceTrait.php:383
 msgid ""
@@ -3555,23 +3916,31 @@ msgstr ""
 msgid ""
 "Resource template for resource #{id} (source #{source_id}) is not available."
 msgstr ""
+"Le modèle de ressource de la ressource #{id} (source #{source_id}) n’est pas "
+"disponible."
 
 #: src/Processor/ResourceTrait.php:407
 msgid ""
 "Specific thumbnail for resource #{id} (source #{source_id}) is not available."
 msgstr ""
+"La vignette spécifique de la ressource #{id} (source #{source_id}) n’est pas "
+"disponible."
 
 #: src/Processor/ResourceTrait.php:501
 msgid ""
 "Value of resource \"{source}\" #{id} with data type {datatype} is not "
 "managed and skipped."
 msgstr ""
+"La valeur de la ressource « {source} » #{id} avec le type de données "
+"{datatype} n’est pas gérée et est ignorée."
 
 #: src/Processor/ResourceTrait.php:559
 msgid ""
 "Value of resource \"{source}\" #{id} with data type {datatype} was changed "
 "to literal."
 msgstr ""
+"La valeur de la ressource « {source} » #{id} avec le type de données "
+"{datatype} a été convertie en littéral."
 
 #: src/Processor/ResourceTrait.php:563
 msgid "It’s recommended to install module {module}."
@@ -3582,38 +3951,61 @@ msgid ""
 "Value of resource \"{source}\" #{id} with linked resource for term {term} is "
 "not found."
 msgstr ""
+"La valeur de la ressource « {source} » #{id} avec une ressource liée pour le "
+"terme {term} est introuvable."
 
 #: src/Processor/ResourceTrait.php:950
 msgid ""
 "Media type of media #{id} is different from the original one ({media_type})."
 msgstr ""
+"Le type de média du média #{id} est différent de l’original ({media_type})."
 
 #: src/Processor/ResourceTrait.php:956
 msgid "Hash of media #{id} is different from the original one."
-msgstr ""
+msgstr "L’empreinte du média #{id} est différente de l’originale."
 
 #: src/Processor/OmekaSProcessor.php:108
 msgid ""
 "Resource class (source class id: {original_id}) for resource #{id} (source "
 "#{source_id}) is not available."
 msgstr ""
+"La classe de ressource (identifiant de classe source : {original_id}) de la "
+"ressource #{id} (source #{source_id}) n’est pas disponible."
 
 #: src/Processor/OmekaSProcessor.php:119
 msgid ""
 "Resource template (source template id: {original_id}) for resource #{id} "
 "(source #{source_id}) is not available."
 msgstr ""
+"Le modèle de ressource (identifiant de modèle source : {original_id}) de la "
+"ressource #{id} (source #{source_id}) n’est pas disponible."
 
 #: src/Processor/OmekaSProcessor.php:130
 msgid ""
 "Thumbnail (source thumbnail id: {original_id}) for resource #{id} (source "
 "#{source_id}) is not available."
 msgstr ""
+"La vignette (identifiant de vignette source : {original_id}) de la ressource "
+"#{id} (source #{source_id}) n’est pas disponible."
 
 #: src/Processor/OmekaSProcessor.php:161
 msgid ""
 "Value with datatype \"{type}\" for resource #{id} is changed to \"literal\"."
 msgstr ""
+"La valeur avec le type de données « {type} » de la ressource #{id} est "
+"convertie en « literal »."
+
+#: src/Processor/MediaFileProcessor.php:17
+msgid "Media files of items"
+msgstr "Fichiers des contenus"
+
+#: src/Processor/MediaFileProcessor.php:68
+msgid ""
+"The file \"{filename}\" is already attached to the item #{item_id}, so it is "
+"skipped."
+msgstr ""
+"Le fichier « {filename} » est déjà joint au contenu #{item_id} : il est "
+"ignoré."
 
 #: src/Processor/AbstractProcessor.php:22
 msgid "create"
@@ -3665,15 +4057,15 @@ msgstr ""
 
 #: src/Processor/ResourceProcessor.php:494
 msgid "The resource template \"{source}\" does not exist."
-msgstr ""
+msgstr "Le modèle de ressource « {source} » n’existe pas."
 
 #: src/Processor/ResourceProcessor.php:529
 msgid "The resource class \"{source}\" does not exist."
-msgstr ""
+msgstr "La classe de ressource « {source} » n’existe pas."
 
 #: src/Processor/ResourceProcessor.php:582
 msgid "The thumbnail \"{source}\" does not exist or cannot be created."
-msgstr ""
+msgstr "La vignette « {source} » n’existe pas ou ne peut pas être créée."
 
 #: src/Processor/ResourceProcessor.php:690
 msgid "The item set #{item_set_id} does not exist."
@@ -3691,17 +4083,19 @@ msgstr ""
 "Les limites de zone requièrent quatre valeurs numériques séparées par une "
 "virgule. Valeur incorrect : {value}"
 
-#: src/Processor/ResourceProcessor.php:818
+#: src/Processor/ResourceProcessor.php:824
 msgid ""
-"The mapping marker requires a latitude and a longitude separated by a \"/\". "
-"Incorrect value: {value}"
+"The mapping marker requires a latitude and a longitude separated by a \"/\" "
+"or a \",\". Incorrect value: {value}"
 msgstr ""
+"Le marqueur de carte requiert une latitude et une longitude séparées par "
+"« / » ou « , ». Valeur incorrecte : {value}"
 
-#: src/Processor/ResourceProcessor.php:862
+#: src/Processor/ResourceProcessor.php:890
 msgid "The field \"{field}\" is not managed for media."
 msgstr "Le champ « {field} » n’est pas géré pour les médias."
 
-#: src/Processor/ResourceProcessor.php:986
+#: src/Processor/ResourceProcessor.php:1014
 msgid ""
 "Media with metadata \"{field}\" \"{identifier}\" cannot be found. The entry "
 "is skipped."
@@ -3709,15 +4103,15 @@ msgstr ""
 "Le média avec les métadonnées « {field} » « {identifier} » ne peut pas être "
 "trouvé. L’entrée est ignorée."
 
-#: src/Processor/ResourceProcessor.php:1004
+#: src/Processor/ResourceProcessor.php:1032
 msgid "The item #{item_id} does not exist."
 msgstr "Le contenu #{item_id} n’existe pas."
 
-#: src/Processor/ResourceProcessor.php:1072
+#: src/Processor/ResourceProcessor.php:1100
 msgid "The value \"{value}\" is not an item."
 msgstr "La valeur \"{value}\" n’est pas un contenu."
 
-#: src/Processor/ResourceProcessor.php:1418
+#: src/Processor/ResourceProcessor.php:1446
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Try to create the resource first. Data type "
@@ -3727,7 +4121,7 @@ msgstr ""
 "les types de données {datatypes}. Essayer de créer la ressource d’abord. Le "
 "type de données « literal » est utilisé."
 
-#: src/Processor/ResourceProcessor.php:1423
+#: src/Processor/ResourceProcessor.php:1451
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Data type \"literal\" is used."
@@ -3735,7 +4129,7 @@ msgstr ""
 "La valeur « {value} » pour la propriété « {term} » n’est pas compatible avec "
 "les types de données {datatypes}. Le type de données « literal » est utilisé."
 
-#: src/Processor/ResourceProcessor.php:1430
+#: src/Processor/ResourceProcessor.php:1458
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Try to create resource first. Or try to add "
@@ -3745,7 +4139,7 @@ msgstr ""
 "les types de données {datatypes}. Essayer de créer la ressource d’abord. Ou "
 "essayez d’ajouter « literal » aux types de données ou la mettre par défaut."
 
-#: src/Processor/ResourceProcessor.php:1435
+#: src/Processor/ResourceProcessor.php:1463
 msgid ""
 "The value \"{value}\" for property \"{term}\" is not compatible with "
 "datatypes {datatypes}. Try to add \"literal\" to datatypes or default to it."
@@ -3754,19 +4148,19 @@ msgstr ""
 "les types de données {datatypes}. Essayer d’ajouter « literal » aux types de "
 "données ou la mettre par défaut."
 
-#: src/Processor/ResourceProcessor.php:1568
+#: src/Processor/ResourceProcessor.php:1596
 msgid "No resource type set."
 msgstr "Aucun type de ressource n’est spécifié."
 
-#: src/Processor/ResourceProcessor.php:1576
+#: src/Processor/ResourceProcessor.php:1604
 msgid "The resource type \"{resource_name}\" is not managed."
-msgstr ""
+msgstr "Le type de ressource « {resource_name} » n’est pas géré."
 
-#: src/Processor/ResourceProcessor.php:1666
+#: src/Processor/ResourceProcessor.php:1694
 msgid "o:media"
 msgstr "o:media"
 
-#: src/Processor/ResourceProcessor.php:1690
+#: src/Processor/ResourceProcessor.php:1718
 msgid "No item is set for the media."
 msgstr "Aucun contenu n’a été défini pour ce média."
 
@@ -3779,10 +4173,12 @@ msgid ""
 "Even if no issues were found during tests, it is recommenced to run this "
 "importer on a database without resources."
 msgstr ""
+"Même si aucun problème n’a été constaté lors des tests, il est recommandé "
+"d’utiliser cet importeur sur une base sans ressources."
 
 #: src/Processor/EprintsProcessor.php:700
 msgid "Deleted eprints resources are not imported."
-msgstr ""
+msgstr "Les ressources eprints supprimées ne sont pas importées."
 
 #: src/Processor/EprintsProcessor.php:712
 msgid "The job cannot be restarted."
@@ -3790,7 +4186,7 @@ msgstr "La tâche ne peut être relancée."
 
 #: src/Processor/EprintsProcessor.php:720
 msgid "The job cannot be restarted. Restart import from the beginning."
-msgstr ""
+msgstr "La tâche ne peut pas être relancée. Relancez l’import depuis le début."
 
 #: src/Processor/EprintsProcessor.php:734
 msgid "Copying {total} tables from the source."
@@ -3798,7 +4194,7 @@ msgstr "Copie de {total} tables depuis la source."
 
 #: src/Processor/EprintsProcessor.php:742
 msgid "Unable to copy source table \"{table}\"."
-msgstr ""
+msgstr "Impossible de copier la table source « {table} »."
 
 #: src/Processor/EprintsProcessor.php:818
 msgid "Preparation of related resources (authors, issues, etc.)."
@@ -3818,6 +4214,8 @@ msgid ""
 "To manage multi keys for source \"{source}\", the identifier should be an "
 "array."
 msgstr ""
+"Pour gérer les clés multiples de la source « {source} », l’identifiant doit "
+"être un tableau."
 
 #: src/Processor/EprintsProcessor.php:1039
 msgid "{count} resource \"{source}\" prepared."
@@ -3834,7 +4232,7 @@ msgstr "Pas de modèle de ressource pour {resource_template}."
 
 #: src/Processor/EprintsProcessor.php:1372
 msgid "No resource class for {resource_class}."
-msgstr ""
+msgstr "Aucune classe de ressource pour {resource_class}."
 
 #: src/Processor/EprintsProcessor.php:1667
 msgid "The date type \"{type}\" is not mapped."
@@ -3844,18 +4242,20 @@ msgstr "Le type de date \"{type}\" n’est pas aligné."
 #: src/Processor/EprintsProcessor.php:2256
 msgid "Attachment of \"{source}\" to items is currently not managed."
 msgstr ""
+"Le rattachement de « {source} » aux contenus n’est pas géré actuellement."
 
 #: src/Processor/EprintsProcessor.php:2215
 msgid "The \"{source}\" #\"{id}\" has not yet been imported as a resource."
-msgstr ""
+msgstr "« {source} » #« {id} » n’a pas encore été importé comme ressource."
 
 #: src/Processor/EprintsProcessor.php:2506
 msgid "There is no item key identifier for media source #{index}."
 msgstr ""
+"Il n’y a pas d’identifiant de clé de contenu pour le média source #{index}."
 
 #: src/Processor/EprintsProcessor.php:2516
 msgid "The item source #{indexitem} for media source #{index} does not exist."
-msgstr ""
+msgstr "Le contenu source #{indexitem} du média source #{index} n’existe pas."
 
 #: src/Processor/EprintsProcessor.php:2817
 msgid "File \"{filename}\" is not available: {error}."
@@ -3867,15 +4267,15 @@ msgstr "Le fichier \"{file}\" ne peut pas être récupéré."
 
 #: src/Processor/EprintsProcessor.php:2860
 msgid "Finalization of related resources (authors, issues, etc.)."
-msgstr ""
+msgstr "Finalisation des ressources liées (auteurs, numéros, etc.)."
 
 #: src/Processor/EprintsProcessor.php:2881
 msgid "Finalization of related resources \"{source}\". No table provided."
-msgstr ""
+msgstr "Finalisation des ressources liées « {source} ». Aucune table fournie."
 
 #: src/Processor/EprintsProcessor.php:2888
 msgid "Finalization of related resources \"{name}\": No resources."
-msgstr ""
+msgstr "Finalisation des ressources liées « {name} » : aucune ressource."
 
 #: src/Processor/EprintsProcessor.php:2894
 msgid "Finalization of related resources \"{name}\"."
@@ -3883,11 +4283,11 @@ msgstr "Finalisation des ressources liées \"{name}\"."
 
 #: src/Processor/EprintsProcessor.php:2917
 msgid "Import of contact messages."
-msgstr ""
+msgstr "Import des messages de contact."
 
 #: src/Processor/EprintsProcessor.php:2925
 msgid "Import of search requests."
-msgstr ""
+msgstr "Import des requêtes de recherche."
 
 #: src/Processor/EprintsProcessor.php:3002
 msgid "No destination id for the concept \"{source}\"."
@@ -3895,23 +4295,27 @@ msgstr "Aucun identifiant de destination pour le concept « {source} »."
 
 #: src/Processor/EprintsProcessor.php:3032
 msgid "No root scheme for concept source \"{source}\"."
-msgstr ""
+msgstr "Aucun schéma racine pour la source de concepts « {source} »."
 
 #: src/Processor/EprintsProcessor.php:3049
 msgid "The scheme item set is missing for scheme {name}."
-msgstr ""
+msgstr "La collection du schéma manque pour le schéma {name}."
 
 #: src/Processor/EprintsProcessor.php:3185
 msgid ""
 "To manage multikeys for source \"{source}\", the identifier should be an "
 "array."
 msgstr ""
+"Pour gérer les clés multiples de la source « {source} », l’identifiant doit "
+"être un tableau."
 
 #: src/Processor/EprintsProcessor.php:3244
 msgid ""
 "Unknown resource \"{source}\" #{source_id}. Probably removed during process "
 "by another user."
 msgstr ""
+"Ressource inconnue « {source} » #{source_id}. Elle a probablement été "
+"supprimée pendant le processus par un autre utilisateur."
 
 #: src/Processor/EprintsProcessor.php:3454
 #: src/Processor/EprintsProcessor.php:3579
@@ -3927,6 +4331,8 @@ msgstr "Aucun vocabulaire personnalisé ne peut être importé depuis la source.
 msgid ""
 "The custom vocab \"{label}\" exists with the same keywords and is reused."
 msgstr ""
+"Le vocabulaire personnalisé « {label} » existe avec les mêmes mots-clés et "
+"il est réutilisé."
 
 #: src/Processor/CustomVocabTrait.php:91
 msgid "Custom vocab \"{old_label}\" has been renamed to \"{label}\"."
@@ -3935,7 +4341,7 @@ msgstr ""
 
 #: src/Processor/CustomVocabTrait.php:116
 msgid "Unable to create custom vocab \"{label}\"."
-msgstr ""
+msgstr "Impossible de créer le vocabulaire personnalisé « {label} »."
 
 #: src/Processor/CustomVocabTrait.php:122
 msgid "Custom vocab {label} has been created."
@@ -3951,6 +4357,8 @@ msgid ""
 "Vocabulary \"{prefix}\" exists as vocabulary #{vocabulary_id}, but the "
 "prefix is not the same (\"{prefix_2}\")."
 msgstr ""
+"Le vocabulaire « {prefix} » existe comme vocabulaire #{vocabulary_id}, mais "
+"le préfixe n’est pas le même (« {prefix_2} »)."
 
 #: src/Processor/VocabularyTrait.php:47
 msgid "Check properties for prefix \"{prefix}\"."
@@ -3959,14 +4367,16 @@ msgstr "Vérification des propriétés pour le préfixe \"{prefix}\"."
 #: src/Processor/VocabularyTrait.php:78
 msgid "Vocabulary prefix {prefix} is used so the imported one is renamed."
 msgstr ""
+"Le préfixe de vocabulaire {prefix} est utilisé, le vocabulaire importé est "
+"donc renommé."
 
 #: src/Processor/VocabularyTrait.php:114
 msgid "The properties are different for the {prefix}."
-msgstr ""
+msgstr "Les propriétés sont différentes pour {prefix}."
 
 #: src/Processor/VocabularyTrait.php:152
 msgid "Vocabulary {prefix} has been created."
-msgstr ""
+msgstr "Le vocabulaire {prefix} a été créé."
 
 #: src/Processor/VocabularyTrait.php:172
 msgid "{total} vocabularies ready, {created} created."
@@ -3974,15 +4384,15 @@ msgstr "{total} vocabulaires prêts, {created} créés."
 
 #: src/Processor/VocabularyTrait.php:221
 msgid "The vocabulary of the {member} {term} does not exist."
-msgstr ""
+msgstr "Le vocabulaire de {member} {term} n’existe pas."
 
 #: src/Processor/VocabularyTrait.php:248
 msgid "Unable to find vocabulary for {member} {term}."
-msgstr ""
+msgstr "Impossible de trouver le vocabulaire de {member} {term}."
 
 #: src/Processor/VocabularyTrait.php:268
 msgid "Unable to create {member} {term}."
-msgstr ""
+msgstr "Impossible de créer {member} {term}."
 
 #: src/Processor/VocabularyTrait.php:283
 msgid ""
@@ -3994,11 +4404,11 @@ msgstr ""
 
 #: src/Processor/VocabularyTrait.php:289
 msgid "Vocabulary {member} {term} has been created."
-msgstr ""
+msgstr "Vocabulaire : {member} {term} a été créé."
 
 #: src/Processor/VocabularyTrait.php:318
 msgid "Unable to find {member} {term}."
-msgstr ""
+msgstr "Impossible de trouver {member} {term}."
 
 #: src/Processor/DateTimeTrait.php:268
 msgid "{count} values were not valid dates and were converted into literal."
@@ -4008,11 +4418,11 @@ msgstr ""
 
 #: src/Processor/DateTimeTrait.php:272
 msgid "Here are the first invalid dates: {list}."
-msgstr ""
+msgstr "Voici les premières dates invalides : {list}."
 
 #: src/Entry/XmlEntry.php:424
 msgid "Unable to import a linked resource via xml currently."
-msgstr ""
+msgstr "Impossible d’importer une ressource liée via xml actuellement."
 
 #: src/Entry/BaseEntry.php:126 src/Entry/BaseEntry.php:131
 msgid "Modification forbidden"
@@ -4021,19 +4431,19 @@ msgstr "Modifications interdites"
 #: src/Entry/BaseEntry.php:187
 #, php-format
 msgid "Value of class \"%s\" cannot be converted to string."
-msgstr ""
+msgstr "Une valeur de la classe « %s » ne peut pas être convertie en chaîne."
 
 #: src/Media/Ingester/Bulk.php:33
 msgid "No sub-ingester specified"
-msgstr ""
+msgstr "Aucun sous-ingéreur indiqué"
 
 #: src/Media/Ingester/Bulk.php:38
 msgid "The file is not preloaded."
-msgstr ""
+msgstr "Le fichier n’est pas préchargé."
 
 #: src/Media/Ingester/Bulk.php:44
 msgid "The file is not a temp file."
-msgstr ""
+msgstr "Le fichier n’est pas un fichier temporaire."
 
 #: src/Reader/AbstractFileMultipleReader.php:104
 #: src/Reader/AbstractMultiplePaginatedReader.php:156
@@ -4048,6 +4458,8 @@ msgstr "CSV"
 #: src/Reader/CsvReader.php:111
 msgid "The filepath is missing. Restart import if you reload the form twice."
 msgstr ""
+"Le chemin du fichier manque. Relancez l’import si vous avez rechargé le "
+"formulaire deux fois."
 
 #: src/Reader/CsvReader.php:143
 #: src/Reader/OpenDocumentSpreadsheetReader.php:446
@@ -4068,6 +4480,8 @@ msgstr ".xml"
 #: src/Reader/AbstractMultiplePaginatedReader.php:359
 msgid "The reader detected some unavailable or empty files or urls: {list}."
 msgstr ""
+"Le lecteur a détecté des fichiers ou des urls indisponibles ou vides : "
+"{list}."
 
 #: src/Reader/AbstractMultiplePaginatedReader.php:365
 msgid "No valid file or url to process."
@@ -4083,7 +4497,7 @@ msgstr ""
 "Le chemin du fichier xslt \"{filename}\" est incorrect : ce doit être un "
 "chemin réel."
 
-#: src/Reader/XmlReader.php:144
+#: src/Reader/XmlReader.php:151
 msgid ""
 "Xslt filepath \"{filename}\" is invalid: it should be a relative path from "
 "Omeka root or directory \"files/xsl\"."
@@ -4091,27 +4505,29 @@ msgstr ""
 "Le chemin du fichier xslt \"{filename}\" est incorrect : ce doit être un "
 "chemin relatif à la racine Omeka ou dans le dossier \"files/xsl\"."
 
-#: src/Reader/XmlReader.php:167
+#: src/Reader/XmlReader.php:174
 msgid "Xsl config #{mapping_id} is unavailable."
 msgstr "La config xsl #{mapping_id} est indisponible."
 
-#: src/Reader/XmlReader.php:174
+#: src/Reader/XmlReader.php:181
 msgid "Xsl config \"{name}\" is invalid."
 msgstr "La config xsl #{name} est incorrecte."
 
-#: src/Reader/XmlReader.php:413
+#: src/Reader/XmlReader.php:420
 msgid "No output."
 msgstr "Pas de sortie."
 
-#: src/Reader/XmlReader.php:422
+#: src/Reader/XmlReader.php:429
 msgid "The normalized xml file \"{filename}\" is not readable or empty."
 msgstr "Le fichier xml normalisé \"{filename}\" n’est pas lisible ou vide."
 
-#: src/Reader/XmlReader.php:467
+#: src/Reader/XmlReader.php:474
 msgid ""
 "The file \"{filename}\" to import is not well formed: {message} (line "
 "#{line})."
 msgstr ""
+"Le fichier « {filename} » à importer n’est pas bien formé : {message} (ligne "
+"#{line})."
 
 #: src/Reader/AbstractGenericFileReader.php:25
 msgid "This reader requires a file or a url."
@@ -4124,22 +4540,23 @@ msgstr "TSV (valeurs séparées par des tabulations)"
 #: src/Reader/OmekaSReader.php:121
 msgid "It is useless to import Omeka S itself. Check your endpoint."
 msgstr ""
+"Il est inutile d’importer Omeka S lui-même. Vérifiez votre point d’accès."
 
 #: src/Reader/OmekaSReader.php:150
 msgid "Unable to fetch data for the page {page}: {error}."
-msgstr ""
+msgstr "Impossible de récupérer les données de la page {page} : {error}."
 
 #: src/Reader/OmekaSReader.php:155 src/Reader/SqlReader.php:412
 msgid "Unable to fetch data for the page {page}."
-msgstr ""
+msgstr "Impossible de récupérer les données de la page {page}."
 
 #: src/Reader/OmekaSReader.php:180
 msgid "Header Link not found in response."
-msgstr ""
+msgstr "En-tête Link introuvable dans la réponse."
 
 #: src/Reader/OmekaSReader.php:201
 msgid "No links in http header."
-msgstr ""
+msgstr "Aucun lien dans l’en-tête http."
 
 #: src/Reader/OmekaSReader.php:225
 msgid "First page cannot be greater to last page."
@@ -4163,47 +4580,61 @@ msgstr ""
 
 #: src/Reader/JsonReader.php:275
 msgid "Unable to fetch data for the page {page}, url \"{url}\"."
-msgstr ""
+msgstr "Impossible de récupérer les données de la page {page}, url « {url} »."
 
 #: src/Reader/JsonReader.php:291
 msgid "Unable to fetch data for the page {page} (url \"{url}\"): {error}."
 msgstr ""
+"Impossible de récupérer les données de la page {page} (url « {url} ») : "
+"{error}."
 
 #: src/Reader/SqlReader.php:132
 msgid "The database seems empty: there is no data in a core table."
 msgstr ""
+"La base de données semble vide : il n’y a aucune donnée dans une table "
+"principale."
 
 #: src/Reader/SqlReader.php:161
 msgid ""
 "The database should be on the same server to allow direct access by the main "
 "database user."
 msgstr ""
+"La base de données doit être sur le même serveur pour permettre un accès "
+"direct par l’utilisateur de la base principale."
 
 #: src/Reader/SqlReader.php:187
 msgid ""
 "The database seems empty: there is no data in a core table. You may add "
 "Grant Select to this database for the main database user."
 msgstr ""
+"La base de données semble vide : il n’y a aucune donnée dans une table "
+"principale. Vous pouvez accorder le droit Select sur cette base à "
+"l’utilisateur de la base principale."
 
 #: src/Reader/SqlReader.php:209
 msgid "Unable to check grants of a user."
-msgstr ""
+msgstr "Impossible de vérifier les droits d’un utilisateur."
 
 #: src/Reader/SqlReader.php:331
 msgid "Unable to read all values for object type \"{table}\": {exception}"
 msgstr ""
+"Impossible de lire toutes les valeurs du type d’objet « {table} » : "
+"{exception}"
 
 #: src/Reader/SqlReader.php:398
 msgid "Unable to read data for object type \"{table}\", page: {exception}"
 msgstr ""
+"Impossible de lire les données du type d’objet « {table} », page : "
+"{exception}"
 
 #: src/Reader/SqlReader.php:442
 msgid "Unable to read data for object type \"{table}\": {exception}"
 msgstr ""
+"Impossible de lire les données du type d’objet « {table} » : {exception}"
 
 #: src/Reader/SqlReader.php:454
 msgid "Unable to read data for object type \"{table}\"."
-msgstr ""
+msgstr "Impossible de lire les données du type d’objet « {table} »."
 
 #: src/Reader/OpenDocumentSpreadsheetReader.php:13
 msgid "OpenDocument Spreadsheet"
@@ -4215,11 +4646,14 @@ msgid ""
 "To process import of \"{label}\", the php extension \"{extension}\" is "
 "required."
 msgstr ""
+"Pour importer « {label} », l’extension php « {extension} » est nécessaire."
 
 #: src/Reader/OpenDocumentSpreadsheetReader.php:296
 msgid ""
 "The file cannot be open: restart the import if you uploaded a file manually."
 msgstr ""
+"Le fichier ne peut pas être ouvert : relancez l’import si vous avez déposé "
+"un fichier manuellement."
 
 #: src/Reader/OpenDocumentSpreadsheetReader.php:356
 msgid "No sheet."
@@ -4234,10 +4668,31 @@ msgid ""
 "There is a file \"{filename}\", but no filepath. Check if you reloaded the "
 "form."
 msgstr ""
+"Il y a un fichier « {filename} », mais pas de chemin. Vérifiez si vous avez "
+"rechargé le formulaire."
 
 #: src/Reader/AbstractFileReader.php:116
 msgid "File \"{filename}\" is not fully utf-8."
 msgstr "Le fichier \"{filename}\" n’est pas entièrement utf-8."
+
+#: src/Reader/DirectoryReader.php:33
+msgid ""
+"The module File Sideload is required to import the files of a directory."
+msgstr ""
+"Le module File Sideload est nécessaire pour importer les fichiers d’un "
+"dossier."
+
+#: src/Reader/DirectoryReader.php:39
+msgid "The directory is not set."
+msgstr "Le dossier n’est pas indiqué."
+
+#: src/Reader/DirectoryReader.php:44
+msgid ""
+"The directory \"{directory}\" is not readable or not inside the directory of "
+"the module File Sideload."
+msgstr ""
+"Le dossier « {directory} » n’est pas lisible ou n’est pas dans le dossier du "
+"module File Sideload."
 
 #: src/Reader/FakeReader.php:10
 msgid "Fake reader"
@@ -4257,15 +4712,15 @@ msgstr "L’enregistrement de la configuration d’import a échoué"
 
 #: src/Controller/Admin/ImporterController.php:98
 msgid "Importer successfully saved"
-msgstr ""
+msgstr "Importeur enregistré"
 
 #: src/Controller/Admin/ImporterController.php:133
 msgid "This importer cannot be deleted: imports that use it exist."
-msgstr ""
+msgstr "Cet importeur ne peut pas être supprimé : des imports l’utilisent."
 
 #: src/Controller/Admin/ImporterController.php:146
 msgid "Importer successfully deleted"
-msgstr ""
+msgstr "Importeur supprimé"
 
 #: src/Controller/Admin/ImporterController.php:148
 msgid "Delete of importer failed"
@@ -4297,11 +4752,12 @@ msgstr "processeur"
 
 #: src/Controller/Admin/ImporterController.php:354
 msgid "This import will be stored to be run as a task."
-msgstr ""
+msgstr "Cet import sera enregistré pour être exécuté comme tâche."
 
 #: src/Controller/Admin/ImporterController.php:365
 msgid "The page was reloaded, but params are lost. Restart the import."
 msgstr ""
+"La page a été rechargée, mais les paramètres sont perdus. Relancez l’import."
 
 #: src/Controller/Admin/ImporterController.php:400
 msgid "Current sheet: \"{name}\""
@@ -4316,6 +4772,8 @@ msgid ""
 "The source seems to have no resource to import or the total cannot be "
 "determined."
 msgstr ""
+"La source semble ne contenir aucune ressource à importer, ou le total ne "
+"peut pas être déterminé."
 
 #: src/Controller/Admin/ImporterController.php:475
 msgid "Save of import failed"
@@ -4330,6 +4788,8 @@ msgid ""
 "Import started in background (job {link_open_job}#{jobId}{link_close}, "
 "{link_open_log}logs{link_close}). This may take a while."
 msgstr ""
+"Import lancé en arrière-plan (tâche {link_open_job}#{jobId}{link_close}, "
+"{link_open_log}journaux{link_close}). Cela peut prendre du temps."
 
 #: src/Controller/Admin/ImporterController.php:529
 msgid "Import start failed"
@@ -4339,7 +4799,7 @@ msgstr "Échec du lancement de l’import"
 #: src/Controller/Admin/ImporterController.php:680
 #: src/Controller/Admin/ImporterController.php:719
 msgid "Importer #{importer} has error: {error}"
-msgstr ""
+msgstr "L’importeur #{importer} a une erreur : {error}"
 
 #: src/Controller/Admin/ImporterController.php:650
 #: src/Controller/Admin/ImporterController.php:704
@@ -4349,7 +4809,7 @@ msgstr "Continuer"
 
 #: src/Controller/Admin/ImportController.php:91
 msgid "The import process #{import} does not exists."
-msgstr ""
+msgstr "Le processus d’import #{import} n’existe pas."
 
 #: src/Controller/Admin/ImportController.php:98
 msgid "Attempting to stop the import process #{import}."
@@ -4361,11 +4821,11 @@ msgstr "Essayer d’arrêter la tâche d’annulation de l’import #{import}"
 
 #: src/Controller/Admin/ImportController.php:110
 msgid "The process #{import} cannot be stopped."
-msgstr ""
+msgstr "Le processus #{import} ne peut pas être arrêté."
 
 #: src/Controller/Admin/ImportController.php:160
 msgid "Import #{import} does not exist."
-msgstr ""
+msgstr "L’import #{import} n’existe pas."
 
 #: src/Controller/Admin/ImportController.php:169
 msgid "The import #{import} is not undoable currently."
@@ -4376,26 +4836,32 @@ msgid ""
 "Undo in progress for import #{import} (job {link_job}#{job_id}{link_end}, "
 "{link_log}logs{link_end})."
 msgstr ""
+"Annulation en cours pour l’import #{import} (tâche {link_job}#{job_id}"
+"{link_end}, {link_log}journaux{link_end})."
 
 #: src/Service/ControllerPlugin/BulkFileUploadedFactory.php:18
 msgid "The \"temp_dir\" is not configured"
-msgstr ""
+msgstr "Le « temp_dir » n’est pas configuré"
 
-#: config/module.config.php:214
+#: config/module.config.php:215
 msgid "Past Imports"
 msgstr "Imports précédents"
 
-#: config/module.config.php:227
+#: config/module.config.php:228
 msgid "Configuration"
 msgstr "Configuration"
 
-#: config/module.config.php:276
+#: config/module.config.php:277
 msgid "Params"
 msgstr "Paramètres"
 
-#: config/module.config.php:283
+#: config/module.config.php:284
 msgid "Logs"
 msgstr "Journaux"
+
+#, php-format
+#~ msgid "This module requires module %1$s version %2$s or greater."
+#~ msgstr "Ce module requiert le module %1$s version %2$s ou supérieur."
 
 #~ msgid "Unable to create a temporary file."
 #~ msgstr "Impossible de créer un fichier temporaire."
@@ -5478,7 +5944,7 @@ msgstr "Journaux"
 
 #, php-format
 #~ msgid "The mapping \"%s\" has no source."
-#~ msgstr "L’alignement « %s » n’'a pas de source."
+#~ msgstr "L’alignement « %s » n’a pas de source."
 
 #, php-format
 #~ msgid "The destination \"%s\" is invalid."
@@ -5521,20 +5987,20 @@ msgstr "Journaux"
 #~ "user ones in \"files/mapping/xsl\"."
 #~ msgstr ""
 #~ "Les scripts xsl par défaut sont situés dans \"modules/BulkImport/data/"
-#~ "mapping/xsl\" et ceux de l’'utilisateur dans \"files/mapping/xsl\"."
+#~ "mapping/xsl\" et ceux de l’utilisateur dans \"files/mapping/xsl\"."
 
 #~ msgid ""
 #~ "Default mapping are located in \"modules/BulkImport/mapping/data/xml\" "
 #~ "and user ones in \"files/mapping/xml\"."
 #~ msgstr ""
-#~ "L’'alignement par défaut est situé dans \"modules/BulkImport/data/mapping/"
+#~ "L’alignement par défaut est situé dans \"modules/BulkImport/data/mapping/"
 #~ "xml\" et ceux des utilisateurs dans \"files/mapping/xml\"."
 
 #~ msgid ""
 #~ "Default mapping are located in \"modules/BulkImport/data/mapping/json\" "
 #~ "and user ones in \"files/mapping/json\"."
 #~ msgstr ""
-#~ "L’'alignement par défaut est situé dans \"modules/BulkImport/data/mapping/"
+#~ "L’alignement par défaut est situé dans \"modules/BulkImport/data/mapping/"
 #~ "json\" et ceux des utilisateurs dans \"files/mapping/json\"."
 
 #~ msgid "Module sheets"
