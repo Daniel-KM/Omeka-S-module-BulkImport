@@ -16,7 +16,9 @@
             "newResource": "new",
             "reservedAccess": "reserved",
             "startDate": "start",
-            "endDate": "end"
+            "endDate": "end",
+            "dateStart": "start",
+            "dateEnd": "end"
         }
     }
 }

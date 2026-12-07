@@ -143,7 +143,7 @@ curation:note a rdf:Property ;
     rdfs:label "Note"@en ;
     rdfs:label "Note"@fr ;
     rdfs:comment "A specific or generic information on a resource, generally for internal purposes."@en ;
-    rdfs:comment "Une information spécifique ou générique sur une resource, généralement à usage interne."@fr ;
+    rdfs:comment "Une information spécifique ou générique sur une ressource, généralement à usage interne."@fr ;
     vs:term_status "experimental" .
 
 curation:number a rdf:Property ;
@@ -153,16 +153,30 @@ curation:number a rdf:Property ;
     rdfs:comment "Un nombre lié à la ressource."@fr ;
     vs:term_status "experimental" .
 
+curation:position a rdf:Property ;
+    rdfs:label "Position"@en ;
+    rdfs:label "Position"@fr ;
+    rdfs:comment "A position related to the resource."@en ;
+    rdfs:comment "Une position liée à la ressource."@fr ;
+    vs:term_status "experimental" .
+
 curation:rank a rdf:Property ;
     rdfs:label "Rank"@en ;
     rdfs:label "Rang"@fr ;
-    rdfs:comment "A rank or a position related to the resource."@en ;
-    rdfs:comment "Un rang ou une position lié à la ressource."@fr ;
+    rdfs:comment "A rank related to the resource."@en ;
+    rdfs:comment "Un rang lié à la ressource."@fr ;
+    vs:term_status "experimental" .
+
+curation:score a rdf:Property ;
+    rdfs:label "Score"@en ;
+    rdfs:label "Score"@fr ;
+    rdfs:comment "A score related to the resource."@en ;
+    rdfs:comment "Un score lié à la resource."@fr ;
     vs:term_status "experimental" .
 
 curation:status a rdf:Property ;
     rdfs:label "Status"@en ;
-    rdfs:label "statut"@fr ;
+    rdfs:label "Statut"@fr ;
     rdfs:comment "The status of the resource, generally for internal purposes."@en ;
     rdfs:comment "Le statut de la ressource, généralement à usage interne."@fr ;
     rdfs:subPropertyOf bibo:status ;
