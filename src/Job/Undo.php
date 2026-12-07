@@ -27,11 +27,10 @@ class Undo extends AbstractJob
         }
 
         if (empty($import)) {
-            $logger->err(
+            throw new \Common\Job\Exception\RuntimeException(
                 'The import #{import} does not exist.', // @translate
                 ['import' => $id]
             );
-            return;
         }
 
         if (!$import->job()) {

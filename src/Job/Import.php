@@ -8,6 +8,7 @@ use BulkImport\Processor\Manager as ProcessorManager;
 use BulkImport\Processor\Processor;
 use BulkImport\Reader\Manager as ReaderManager;
 use BulkImport\Reader\Reader;
+use Common\Job\Exception\RuntimeException;
 use Common\Stdlib\PsrMessage;
 use Laminas\Log\Logger;
 use Laminas\Router\Http\RouteMatch;
@@ -40,21 +41,17 @@ class Import extends AbstractJob
 
         $bulkImportId = $this->getArg('bulk_import_id');
         if (!$bulkImportId) {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
-            $this->logger->err(
+            throw new RuntimeException(
                 'Import record id is not set.', // @translate
             );
-            return;
         }
 
         $this->import = $this->api->search('bulk_imports', ['id' => $bulkImportId, 'limit' => 1])->getContent();
         if (!count($this->import)) {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
-            $this->logger->err(
+            throw new RuntimeException(
                 'Import record id #{id} does not exist.', // @translate
                 ['id' => $bulkImportId]
             );
-            return;
         }
 
         $this->import = reset($this->import);
@@ -90,22 +87,18 @@ class Import extends AbstractJob
 
         $this->reader = $this->getReader();
         if (!$this->reader) {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
-            $this->logger->err(
+            throw new RuntimeException(
                 'Reader "{reader}" is not available.', // @translate
                 ['reader' => $this->importer->readerClass()]
             );
-            return;
         }
 
         $this->processor = $this->getProcessor();
         if (!$this->processor) {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
-            $this->logger->err(
+            throw new RuntimeException(
                 'Processor "{processor}" is not available.', // @translate
                 ['processor' => $this->importer->processorClass()]
             );
-            return;
         }
 
         $this->prepareDefaultSite();
@@ -120,29 +113,28 @@ class Import extends AbstractJob
         // Prepare identifier names one time before validation.
         $this
             ->prepareIdentifierNames();
-        if ($this->totalErrors) {
-            return;
-        }
 
         $this->bulkIdentifiers->setIdentifierNames($this->identifierNames);
 
         if (!$this->reader->isValid()) {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
-            return;
+            throw new RuntimeException(
+                'Import ended: the reader is not valid.' // @translate
+            );
         }
 
         if (!$this->processor->isValid()) {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
-            return;
+            throw new RuntimeException(
+                'Import ended: the processor is not valid.' // @translate
+            );
         }
 
         // TODO Finalize separation of Mapper and MapperConfig.
         // Init the mapping first before storing it as default.
         $mapping = $this->import->mapping();
         if ($mapping['has_error']) {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
-            $this->logger->log(Logger::NOTICE, 'Import ended: error in the mapping.'); // @translate
-            return;
+            throw new RuntimeException(
+                'Import ended: error in the mapping.' // @translate
+            );
         }
 
         $mapper = $this->import->mapper();

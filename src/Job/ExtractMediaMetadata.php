@@ -63,11 +63,10 @@ class ExtractMediaMetadata extends AbstractJob
         try {
             $item = $api->read('items', ['id' => $itemId], [], ['responseContent' => 'resource'])->getContent();
         } catch (\Throwable $e) {
-            $logger->err(
+            throw new \Common\Job\Exception\RuntimeException(
                 'The item #{item_id} is not available.', // @translate
                 ['item_id' => $itemId]
             );
-            return;
         }
 
         // Process only new medias if existing medias are set.

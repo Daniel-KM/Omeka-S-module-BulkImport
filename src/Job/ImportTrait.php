@@ -5,6 +5,7 @@ namespace BulkImport\Job;
 use ArrayObject;
 use BulkImport\Entry\Entry;
 use BulkImport\Interfaces\Parametrizable;
+use Common\Job\Exception\RuntimeException;
 
 /**
  * Manage the process of import with a reader, a mapper and a processor.
@@ -266,9 +267,10 @@ trait ImportTrait
             ->initializeCheckStore()
             ->initializeCheckLog();
         if ($result['status'] === 'error') {
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
             $this->processFinalize();
-            return $this;
+            throw new RuntimeException(
+                'Import ended: unable to prepare the check files.' // @translate
+            );
         }
 
         // Store the file in params to get it in user interface and next.
@@ -385,11 +387,10 @@ trait ImportTrait
                 ['total' => $this->totalErrors]
             );
             if ($this->processingError === 'stop_on_error') {
-                $this->logger->notice(
+                $this->processFinalize();
+                throw new RuntimeException(
                     'Processing is stopped because of error. No source was imported.' // @translate
                 );
-                $this->processFinalize();
-                return $this;
             }
         }
 
@@ -413,6 +414,16 @@ trait ImportTrait
         $this->processFullRun();
 
         $this->processFinalize();
+
+        if ($this->totalErrors
+            && $this->totalProcessed <= $this->totalEmpty
+            && !$this->shouldStop()
+        ) {
+            throw new RuntimeException(
+                'No resource could be imported: {total} errors inside data.', // @translate
+                ['total' => $this->totalErrors]
+            );
+        }
 
         return $this;
     }
@@ -463,8 +474,7 @@ trait ImportTrait
         }
         $result = array_filter($result);
         if (empty($result)) {
-            ++$this->totalErrors;
-            $this->logger->err(
+            throw new RuntimeException(
                 'Invalid identifier names: check your params.' // @translate
             );
         }
@@ -927,7 +937,6 @@ trait ImportTrait
         if ($result['status'] === 'error') {
             // Log is already logged.
             ++$this->totalErrors;
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
             return $this;
         }
 
@@ -937,7 +946,6 @@ trait ImportTrait
         if ($result['status'] === 'error') {
             // Log is already logged.
             ++$this->totalErrors;
-            $this->job->setStatus(\Omeka\Entity\Job::STATUS_ERROR);
             return $this;
         }
 
