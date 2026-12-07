@@ -130,10 +130,14 @@ class ExtractMediaMetadata extends AbstractPlugin
             return null;
         }
 
-        // Currently, only two extractors: pdf and media files.
+        // Currently, three extractors: pdf, subtitles and media files.
         switch ($mediaType) {
             case 'application/pdf':
                 $data = $this->extractDataFromPdf->__invoke($filepath);
+                break;
+            case 'text/vtt':
+            case 'application/x-subrip':
+                $data = ['text' => \BulkImport\Stdlib\SubtitleText::fromFile($filepath)];
                 break;
             default:
                 $getId3 = new GetID3();
